@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Family Messages | Happy Family (Hap.Family)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
   <!-- Website Icon -->
-<link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
-<link rel="shortcut icon" href="icon.png" />
-<link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="shortcut icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,23 +46,41 @@
   <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <a href="app.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light dark:hover:bg-sage/20 transition">
-          <i data-lucide="arrow-left" class="w-4 h-4 text-sage"></i>
-          <span>Dashboard</span>
-        </a>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <img
+          src="icon.png"
+          alt="Happy Family"
+          class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))"
+        />
         <div class="leading-tight hidden sm:block">
-          <span class="font-serif font-bold text-lg block">Family Chat</span>
-          <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Hap.Family</span>
+          <span class="font-serif font-bold text-lg block">Family Messages</span>
+          <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Hap.Family Chat</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition" title="Toggle Dark / Light Mode">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="notify-perm-btn"
+          type="button"
+          class="px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-sage-light/60 transition"
+          title="Enable desktop/phone notifications"
+        >
+          <i data-lucide="bell" class="w-3.5 h-3.5 text-sage"></i>
+          <span id="notify-perm-label">Alerts</span>
+        </button>
+
+        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition shrink-0" title="Toggle Dark / Light Mode">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
         </button>
-        <button id="logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-85 hover:opacity-100 transition" title="Sign Out">
+
+        <button id="logout-btn" type="button" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold opacity-85 hover:opacity-100 transition shrink-0" title="Sign Out">
           <i data-lucide="log-out" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Logout</span>
         </button>
@@ -68,53 +88,54 @@
     </div>
   </header>
 
-  <!-- Chat Container -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
-    <!-- User Header -->
-    <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
+
+    <!-- Status Banner -->
+    <div id="status-banner" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold bg-terracotta-light dark:bg-terracotta/20 text-terracotta-dark dark:text-terracotta-light border border-terracotta/30"></div>
+
+    <!-- Current User Strip -->
+    <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl px-5 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-xl overflow-hidden shrink-0 border border-sage/20">
+        <div class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg overflow-hidden shrink-0 border border-sage/20">
+          <img id="me-avatar-img" src="" alt="Me" class="hidden w-full h-full object-cover" />
           <span id="me-avatar-fallback">😊</span>
-          <img id="me-avatar-img" src="" alt="" class="hidden w-full h-full object-cover" />
         </div>
         <div class="min-w-0">
-          <div id="me-name" class="font-bold text-sm truncate">Family Member</div>
+          <div id="me-name" class="font-bold text-sm truncate">Loading...</div>
           <div id="me-email" class="text-xs opacity-60 truncate"></div>
         </div>
       </div>
-      <span id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light text-xs font-semibold shrink-0">
+      <span id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light shrink-0">
         <i data-lucide="users" class="w-3.5 h-3.5"></i>
-        <span id="sync-text">Family Room</span>
+        <span id="sync-text">Connecting...</span>
       </span>
-    </div>
+    </section>
 
-    <!-- Error / Status Banner -->
-    <div id="status-banner" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold bg-terracotta-light dark:bg-terracotta/20 text-terracotta-dark dark:text-terracotta-light border border-terracotta/30"></div>
+    <!-- Chat Feed -->
+    <section class="soft-card flex-1 bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 sm:p-6 flex flex-col min-h-[420px] max-h-[65vh]">
+      <div id="messages-feed" class="flex-1 overflow-y-auto space-y-3 pr-1">
+        <div class="text-center text-xs opacity-50 py-10">Loading family messages...</div>
+      </div>
 
-    <!-- Messages Feed -->
-    <div id="messages-feed" class="flex-1 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 sm:p-6 space-y-4 overflow-y-auto min-h-[320px] max-h-[60vh]">
-      <div class="text-center text-xs opacity-50 py-10">No messages yet. Say hello to Happy Family!</div>
-    </div>
-
-    <!-- Send Form -->
-    <form id="message-form" class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-3 sm:p-4 flex items-center gap-2.5">
-      <input
-        id="message-input"
-        type="text"
-        required
-        autocomplete="off"
-        placeholder="Write a message to Happy Family..."
-        class="flex-1 px-4 py-2.5 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"
-      />
-      <button
-        id="send-btn"
-        type="submit"
-        class="px-5 py-2.5 rounded-2xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center gap-1.5 shrink-0 disabled:opacity-60"
-      >
-        <i data-lucide="send" class="w-4 h-4"></i>
-        <span>Send</span>
-      </button>
-    </form>
+      <!-- Composer -->
+      <form id="message-form" class="mt-4 pt-4 border-t border-sage/15 dark:border-white/10 flex items-center gap-2.5">
+        <input
+          id="message-input"
+          type="text"
+          required
+          autocomplete="off"
+          placeholder="Write a message to Happy Family..."
+          class="flex-1 px-4 py-3 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/70 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"
+        />
+        <button
+          type="submit"
+          class="px-5 py-3 rounded-2xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition shadow-sm inline-flex items-center gap-1.5 shrink-0"
+        >
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Send</span>
+        </button>
+      </form>
+    </section>
   </main>
 
   <!-- Toast -->
@@ -169,6 +190,9 @@
 
     const CACHE_MSGS_KEY = "hap_messages_cache_v1";
     const CACHE_LAST_USER_KEY = "hap_last_user_v1";
+    const SEEN_MSG_KEY = "hap_seen_msg_ids_v1";
+    const UNREAD_MSG_KEY = "hap_unread_messages_v1";
+    const BASE_TITLE = document.title;
 
     const statusBanner = document.getElementById("status-banner");
     const feed = document.getElementById("messages-feed");
@@ -180,6 +204,20 @@
     let myProfile = { uid: "", name: "Family Member", email: "", avatar: "😊", photo: "" };
     let localMessages = [];
     let unsubscribeFeed = null;
+
+    let seenMsgIds = new Set();
+    let hasLoadedInitialSnapshot = false;
+    let unreadCount = 0;
+    let notifAudioCtx = null;
+
+    try {
+      const savedSeen = JSON.parse(localStorage.getItem(SEEN_MSG_KEY) || "[]");
+      if (Array.isArray(savedSeen)) seenMsgIds = new Set(savedSeen.slice(-200));
+    } catch {}
+
+    function persistSeenIds() {
+      try { localStorage.setItem(SEEN_MSG_KEY, JSON.stringify([...seenMsgIds].slice(-200))); } catch {}
+    }
 
     function showBanner(msg) {
       statusBanner.textContent = msg;
@@ -194,7 +232,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
     }
     function escapeHtml(str = "") {
       return String(str)
@@ -233,10 +271,114 @@
       }
     }
     function saveCache(msgs) {
+      try { localStorage.setItem(CACHE_MSGS_KEY, JSON.stringify(msgs.slice(-100))); } catch {}
+    }
+
+    function updateNotifyButtonLabel() {
+      const label = document.getElementById("notify-perm-label");
+      if (!label) return;
+      if (!("Notification" in window)) {
+        label.textContent = "In-App Only";
+      } else if (Notification.permission === "granted") {
+        label.textContent = "Alerts On";
+      } else if (Notification.permission === "denied") {
+        label.textContent = "Blocked";
+      } else {
+        label.textContent = "Enable Alerts";
+      }
+    }
+
+    function playMessageChime() {
       try {
-        localStorage.setItem(CACHE_MSGS_KEY, JSON.stringify(msgs.slice(-100)));
+        if (!notifAudioCtx) notifAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (notifAudioCtx.state === "suspended") notifAudioCtx.resume().catch(() => {});
+        const osc = notifAudioCtx.createOscillator();
+        const gain = notifAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(740, notifAudioCtx.currentTime);
+        osc.frequency.setValueAtTime(988, notifAudioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.12, notifAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, notifAudioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(notifAudioCtx.destination);
+        osc.start();
+        osc.stop(notifAudioCtx.currentTime + 0.36);
       } catch {}
     }
+
+    function setDocumentUnreadTitle() {
+      document.title = unreadCount > 0 ? `(${unreadCount}) ${BASE_TITLE}` : BASE_TITLE;
+    }
+
+    function clearUnread() {
+      unreadCount = 0;
+      setDocumentUnreadTitle();
+      try { localStorage.setItem(UNREAD_MSG_KEY, "0"); } catch {}
+    }
+
+    function notifyMember(msg) {
+      unreadCount += 1;
+      setDocumentUnreadTitle();
+      try { localStorage.setItem(UNREAD_MSG_KEY, String(unreadCount)); } catch {}
+      playMessageChime();
+      showToast(`New message from ${msg.name || "Family Member"}`);
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        const isHiddenOrOtherTab = document.visibilityState !== "visible" || !document.hasFocus();
+        if (isHiddenOrOtherTab) {
+          const n = new Notification(`Hap.Family • ${msg.name || "Family Member"}`, {
+            body: msg.text || "Sent a new message",
+            icon: "icon.png",
+            tag: "hap-family-msg",
+            renotify: true,
+          });
+          n.onclick = () => {
+            window.focus();
+            clearUnread();
+            n.close();
+          };
+        }
+      }
+    }
+
+    function handleIncomingNotifications(remoteMsgs) {
+      if (!currentUser) return;
+      if (!hasLoadedInitialSnapshot) {
+        remoteMsgs.forEach((m) => seenMsgIds.add(m.id));
+        persistSeenIds();
+        hasLoadedInitialSnapshot = true;
+        return;
+      }
+
+      const newFromOthers = remoteMsgs.filter(
+        (m) => m.uid && m.uid !== currentUser.uid && !seenMsgIds.has(m.id)
+      );
+
+      remoteMsgs.forEach((m) => seenMsgIds.add(m.id));
+      persistSeenIds();
+
+      if (newFromOthers.length) {
+        notifyMember(newFromOthers[newFromOthers.length - 1]);
+      }
+    }
+
+    document.getElementById("notify-perm-btn").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("Browser notifications aren't supported here; in-app alerts are active.");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        showToast("Notifications are already enabled.");
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      updateNotifyButtonLabel();
+      showToast(permission === "granted" ? "Alerts enabled!" : "Alerts were not enabled.");
+    });
+
+    window.addEventListener("focus", clearUnread);
+    updateNotifyButtonLabel();
+    clearUnread();
 
     function renderMessages(msgs) {
       if (!msgs.length) {
@@ -307,7 +449,6 @@
       });
     }
 
-    // Fast initial paint from cache (messages only; header waits to match uid)
     try {
       const cachedMsgs = JSON.parse(localStorage.getItem(CACHE_MSGS_KEY) || "[]");
       if (Array.isArray(cachedMsgs) && cachedMsgs.length) {
@@ -343,6 +484,7 @@
             clientTime,
           };
         });
+        handleIncomingNotifications(remoteMsgs);
         const localOnly = localMessages.filter((m) => String(m.id).startsWith("local_") && m.offlineOnly);
         localMessages = [...remoteMsgs, ...localOnly];
         saveCache(localMessages);
@@ -350,14 +492,10 @@
       };
 
       const attachFallback = () => {
-        unsubscribeFeed = onSnapshot(
-          messagesCol,
-          handleSnapshot,
-          (err) => {
-            syncText.textContent = "Offline Mode";
-            showBanner("Firestore read error (" + (err.code || err.message) + "). Showing locally saved messages.");
-          }
-        );
+        unsubscribeFeed = onSnapshot(messagesCol, handleSnapshot, (err) => {
+          syncText.textContent = "Offline Mode";
+          showBanner("Firestore read error (" + (err.code || err.message) + "). Showing locally saved messages.");
+        });
       };
 
       try {
@@ -374,8 +512,8 @@
         return;
       }
       currentUser = user;
+      hasLoadedInitialSnapshot = false;
 
-      // Fresh per-account baseline (never reuse another account's name/photo)
       myProfile = {
         uid: user.uid,
         name: user.displayName || defaultNameFromEmail(user.email),
@@ -384,7 +522,6 @@
         photo: "",
       };
 
-      // Only use last-user header cache if it belongs to THIS exact uid
       try {
         const lastUser = JSON.parse(localStorage.getItem(CACHE_LAST_USER_KEY) || "null");
         if (lastUser && lastUser.uid === user.uid) {
@@ -392,7 +529,6 @@
         }
       } catch {}
 
-      // Merge per-uid cached profile
       try {
         const cached = JSON.parse(localStorage.getItem(`hap_profile_${user.uid}`) || "null");
         if (cached) {
@@ -404,7 +540,6 @@
       renderMessages(localMessages);
       startMessagesListener();
 
-      // Fetch authoritative per-uid profile from Firestore
       getDoc(doc(db, "profiles", user.uid))
         .then((snap) => {
           if (!currentUser || currentUser.uid !== user.uid) return;
@@ -470,6 +605,8 @@
           clientTime: now,
           createdAt: serverTimestamp(),
         });
+        seenMsgIds.add(ref.id);
+        persistSeenIds();
         localMessages = localMessages.map((m) =>
           m.id === tempId ? { ...m, id: ref.id, pending: false } : m
         );
