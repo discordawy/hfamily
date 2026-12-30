@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Happy Family (Hap.Family)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Website Icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+<link rel="shortcut icon" href="icon.png" />
+<link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF7F2",
+            sage: { DEFAULT: "#5F7A61", light: "#E9F0EA", dark: "#485E4A" },
+            terracotta: { DEFAULT: "#C86D51", light: "#F9EAE5", dark: "#A9553B" },
+            charcoal: "#2B2B2B",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "serif"],
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .font-serif { font-family: "Playfair Display", serif; }
+    .soft-card { box-shadow: 0 10px 30px -12px rgba(43, 43, 43, 0.08); }
+    .modal-backdrop { background: rgba(20, 22, 20, 0.6); backdrop-filter: blur(4px); }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0.65); }
+      70% { box-shadow: 0 0 0 18px rgba(200, 109, 81, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0); }
+    }
+    .ringing { animation: pulseRing 1.2s infinite; }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
+
+  <!-- PHONE RECEIVER MODE -->
+  <div id="receiver-view" class="hidden min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-sm bg-white dark:bg-[#202320] rounded-3xl p-8 text-center border border-sage/15 dark:border-white/10 shadow-xl">
+      <div id="receiver-icon-wrap" class="w-20 h-20 mx-auto rounded-full bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center mb-5">
+        <i data-lucide="smartphone" class="w-9 h-9"></i>
+      </div>
+      <h1 class="font-serif text-2xl font-bold mb-1">MezaFinder Phone</h1>
+      <p id="receiver-status" class="text-sm opacity-75 mb-6">
+        Tap below once so this phone can receive ring signals from your dashboard.
+      </p>
+      <button id="activate-receiver-btn" type="button" class="w-full py-3.5 rounded-2xl bg-sage text-white font-semibold text-sm hover:bg-sage-dark transition shadow-sm inline-flex items-center justify-center gap-2">
+        <i data-lucide="radio" class="w-4 h-4"></i>
+        <span>Activate MezaFinder on This Phone</span>
+      </button>
+      <button id="stop-phone-ring-btn" type="button" class="hidden w-full py-3.5 rounded-2xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta-dark transition shadow-sm mt-3 inline-flex items-center justify-center gap-2">
+        <i data-lucide="bell-off" class="w-4 h-4"></i>
+        <span>I Found My Phone! Stop Sound</span>
+      </button>
+      <p class="text-[11px] opacity-50 mt-5">Keep this tab open on your phone for instant ringing.</p>
+    </div>
+  </div>
+
+  <!-- NORMAL DASHBOARD VIEW -->
+  <div id="dashboard-view">
+    <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <img src="icon.png" alt="Happy Family" class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0" />
+          <div class="leading-tight hidden sm:block">
+            <span class="font-serif font-bold text-lg block">Happy Family</span>
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Hap.Family</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="mess.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm" title="Go to Messages">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Messages</span>
+          </a>
+
+          <button id="open-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-90 hover:opacity-100 transition" title="Edit Profile">
+            <i data-lucide="user-pen" class="w-4 h-4 text-sage"></i>
+            <span class="hidden md:inline">Edit Profile</span>
+          </button>
+
+          <button id="open-meza-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-terracotta text-white text-xs sm:text-sm font-semibold hover:bg-terracotta-dark transition shadow-sm" title="Set Up MezaFinder">
+            <i data-lucide="radar" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Set Up Finder</span>
+          </button>
+
+          <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition shrink-0" title="Toggle Dark / Light Mode">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+
+          <button id="logout-btn" type="button" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold opacity-85 hover:opacity-100 transition shrink-0" title="Sign Out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden lg:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+      <!-- Welcome Banner -->
+      <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-center gap-4 min-w-0">
+          <button id="avatar-trigger" type="button" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sage-light dark:bg-sage/20 text-3xl sm:text-4xl flex items-center justify-center shrink-0 overflow-hidden hover:scale-105 transition border border-sage/20" title="Click to edit profile">
+            <span id="user-avatar">😊</span>
+          </button>
+          <div class="min-w-0">
+            <span id="user-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span id="user-badge-text">Hap.Family Member</span>
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold truncate">
+              Welcome, <span id="user-name">Family Member</span>
+            </h1>
+            <p id="user-greeting" class="text-sm opacity-70 mt-1">Welcome to your personal Hap.Family dashboard.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
+          <span id="finder-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cream dark:bg-[#161816] opacity-75 border border-sage/15 dark:border-white/10">
+            <span class="w-2 h-2 rounded-full bg-charcoal/30 dark:bg-white/30"></span>
+            MezaFinder: Ready
+          </span>
+          <button id="ring-btn" type="button" class="px-5 py-2.5 rounded-full bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs sm:text-sm font-semibold hover:bg-terracotta dark:hover:bg-terracotta dark:hover:text-white transition shadow-sm inline-flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+            <span id="ring-btn-text">Let's Make MezaFinder Up!</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick KPI Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center shrink-0">
+            <i data-lucide="list-todo" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div id="kpi-tasks" class="font-serif text-2xl font-bold">0</div>
+            <div class="text-xs opacity-65">Open Reminders</div>
+          </div>
+        </div>
+        <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div id="kpi-groceries" class="font-serif text-2xl font-bold">0</div>
+            <div class="text-xs opacity-65">Grocery Items Left</div>
+          </div>
+        </div>
+        <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div id="kpi-events" class="font-serif text-2xl font-bold">0</div>
+            <div class="text-xs opacity-65">Family Events</div>
+          </div>
+        </div>
+        <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div id="kpi-contacts" class="font-serif text-2xl font-bold">0</div>
+            <div class="text-xs opacity-65">Saved Contacts</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Family Messages Teleport Card -->
+      <a href="mess.html" class="soft-card bg-gradient-to-r from-sage to-sage-dark text-white rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4 hover:opacity-95 transition group">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+            <i data-lucide="messages-square" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="font-serif text-xl font-bold">Family Messages</h2>
+            <p class="text-xs sm:text-sm text-white/80">Open the Hap.Family chat room to message everyone with your photo &amp; email.</p>
+          </div>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-1 transition shrink-0">
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </span>
+      </a>
+
+      <!-- MOM ONLY: Medicines Reminder -->
+      <section id="mom-medicines-section" class="hidden soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 border-l-4 border-l-terracotta rounded-3xl p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+              <i data-lucide="pill" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-2xl font-bold">Daily Medicines Reminder</h2>
+              <p class="text-xs opacity-65">Check off each dose once taken today.</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-terracotta bg-terracotta-light dark:bg-terracotta/20 px-3 py-1 rounded-full">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span id="med-progress-text">0 / 0 Taken</span>
+          </span>
+        </div>
+
+        <form id="med-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+          <input id="med-name" type="text" required placeholder="Medicine name (e.g. Vitamin D)" class="sm:col-span-5 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          <input id="med-time" type="text" required placeholder="Time (e.g. 8:00 AM)" class="sm:col-span-3 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          <input id="med-note" type="text" placeholder="Note (e.g. After food)" class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center justify-center gap-1">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add
+          </button>
+        </form>
+        <ul id="med-list" class="space-y-2.5"></ul>
+      </section>
+
+      <!-- Two-Column Core Tools: Shared Events + Shared Groceries -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Shared Family Calendar -->
+        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl font-bold">Family Calendar</h2>
+                <p class="text-[11px] opacity-60">Shared across all 4 members</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="event-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+            <input id="event-title" type="text" required placeholder="Event (e.g. Doctor / Dinner)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <input id="event-date" type="date" required class="sm:col-span-4 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <button type="submit" class="sm:col-span-3 px-3 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Add</button>
+          </form>
+          <ul id="event-list" class="space-y-2 max-h-64 overflow-y-auto"></ul>
+        </section>
+
+        <!-- Shared Grocery & Household List -->
+        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+                <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl font-bold">Grocery &amp; Home List</h2>
+                <p class="text-[11px] opacity-60">Shared shopping checklist</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="grocery-form" class="flex gap-2 mb-4">
+            <input id="grocery-input" type="text" required placeholder="Add item (e.g. Milk, Bread, Soap)..." class="flex-1 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta-dark transition">Add</button>
+          </form>
+          <ul id="grocery-list" class="space-y-2 max-h-64 overflow-y-auto"></ul>
+        </section>
+      </div>
+
+      <!-- Two-Column Important Utilities: Emergency Contacts + Daily Gratitude -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Emergency & Important Contacts -->
+        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+              <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold">Important Contacts</h2>
+              <p class="text-[11px] opacity-60">Doctors, relatives &amp; quick numbers</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+            <input id="contact-label" type="text" required placeholder="Label (e.g. Family Doctor)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <input id="contact-phone" type="text" required placeholder="Phone / Note" class="sm:col-span-4 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <button type="submit" class="sm:col-span-3 px-3 py-2 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold hover:opacity-90 transition">Save</button>
+          </form>
+          <ul id="contact-list" class="space-y-2 max-h-60 overflow-y-auto"></ul>
+        </section>
+
+        <!-- Shared Gratitude & Family Pulse -->
+        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold">Family Gratitude Wall</h2>
+              <p class="text-[11px] opacity-60">One positive highlight per check-in</p>
+            </div>
+          </div>
+
+          <form id="gratitude-form" class="flex gap-2 mb-4">
+            <input id="gratitude-input" type="text" required placeholder="What are you grateful for today?" class="flex-1 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Post</button>
+          </form>
+          <ul id="gratitude-list" class="space-y-2 max-h-60 overflow-y-auto"></ul>
+        </section>
+      </div>
+
+      <!-- Personal Tasks -->
+      <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6 sm:p-7">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+              <i data-lucide="list-checks" class="w-5 h-5"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-bold">My Personal Reminders</h2>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs opacity-55">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            Private to your account
+          </span>
+        </div>
+        <form id="task-form" class="flex gap-2.5 mb-4">
+          <input id="task-input" type="text" required placeholder="Add a reminder for yourself..." class="flex-1 px-4 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add
+          </button>
+        </form>
+        <ul id="task-list" class="space-y-2"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button id="close-profile-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center hover:bg-sage-light dark:hover:bg-sage/20 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+          <i data-lucide="user-pen" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Edit Profile</h3>
+          <p class="text-xs opacity-65">Saved only to your Hap.Family account.</p>
+        </div>
+      </div>
+      <form id="profile-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Profile Photo</label>
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-2xl overflow-hidden border border-sage/20 shrink-0">
+              <span id="profile-photo-emoji">😊</span>
+              <img id="profile-photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-2 rounded-xl bg-cream dark:bg-[#161816] border border-sage/25 dark:border-white/15 text-xs font-semibold cursor-pointer hover:bg-sage-light/60 transition inline-flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-sage"></i>
+                <span>Upload Photo</span>
+                <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="remove-photo-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-terracotta hover:underline">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Choose Avatar Icon</label>
+          <div class="grid grid-cols-6 gap-2">
+            <button type="button" data-emoji="😊" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">😊</button>
+            <button type="button" data-emoji="☕" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">☕</button>
+            <button type="button" data-emoji="🌿" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">🌿</button>
+            <button type="button" data-emoji="🎧" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">🎧</button>
+            <button type="button" data-emoji="✨" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">✨</button>
+            <button type="button" data-emoji="❤️" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">❤️</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Display Name</label>
+          <input id="profile-name-input" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Personal Greeting / Bio</label>
+          <textarea id="profile-bio-input" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          Save Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MezaFinder QR Modal -->
+  <div id="meza-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button id="close-meza-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center hover:bg-sage-light dark:hover:bg-sage/20 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center mb-3">
+          <i data-lucide="radar" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold">MezaFinder Setup</h3>
+        <p class="text-xs opacity-70 mt-1">
+          Scan this QR code with <span id="meza-owner-name" class="font-semibold">your</span> phone. Only the phone will ring when triggered.
+        </p>
+        <div class="my-5 flex justify-center">
+          <div id="qrcode-box" class="p-4 bg-white rounded-2xl border-2 border-dashed border-sage/30 inline-block"></div>
+        </div>
+        <p id="meza-modal-status" class="text-xs font-semibold opacity-65 mb-4">
+          Waiting for phone to scan &amp; activate...
+        </p>
+        <button id="modal-ring-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span>Let's Make MezaFinder Up!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+    if (localStorage.getItem("hap_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+    });
+    refreshIcons();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
+      authDomain: "hfamily1.firebaseapp.com",
+      projectId: "hfamily1",
+      storageBucket: "hfamily1.firebasestorage.app",
+      messagingSenderId: "138836536666",
+      appId: "1:138836536666:web:40e1ee760bc814507b9763",
+      measurementId: "G-VXQQWP1CP0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const CACHE_LAST_USER_KEY = "hap_last_user_v1";
+    const params = new URLSearchParams(window.location.search);
+    const receiverUid = params.get("meza_receiver");
+
+    let currentUid = "";
+    let currentEmail = "";
+    let profileData = { uid: "", name: "Family Member", email: "", bio: "Welcome to your personal Hap.Family dashboard.", avatar: "😊", photo: "" };
+    let selectedEmoji = "😊";
+    let selectedPhoto = "";
+    let mezaState = { paired: false, ring: false };
+    let tasks = [];
+    let medicines = [];
+    let eventsList = [];
+    let groceries = [];
+    let contacts = [];
+    let gratitudeList = [];
+    let unsubMeza = null;
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function defaultNameFromEmail(email = "") {
+      const raw = (email || "Member").split("@")[0];
+      return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Family Member";
+    }
+    function isSafeImage(src = "") {
+      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    }
+
+    // --- Phone Receiver Mode ---
+    if (receiverUid) {
+      document.getElementById("dashboard-view").classList.add("hidden");
+      document.getElementById("receiver-view").classList.remove("hidden");
+      window.refreshIcons();
+
+      let audioCtx = null, alarmInterval = null, phoneIsRinging = false;
+      const playBeep = () => {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(1174, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+      };
+      const startPhoneSound = () => {
+        if (phoneIsRinging) return;
+        phoneIsRinging = true;
+        document.getElementById("receiver-icon-wrap").classList.add("ringing", "bg-terracotta-light", "text-terracotta");
+        document.getElementById("receiver-status").textContent = "🔔 MezaFinder is ringing! Find your phone!";
+        document.getElementById("stop-phone-ring-btn").classList.remove("hidden");
+        playBeep();
+        alarmInterval = setInterval(playBeep, 750);
+      };
+      const stopPhoneSound = () => {
+        phoneIsRinging = false;
+        clearInterval(alarmInterval);
+        document.getElementById("receiver-icon-wrap").classList.remove("ringing", "bg-terracotta-light", "text-terracotta");
+        document.getElementById("receiver-status").textContent = "✅ Connected! Ready to ring when triggered.";
+        document.getElementById("stop-phone-ring-btn").classList.add("hidden");
+      };
+
+      const mezaDocRef = doc(db, "mezafinder", receiverUid);
+      document.getElementById("activate-receiver-btn").addEventListener("click", async () => {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        try { await setDoc(mezaDocRef, { paired: true, ring: false, updatedAt: Date.now() }, { merge: true }); } catch {}
+        document.getElementById("activate-receiver-btn").classList.add("hidden");
+        document.getElementById("receiver-status").textContent = "✅ Connected! Ready to ring when triggered.";
+        onSnapshot(mezaDocRef, (snap) => (snap.data()?.ring === true ? startPhoneSound() : stopPhoneSound()));
+      });
+      document.getElementById("stop-phone-ring-btn").addEventListener("click", async () => {
+        try { await setDoc(mezaDocRef, { ring: false, updatedAt: Date.now() }, { merge: true }); } catch {}
+        stopPhoneSound();
+      });
+    }
+
+    // --- UI Renderers ---
+    function updateKpis() {
+      document.getElementById("kpi-tasks").textContent = tasks.filter(t => !t.done).length;
+      document.getElementById("kpi-groceries").textContent = groceries.filter(g => !g.done).length;
+      document.getElementById("kpi-events").textContent = eventsList.length;
+      document.getElementById("kpi-contacts").textContent = contacts.length;
+    }
+
+    function applyProfileUI() {
+      document.getElementById("user-name").textContent = profileData.name;
+      document.getElementById("user-greeting").textContent = profileData.bio;
+      document.getElementById("meza-owner-name").textContent = profileData.name;
+      const avatarBox = document.getElementById("user-avatar");
+      if (isSafeImage(profileData.photo)) {
+        avatarBox.innerHTML = `<img src="${escapeHtml(profileData.photo)}" alt="${escapeHtml(profileData.name)}" class="w-full h-full object-cover rounded-2xl" />`;
+      } else {
+        avatarBox.textContent = profileData.avatar || "😊";
+      }
+    }
+
+    function renderPhotoPreview() {
+      const img = document.getElementById("profile-photo-preview");
+      const emoji = document.getElementById("profile-photo-emoji");
+      if (isSafeImage(selectedPhoto)) {
+        img.src = selectedPhoto;
+        img.classList.remove("hidden");
+        emoji.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        img.src = "";
+        emoji.classList.remove("hidden");
+        emoji.textContent = selectedEmoji || "😊";
+      }
+    }
+
+    function renderMezaUI() {
+      const pill = document.getElementById("finder-status-pill");
+      const modalStatus = document.getElementById("meza-modal-status");
+      const ringBtn = document.getElementById("ring-btn");
+      const ringText = document.getElementById("ring-btn-text");
+      const modalRingBtn = document.getElementById("modal-ring-btn");
+
+      if (mezaState.paired) {
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-sage"></span> MezaFinder: Phone Connected`;
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light border border-sage/20";
+        modalStatus.textContent = "✅ Phone connected! Ringing plays only on the phone.";
+      } else {
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-charcoal/30 dark:bg-white/30"></span> MezaFinder: Not Paired`;
+        modalStatus.textContent = "Waiting for phone to scan & activate...";
+      }
+
+      if (mezaState.ring) {
+        ringBtn.classList.add("bg-terracotta", "text-white", "ringing");
+        ringText.textContent = "Stop Phone Ringing";
+        modalRingBtn.querySelector("span").textContent = "Stop Phone Ringing";
+      } else {
+        ringBtn.classList.remove("bg-terracotta", "ringing");
+        ringText.textContent = "Let's Make MezaFinder Up!";
+        modalRingBtn.querySelector("span").textContent = "Let's Make MezaFinder Up!";
+      }
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("task-list");
+      list.innerHTML = tasks.length
+        ? tasks.map(t => `
+            <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream/65 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <label class="flex items-center gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${t.done ? "checked" : ""} data-toggle-task="${t.id}" class="w-4 h-4 accent-sage" />
+                <span class="text-sm ${t.done ? "line-through opacity-45" : ""}">${escapeHtml(t.text)}</span>
+              </label>
+              <button type="button" data-del-task="${t.id}" class="opacity-40 hover:opacity-100 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">No personal reminders yet.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-toggle-task]").forEach(el => el.addEventListener("change", () => {
+        const id = Number(el.dataset.toggleTask);
+        tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+        saveTasks();
+      }));
+      list.querySelectorAll("[data-del-task]").forEach(el => el.addEventListener("click", () => {
+        const id = Number(el.dataset.delTask);
+        tasks = tasks.filter(t => t.id !== id);
+        saveTasks();
+      }));
+    }
+
+    async function saveTasks() {
+      if (!currentUid) return;
+      localStorage.setItem(`hap_tasks_${currentUid}`, JSON.stringify(tasks));
+      renderTasks();
+      try { await setDoc(doc(db, "tasks", currentUid), { items: tasks }); } catch {}
+    }
+
+    function renderMedicines() {
+      const list = document.getElementById("med-list");
+      const taken = medicines.filter(m => m.taken).length;
+      document.getElementById("med-progress-text").textContent = `${taken} / ${medicines.length} Taken`;
+      list.innerHTML = medicines.length
+        ? medicines.map(m => `
+            <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream/75 dark:bg-[#161816] border border-sage/15 dark:border-white/10">
+              <label class="flex items-center gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${m.taken ? "checked" : ""} data-toggle-med="${m.id}" class="w-4 h-4 accent-terracotta" />
+                <div>
+                  <div class="text-sm font-semibold ${m.taken ? "line-through opacity-45" : ""}">
+                    ${escapeHtml(m.name)} <span class="text-xs font-normal text-terracotta">&bull; ${escapeHtml(m.time)}</span>
+                  </div>
+                  ${m.note ? `<div class="text-[11px] opacity-60">${escapeHtml(m.note)}</div>` : ""}
+                </div>
+              </label>
+              <button type="button" data-del-med="${m.id}" class="opacity-40 hover:opacity-100 hover:text-terracotta"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">No medicines added yet.</li>`;
+      window.refreshIcons();
+      list.querySelectorAll("[data-toggle-med]").forEach(el => el.addEventListener("change", () => {
+        const id = Number(el.dataset.toggleMed);
+        medicines = medicines.map(m => m.id === id ? { ...m, taken: !m.taken } : m);
+        saveMedicines();
+      }));
+      list.querySelectorAll("[data-del-med]").forEach(el => el.addEventListener("click", () => {
+        const id = Number(el.dataset.delMed);
+        medicines = medicines.filter(m => m.id !== id);
+        saveMedicines();
+      }));
+    }
+
+    async function saveMedicines() {
+      if (!currentUid) return;
+      localStorage.setItem(`hap_meds_${currentUid}`, JSON.stringify(medicines));
+      renderMedicines();
+      try { await setDoc(doc(db, "medicines", currentUid), { items: medicines }); } catch {}
+    }
+
+    function renderEvents() {
+      const list = document.getElementById("event-list");
+      list.innerHTML = eventsList.length
+        ? eventsList.map(ev => `
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <div>
+                <div class="text-xs font-bold">${escapeHtml(ev.title)}</div>
+                <div class="text-[11px] opacity-60">${escapeHtml(ev.date)} &bull; by ${escapeHtml(ev.by || "Family")}</div>
+              </div>
+              <button type="button" data-del-ev="${ev.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">No upcoming events yet.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-del-ev]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delEv);
+        eventsList = eventsList.filter(e => e.id !== id);
+        localStorage.setItem("hap_shared_events", JSON.stringify(eventsList));
+        renderEvents();
+        try { await setDoc(doc(db, "events", "shared"), { items: eventsList }); } catch {}
+      }));
+    }
+
+    function renderGroceries() {
+      const list = document.getElementById("grocery-list");
+      list.innerHTML = groceries.length
+        ? groceries.map(g => `
+            <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" ${g.done ? "checked" : ""} data-toggle-g="${g.id}" class="w-4 h-4 accent-terracotta" />
+                <span class="text-xs ${g.done ? "line-through opacity-45" : ""}">${escapeHtml(g.text)}</span>
+              </label>
+              <button type="button" data-del-g="${g.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">Grocery list is empty.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-toggle-g]").forEach(el => el.addEventListener("change", async () => {
+        const id = Number(el.dataset.toggleG);
+        groceries = groceries.map(g => g.id === id ? { ...g, done: !g.done } : g);
+        localStorage.setItem("hap_shared_groceries", JSON.stringify(groceries));
+        renderGroceries();
+        try { await setDoc(doc(db, "groceries", "shared"), { items: groceries }); } catch {}
+      }));
+      list.querySelectorAll("[data-del-g]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delG);
+        groceries = groceries.filter(g => g.id !== id);
+        localStorage.setItem("hap_shared_groceries", JSON.stringify(groceries));
+        renderGroceries();
+        try { await setDoc(doc(db, "groceries", "shared"), { items: groceries }); } catch {}
+      }));
+    }
+
+    function renderContacts() {
+      const list = document.getElementById("contact-list");
+      list.innerHTML = contacts.length
+        ? contacts.map(c => `
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <div>
+                <div class="text-xs font-bold">${escapeHtml(c.label)}</div>
+                <div class="text-[11px] text-terracotta font-semibold">${escapeHtml(c.phone)}</div>
+              </div>
+              <button type="button" data-del-c="${c.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">Save emergency or doctor numbers here.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-del-c]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delC);
+        contacts = contacts.filter(c => c.id !== id);
+        localStorage.setItem("hap_shared_contacts", JSON.stringify(contacts));
+        renderContacts();
+        try { await setDoc(doc(db, "contacts", "shared"), { items: contacts }); } catch {}
+      }));
+    }
+
+    function renderGratitude() {
+      const list = document.getElementById("gratitude-list");
+      list.innerHTML = gratitudeList.length
+        ? gratitudeList.map(g => `
+            <li class="flex items-start justify-between gap-2 p-3 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <div class="text-xs">
+                <p class="italic">"${escapeHtml(g.text)}"</p>
+                <span class="text-[10px] font-bold text-sage">— ${escapeHtml(g.by || "Family")}</span>
+              </div>
+              <button type="button" data-del-gr="${g.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">Share a happy moment from today.</li>`;
+      window.refreshIcons();
+      list.querySelectorAll("[data-del-gr]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delGr);
+        gratitudeList = gratitudeList.filter(g => g.id !== id);
+        localStorage.setItem("hap_shared_gratitude", JSON.stringify(gratitudeList));
+        renderGratitude();
+        try { await setDoc(doc(db, "gratitude", "shared"), { items: gratitudeList }); } catch {}
+      }));
+    }
+
+    // --- Wire Forms & Modals ---
+    const profileModal = document.getElementById("profile-modal");
+    const mezaModal = document.getElementById("meza-modal");
+
+    function highlightEmoji() {
+      document.querySelectorAll(".emoji-opt").forEach(btn => {
+        const active = btn.dataset.emoji === selectedEmoji;
+        btn.classList.toggle("border-sage", active);
+        btn.classList.toggle("bg-sage-light", active);
+        btn.classList.toggle("dark:bg-sage/20", active);
+        btn.classList.toggle("border-transparent", !active);
+      });
+    }
+
+    function openProfileModal() {
+      selectedEmoji = profileData.avatar || "😊";
+      selectedPhoto = profileData.photo || "";
+      document.getElementById("profile-name-input").value = profileData.name;
+      document.getElementById("profile-bio-input").value = profileData.bio;
+      document.getElementById("profile-photo-input").value = "";
+      highlightEmoji();
+      renderPhotoPreview();
+      profileModal.classList.remove("hidden");
+      profileModal.classList.add("flex");
+      window.refreshIcons();
+    }
+
+    document.getElementById("open-profile-btn").addEventListener("click", openProfileModal);
+    document.getElementById("avatar-trigger").addEventListener("click", openProfileModal);
+    document.getElementById("close-profile-btn").addEventListener("click", () => {
+      profileModal.classList.add("hidden"); profileModal.classList.remove("flex");
+    });
+    document.querySelectorAll(".emoji-opt").forEach(btn => btn.addEventListener("click", () => {
+      selectedEmoji = btn.dataset.emoji;
+      highlightEmoji();
+      if (!selectedPhoto) renderPhotoPreview();
+    }));
+    document.getElementById("profile-photo-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240; canvas.height = 240;
+          canvas.getContext("2d").drawImage(img, 0, 0, 240, 240);
+          selectedPhoto = canvas.toDataURL("image/jpeg", 0.78);
+          renderPhotoPreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("remove-photo-btn").addEventListener("click", () => {
+      selectedPhoto = "";
+      document.getElementById("profile-photo-input").value = "";
+      renderPhotoPreview();
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUid) return;
+      profileData = {
+        uid: currentUid,
+        name: document.getElementById("profile-name-input").value.trim(),
+        email: currentEmail,
+        bio: document.getElementById("profile-bio-input").value.trim(),
+        avatar: selectedEmoji,
+        photo: selectedPhoto,
+        updatedAt: Date.now(),
+      };
+      localStorage.setItem(`hap_profile_${currentUid}`, JSON.stringify(profileData));
+      localStorage.setItem(CACHE_LAST_USER_KEY, JSON.stringify(profileData));
+      applyProfileUI();
+      profileModal.classList.add("hidden"); profileModal.classList.remove("flex");
+      showToast("Profile updated!");
+      try { await setDoc(doc(db, "profiles", currentUid), profileData, { merge: true }); } catch {}
+    });
+
+    function openMezaModal() {
+      if (!currentUid) return;
+      const box = document.getElementById("qrcode-box");
+      box.innerHTML = "";
+      const pairUrl = `${window.location.origin}${window.location.pathname}?meza_receiver=${currentUid}`;
+      if (window.QRCode) new QRCode(box, { text: pairUrl, width: 170, height: 170, colorDark: "#2B2B2B", colorLight: "#FFFFFF" });
+      mezaModal.classList.remove("hidden"); mezaModal.classList.add("flex");
+      window.refreshIcons();
+    }
+
+    async function toggleRemoteRing() {
+      if (!currentUid) return;
+      if (!mezaState.paired) { openMezaModal(); showToast("Scan the QR code on your phone first."); return; }
+      const nextRing = !mezaState.ring;
+      mezaState.ring = nextRing;
+      renderMezaUI();
+      showToast(nextRing ? "Signal sent! Your phone is ringing." : "Ringing stopped.");
+      try { await setDoc(doc(db, "mezafinder", currentUid), { ring: nextRing, updatedAt: Date.now() }, { merge: true }); } catch {}
+    }
+
+    document.getElementById("open-meza-btn").addEventListener("click", openMezaModal);
+    document.getElementById("close-meza-btn").addEventListener("click", () => { mezaModal.classList.add("hidden"); mezaModal.classList.remove("flex"); });
+    document.getElementById("ring-btn").addEventListener("click", toggleRemoteRing);
+    document.getElementById("modal-ring-btn").addEventListener("click", toggleRemoteRing);
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      try { localStorage.removeItem(CACHE_LAST_USER_KEY); } catch {}
+      try { await signOut(auth); } catch {}
+      window.location.href = "login-hfamily.html";
+    });
+
+    document.getElementById("task-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("task-input");
+      tasks.unshift({ id: Date.now(), text: input.value.trim(), done: false });
+      input.value = "";
+      saveTasks();
+    });
+
+    document.getElementById("med-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      medicines.push({
+        id: Date.now(),
+        name: document.getElementById("med-name").value.trim(),
+        time: document.getElementById("med-time").value.trim(),
+        note: document.getElementById("med-note").value.trim(),
+        taken: false,
+      });
+      e.target.reset();
+      saveMedicines();
+      showToast("Medicine added!");
+    });
+
+    document.getElementById("event-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      eventsList.unshift({
+        id: Date.now(),
+        title: document.getElementById("event-title").value.trim(),
+        date: document.getElementById("event-date").value,
+        by: profileData.name,
+      });
+      e.target.reset();
+      localStorage.setItem("hap_shared_events", JSON.stringify(eventsList));
+      renderEvents();
+      try { await setDoc(doc(db, "events", "shared"), { items: eventsList }); } catch {}
+    });
+
+    document.getElementById("grocery-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("grocery-input");
+      groceries.unshift({ id: Date.now(), text: input.value.trim(), done: false });
+      input.value = "";
+      localStorage.setItem("hap_shared_groceries", JSON.stringify(groceries));
+      renderGroceries();
+      try { await setDoc(doc(db, "groceries", "shared"), { items: groceries }); } catch {}
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      contacts.unshift({
+        id: Date.now(),
+        label: document.getElementById("contact-label").value.trim(),
+        phone: document.getElementById("contact-phone").value.trim(),
+      });
+      e.target.reset();
+      localStorage.setItem("hap_shared_contacts", JSON.stringify(contacts));
+      renderContacts();
+      try { await setDoc(doc(db, "contacts", "shared"), { items: contacts }); } catch {}
+    });
+
+    document.getElementById("gratitude-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("gratitude-input");
+      gratitudeList.unshift({ id: Date.now(), text: input.value.trim(), by: profileData.name });
+      input.value = "";
+      localStorage.setItem("hap_shared_gratitude", JSON.stringify(gratitudeList));
+      renderGratitude();
+      try { await setDoc(doc(db, "gratitude", "shared"), { items: gratitudeList }); } catch {}
+    });
+
+    // --- Auth & Per-Account Sync ---
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (!receiverUid) window.location.href = "login-hfamily.html";
+        return;
+      }
+      if (unsubMeza) { unsubMeza(); unsubMeza = null; }
+
+      currentUid = user.uid;
+      currentEmail = user.email || "";
+      const emailLower = currentEmail.toLowerCase();
+      const isMom = emailLower.includes("mother") || emailLower.includes("mom");
+      const isFather = emailLower.includes("father") || emailLower.includes("dad");
+
+      // Strict per-account baseline
+      profileData = {
+        uid: currentUid,
+        name: user.displayName || defaultNameFromEmail(currentEmail),
+        email: currentEmail,
+        bio: isMom ? "Have a wonderful day. Don't forget your medicines below!" : "Welcome to your personal Hap.Family dashboard.",
+        avatar: isMom ? "🌿" : isFather ? "☕" : "😊",
+        photo: "",
+      };
+      document.getElementById("user-badge-text").textContent = isMom ? "Mom & Heart of Home" : isFather ? "Dad & Storyteller" : "Hap.Family Member";
+
+      try {
+        const cachedProfile = JSON.parse(localStorage.getItem(`hap_profile_${currentUid}`) || "null");
+        if (cachedProfile && (!cachedProfile.uid || cachedProfile.uid === currentUid)) {
+          profileData = { ...profileData, ...cachedProfile, uid: currentUid, email: currentEmail };
+        }
+      } catch {}
+      applyProfileUI();
+
+      // Load cached personal + shared items
+      try { tasks = JSON.parse(localStorage.getItem(`hap_tasks_${currentUid}`) || "[]"); } catch { tasks = []; }
+      renderTasks();
+
+      if (isMom) {
+        document.getElementById("mom-medicines-section").classList.remove("hidden");
+        try { medicines = JSON.parse(localStorage.getItem(`hap_meds_${currentUid}`) || "[]"); } catch { medicines = []; }
+        renderMedicines();
+      } else {
+        document.getElementById("mom-medicines-section").classList.add("hidden");
+      }
+
+      try { eventsList = JSON.parse(localStorage.getItem("hap_shared_events") || "[]"); } catch { eventsList = []; }
+      try { groceries = JSON.parse(localStorage.getItem("hap_shared_groceries") || "[]"); } catch { groceries = []; }
+      try { contacts = JSON.parse(localStorage.getItem("hap_shared_contacts") || "[]"); } catch { contacts = []; }
+      try { gratitudeList = JSON.parse(localStorage.getItem("hap_shared_gratitude") || "[]"); } catch { gratitudeList = []; }
+      renderEvents(); renderGroceries(); renderContacts(); renderGratitude();
+
+      // Sync Firestore in parallel
+      getDoc(doc(db, "profiles", currentUid)).then(snap => {
+        if (currentUid !== user.uid || !snap.exists()) return;
+        const remote = snap.data();
+        profileData = {
+          uid: currentUid,
+          name: remote.name || user.displayName || defaultNameFromEmail(currentEmail),
+          email: currentEmail,
+          bio: remote.bio || profileData.bio,
+          avatar: remote.avatar || profileData.avatar,
+          photo: isSafeImage(remote.photo) ? remote.photo : "",
+        };
+        localStorage.setItem(`hap_profile_${currentUid}`, JSON.stringify(profileData));
+        localStorage.setItem(CACHE_LAST_USER_KEY, JSON.stringify(profileData));
+        applyProfileUI();
+      }).catch(() => {});
+
+      getDoc(doc(db, "tasks", currentUid)).then(snap => {
+        if (currentUid === user.uid && snap.exists() && Array.isArray(snap.data().items)) {
+          tasks = snap.data().items; renderTasks();
+        }
+      }).catch(() => {});
+
+      if (isMom) {
+        getDoc(doc(db, "medicines", currentUid)).then(snap => {
+          if (currentUid === user.uid && snap.exists() && Array.isArray(snap.data().items)) {
+            medicines = snap.data().items; renderMedicines();
+          }
+        }).catch(() => {});
+      }
+
+      for (const [colName, setter, renderer, cacheKey] of [
+        ["events", v => eventsList = v, renderEvents, "hap_shared_events"],
+        ["groceries", v => groceries = v, renderGroceries, "hap_shared_groceries"],
+        ["contacts", v => contacts = v, renderContacts, "hap_shared_contacts"],
+        ["gratitude", v => gratitudeList = v, renderGratitude, "hap_shared_gratitude"],
+      ]) {
+        getDoc(doc(db, colName, "shared")).then(snap => {
+          if (snap.exists() && Array.isArray(snap.data().items)) {
+            setter(snap.data().items);
+            localStorage.setItem(cacheKey, JSON.stringify(snap.data().items));
+            renderer();
+          }
+        }).catch(() => {});
+      }
+
+      try {
+        unsubMeza = onSnapshot(doc(db, "mezafinder", currentUid), (snap) => {
+          mezaState = snap.exists() ? snap.data() : { paired: false, ring: false };
+          renderMezaUI();
+        });
+      } catch {}
+    });
+  </script>
+</body>
+</html>
