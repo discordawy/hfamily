@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard | Happy Family (Hap.Family)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
   <!-- Website Icon -->
-<link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
-<link rel="shortcut icon" href="icon.png" />
-<link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="shortcut icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -67,7 +69,9 @@
         <i data-lucide="bell-off" class="w-4 h-4"></i>
         <span>I Found My Phone! Stop Sound</span>
       </button>
-      <p class="text-[11px] opacity-50 mt-5">Keep this tab open on your phone for instant ringing.</p>
+      <p class="text-[11px] opacity-50 mt-5">
+        Browser tabs can be paused by the OS on deep lock; keep this tab open and enable Screen Wake Lock for best results.
+      </p>
     </div>
   </div>
 
@@ -76,7 +80,12 @@
     <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 shrink-0">
-          <img src="icon.png" alt="Happy Family" class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0" />
+          <img
+            src="icon.png"
+            alt="Happy Family"
+            class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))"
+          />
           <div class="leading-tight hidden sm:block">
             <span class="font-serif font-bold text-lg block">Happy Family</span>
             <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Hap.Family</span>
@@ -87,6 +96,11 @@
           <a href="mess.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm" title="Go to Messages">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span class="hidden md:inline">Messages</span>
+          </a>
+
+          <a href="guide.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-90 hover:opacity-100 transition" title="How to Use">
+            <i data-lucide="book-open" class="w-4 h-4 text-sage"></i>
+            <span class="hidden md:inline">Guide</span>
           </a>
 
           <button id="open-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-90 hover:opacity-100 transition" title="Edit Profile">
@@ -232,17 +246,14 @@
 
       <!-- Two-Column Core Tools: Shared Events + Shared Groceries -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Shared Family Calendar -->
         <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
-                <i data-lucide="calendar" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h2 class="font-serif text-xl font-bold">Family Calendar</h2>
-                <p class="text-[11px] opacity-60">Shared across all 4 members</p>
-              </div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold">Family Calendar</h2>
+              <p class="text-[11px] opacity-60">Shared across all 4 members</p>
             </div>
           </div>
 
@@ -254,17 +265,14 @@
           <ul id="event-list" class="space-y-2 max-h-64 overflow-y-auto"></ul>
         </section>
 
-        <!-- Shared Grocery & Household List -->
         <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
-                <i data-lucide="shopping-basket" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h2 class="font-serif text-xl font-bold">Grocery &amp; Home List</h2>
-                <p class="text-[11px] opacity-60">Shared shopping checklist</p>
-              </div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+              <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold">Grocery &amp; Home List</h2>
+              <p class="text-[11px] opacity-60">Shared shopping checklist</p>
             </div>
           </div>
 
@@ -278,7 +286,6 @@
 
       <!-- Two-Column Important Utilities: Emergency Contacts + Daily Gratitude -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Emergency & Important Contacts -->
         <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
           <div class="flex items-center gap-2.5 mb-4">
             <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
@@ -298,7 +305,6 @@
           <ul id="contact-list" class="space-y-2 max-h-60 overflow-y-auto"></ul>
         </section>
 
-        <!-- Shared Gratitude & Family Pulse -->
         <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
           <div class="flex items-center gap-2.5 mb-4">
             <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
@@ -427,10 +433,16 @@
         <p id="meza-modal-status" class="text-xs font-semibold opacity-65 mb-4">
           Waiting for phone to scan &amp; activate...
         </p>
-        <button id="modal-ring-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center justify-center gap-2">
-          <i data-lucide="bell-ring" class="w-4 h-4"></i>
-          <span>Let's Make MezaFinder Up!</span>
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="modal-ring-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center justify-center gap-2">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+            <span>Let's Make MezaFinder Up!</span>
+          </button>
+          <button id="remove-device-btn" type="button" class="w-full py-2.5 rounded-xl bg-cream dark:bg-[#161816] border border-terracotta/40 text-terracotta text-sm font-semibold hover:bg-terracotta-light dark:hover:bg-terracotta/20 transition inline-flex items-center justify-center gap-2">
+            <i data-lucide="unlink" class="w-4 h-4"></i>
+            <span>Remove Device</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -464,7 +476,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
@@ -489,7 +501,7 @@
     let profileData = { uid: "", name: "Family Member", email: "", bio: "Welcome to your personal Hap.Family dashboard.", avatar: "😊", photo: "" };
     let selectedEmoji = "😊";
     let selectedPhoto = "";
-    let mezaState = { paired: false, ring: false };
+    let mezaState = { paired: false, ring: false, sessionId: "" };
     let tasks = [];
     let medicines = [];
     let eventsList = [];
@@ -509,53 +521,170 @@
       return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
     }
 
-    // --- Phone Receiver Mode ---
+    // --- Phone Receiver Mode (Wake Lock + Audio Loop + Vibration + Unpair Support) ---
     if (receiverUid) {
       document.getElementById("dashboard-view").classList.add("hidden");
       document.getElementById("receiver-view").classList.remove("hidden");
       window.refreshIcons();
 
-      let audioCtx = null, alarmInterval = null, phoneIsRinging = false;
+      const mezaDocRef = doc(db, "mezafinder", receiverUid);
+      let wakeLock = null;
+      let audioCtx = null;
+      let alarmTimer = null;
+      let phoneIsRinging = false;
+      let activeSessionId = localStorage.getItem(`hap_meza_session_${receiverUid}`) || "";
+      let unsubReceiver = null;
+
+      function createChimeDataUri() {
+        const sampleRate = 8000;
+        const duration = 0.6;
+        const samples = Math.floor(sampleRate * duration);
+        const buffer = new ArrayBuffer(44 + samples * 2);
+        const view = new DataView(buffer);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + samples * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, samples * 2, true);
+
+        for (let i = 0; i < samples; i++) {
+          const t = i / sampleRate;
+          const freq = t < 0.25 ? 880 : 1174;
+          const env = Math.sin(Math.min(1, (t % 0.3) / 0.03) * Math.PI * 0.5);
+          const val = Math.sin(2 * Math.PI * freq * t) * env * 0.6;
+          view.setInt16(44 + i * 2, val * 32767, true);
+        }
+
+        let binary = "";
+        const bytes = new Uint8Array(buffer);
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return "data:audio/wav;base64," + btoa(binary);
+      }
+
+      const alarmAudio = new Audio(createChimeDataUri());
+      alarmAudio.loop = true;
+
+      async function requestWakeLock() {
+        try {
+          if ("wakeLock" in navigator && document.visibilityState === "visible") {
+            wakeLock = await navigator.wakeLock.request("screen");
+          }
+        } catch {}
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && activeSessionId) {
+          requestWakeLock();
+          if (phoneIsRinging) alarmAudio.play().catch(() => {});
+        }
+      });
+
       const playBeep = () => {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "square";
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-        osc.frequency.setValueAtTime(1174, audioCtx.currentTime + 0.15);
-        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(1174, audioCtx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } catch {}
+        if ("vibrate" in navigator) {
+          try { navigator.vibrate([500, 200, 500, 200, 700]); } catch {}
+        }
       };
+
       const startPhoneSound = () => {
         if (phoneIsRinging) return;
         phoneIsRinging = true;
         document.getElementById("receiver-icon-wrap").classList.add("ringing", "bg-terracotta-light", "text-terracotta");
         document.getElementById("receiver-status").textContent = "🔔 MezaFinder is ringing! Find your phone!";
         document.getElementById("stop-phone-ring-btn").classList.remove("hidden");
+        alarmAudio.play().catch(() => {});
         playBeep();
-        alarmInterval = setInterval(playBeep, 750);
+        alarmTimer = setInterval(playBeep, 1200);
       };
+
       const stopPhoneSound = () => {
         phoneIsRinging = false;
-        clearInterval(alarmInterval);
+        clearInterval(alarmTimer);
+        alarmTimer = null;
+        alarmAudio.pause();
+        alarmAudio.currentTime = 0;
+        if ("vibrate" in navigator) {
+          try { navigator.vibrate(0); } catch {}
+        }
         document.getElementById("receiver-icon-wrap").classList.remove("ringing", "bg-terracotta-light", "text-terracotta");
-        document.getElementById("receiver-status").textContent = "✅ Connected! Ready to ring when triggered.";
         document.getElementById("stop-phone-ring-btn").classList.add("hidden");
       };
 
-      const mezaDocRef = doc(db, "mezafinder", receiverUid);
+      const resetToUnpaired = (msg = "Device was removed from MezaFinder.") => {
+        stopPhoneSound();
+        activeSessionId = "";
+        localStorage.removeItem(`hap_meza_session_${receiverUid}`);
+        if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+        document.getElementById("activate-receiver-btn").classList.remove("hidden");
+        document.getElementById("receiver-status").textContent = msg;
+      };
+
       document.getElementById("activate-receiver-btn").addEventListener("click", async () => {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-        try { await setDoc(mezaDocRef, { paired: true, ring: false, updatedAt: Date.now() }, { merge: true }); } catch {}
+        if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
+        alarmAudio.play().then(() => { alarmAudio.pause(); alarmAudio.currentTime = 0; }).catch(() => {});
+        await requestWakeLock();
+
+        const sessionId = "dev_" + Math.random().toString(36).slice(2, 10);
+        activeSessionId = sessionId;
+        localStorage.setItem(`hap_meza_session_${receiverUid}`, sessionId);
+
+        try {
+          await setDoc(mezaDocRef, {
+            paired: true,
+            ring: false,
+            sessionId,
+            deviceLabel: navigator.platform || "Mobile Browser",
+            updatedAt: Date.now(),
+          }, { merge: true });
+        } catch {}
+
         document.getElementById("activate-receiver-btn").classList.add("hidden");
-        document.getElementById("receiver-status").textContent = "✅ Connected! Ready to ring when triggered.";
-        onSnapshot(mezaDocRef, (snap) => (snap.data()?.ring === true ? startPhoneSound() : stopPhoneSound()));
+        document.getElementById("receiver-status").textContent = "✅ Connected! Keep screen awake if possible.";
+
+        if (unsubReceiver) unsubReceiver();
+        unsubReceiver = onSnapshot(mezaDocRef, (snap) => {
+          if (!snap.exists()) return resetToUnpaired("Device unpaired. Tap below to pair again.");
+          const data = snap.data();
+          if (!data.paired || (data.sessionId && data.sessionId !== activeSessionId)) {
+            return resetToUnpaired("Device removed from dashboard. Tap below to pair again.");
+          }
+          if (data.ring === true) {
+            startPhoneSound();
+          } else {
+            stopPhoneSound();
+            document.getElementById("receiver-status").textContent = "✅ Connected! Ready to ring when triggered.";
+          }
+        });
       });
+
       document.getElementById("stop-phone-ring-btn").addEventListener("click", async () => {
         try { await setDoc(mezaDocRef, { ring: false, updatedAt: Date.now() }, { merge: true }); } catch {}
         stopPhoneSound();
+        document.getElementById("receiver-status").textContent = "✅ Connected! Ready to ring when triggered.";
       });
     }
 
@@ -600,14 +729,18 @@
       const ringBtn = document.getElementById("ring-btn");
       const ringText = document.getElementById("ring-btn-text");
       const modalRingBtn = document.getElementById("modal-ring-btn");
+      const removeBtn = document.getElementById("remove-device-btn");
 
       if (mezaState.paired) {
         pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-sage"></span> MezaFinder: Phone Connected`;
         pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light border border-sage/20";
-        modalStatus.textContent = "✅ Phone connected! Ringing plays only on the phone.";
+        modalStatus.textContent = `✅ Connected (${mezaState.deviceLabel || "Mobile Browser"}).`;
+        removeBtn.disabled = false;
       } else {
         pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-charcoal/30 dark:bg-white/30"></span> MezaFinder: Not Paired`;
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cream dark:bg-[#161816] opacity-75 border border-sage/15 dark:border-white/10";
         modalStatus.textContent = "Waiting for phone to scan & activate...";
+        removeBtn.disabled = true;
       }
 
       if (mezaState.ring) {
@@ -877,6 +1010,7 @@
       box.innerHTML = "";
       const pairUrl = `${window.location.origin}${window.location.pathname}?meza_receiver=${currentUid}`;
       if (window.QRCode) new QRCode(box, { text: pairUrl, width: 170, height: 170, colorDark: "#2B2B2B", colorLight: "#FFFFFF" });
+      renderMezaUI();
       mezaModal.classList.remove("hidden"); mezaModal.classList.add("flex");
       window.refreshIcons();
     }
@@ -890,6 +1024,22 @@
       showToast(nextRing ? "Signal sent! Your phone is ringing." : "Ringing stopped.");
       try { await setDoc(doc(db, "mezafinder", currentUid), { ring: nextRing, updatedAt: Date.now() }, { merge: true }); } catch {}
     }
+
+    document.getElementById("remove-device-btn").addEventListener("click", async () => {
+      if (!currentUid) return;
+      mezaState = { paired: false, ring: false, sessionId: "" };
+      renderMezaUI();
+      showToast("Device removed from MezaFinder.");
+      try {
+        await setDoc(doc(db, "mezafinder", currentUid), {
+          paired: false,
+          ring: false,
+          sessionId: "",
+          updatedAt: Date.now(),
+        }, { merge: true });
+        await deleteDoc(doc(db, "mezafinder", currentUid)).catch(() => {});
+      } catch {}
+    });
 
     document.getElementById("open-meza-btn").addEventListener("click", openMezaModal);
     document.getElementById("close-meza-btn").addEventListener("click", () => { mezaModal.classList.add("hidden"); mezaModal.classList.remove("flex"); });
@@ -985,7 +1135,6 @@
       const isMom = emailLower.includes("mother") || emailLower.includes("mom");
       const isFather = emailLower.includes("father") || emailLower.includes("dad");
 
-      // Strict per-account baseline
       profileData = {
         uid: currentUid,
         name: user.displayName || defaultNameFromEmail(currentEmail),
@@ -1004,7 +1153,6 @@
       } catch {}
       applyProfileUI();
 
-      // Load cached personal + shared items
       try { tasks = JSON.parse(localStorage.getItem(`hap_tasks_${currentUid}`) || "[]"); } catch { tasks = []; }
       renderTasks();
 
@@ -1022,7 +1170,6 @@
       try { gratitudeList = JSON.parse(localStorage.getItem("hap_shared_gratitude") || "[]"); } catch { gratitudeList = []; }
       renderEvents(); renderGroceries(); renderContacts(); renderGratitude();
 
-      // Sync Firestore in parallel
       getDoc(doc(db, "profiles", currentUid)).then(snap => {
         if (currentUid !== user.uid || !snap.exists()) return;
         const remote = snap.data();
@@ -1070,7 +1217,7 @@
 
       try {
         unsubMeza = onSnapshot(doc(db, "mezafinder", currentUid), (snap) => {
-          mezaState = snap.exists() ? snap.data() : { paired: false, ring: false };
+          mezaState = snap.exists() ? snap.data() : { paired: false, ring: false, sessionId: "" };
           renderMezaUI();
         });
       } catch {}
