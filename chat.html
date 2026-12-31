@@ -565,10 +565,20 @@
       try {
         return await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
       } catch (mediaErr) {
-        if (mediaErr.name === "NotFoundError" || mediaErr.name === "NotReadableError") {
-          const audioOnly = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
-          showToast("Camera unavailable — joined with microphone only.");
-          return audioOnly;
+        if (
+          mediaErr.name === "NotFoundError" ||
+          mediaErr.name === "NotReadableError" ||
+          mediaErr.name === "NotAllowedError" ||
+          mediaErr.name === "PermissionDeniedError"
+        ) {
+          try {
+            const audioOnly = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+            showToast("Camera blocked/unavailable — joined with mic only.");
+            return audioOnly;
+          } catch {
+            showToast("Mic & camera blocked — joined listen-only.");
+            return null;
+          }
         }
         throw mediaErr;
       }
@@ -581,9 +591,6 @@
 
       activeCallSession = sessionId;
       localStream = await acquireLocalMedia();
-      localVideo.srcObject = localStream;
-      localVideo.muted = true;
-      localVideo.play().catch(() => {});
 
       videoStage.classList.remove("hidden");
       startVideoBtn.classList.add("hidden");
@@ -595,7 +602,14 @@
       remoteVideo.srcObject = remoteStream;
       remoteVideo.muted = false;
 
-      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+      if (localStream) {
+        localVideo.srcObject = localStream;
+        localVideo.muted = true;
+        localVideo.play().catch(() => {});
+        localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+      } else {
+        localVideo.srcObject = null;
+      }
 
       pc.ontrack = (ev) => {
         const stream = ev.streams?.[0];
@@ -672,7 +686,7 @@
           clearCandidateDocs(roomId, "calleeCandidates")
         ]);
         await setupPeerConnection(roomId, true, sessionId);
-        const offer = await pc.createOffer();
+        const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: true });
         await pc.setLocalDescription(offer);
         await setDoc(doc(db, "chats", roomId, "calls", "active"), {
           sessionId,
