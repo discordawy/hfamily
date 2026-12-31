@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Private Chat &amp; Calls | Happy Family (Hap.Family)</title>
+  <title>Family Chat &amp; Calls | Happy Family (Hap.Family)</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
-  <link rel="shortcut icon" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -38,37 +34,27 @@
     body { font-family: "Plus Jakarta Sans", sans-serif; }
     .font-serif { font-family: "Playfair Display", serif; }
     .soft-card { box-shadow: 0 10px 30px -12px rgba(43, 43, 43, 0.08); }
-    .modal-backdrop { background: rgba(20, 22, 20, 0.72); backdrop-filter: blur(6px); }
   </style>
 </head>
-<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors flex flex-col">
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
 
-  <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <img src="icon.png" alt="Happy Family" class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0"
-             onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))" />
-        <div class="leading-tight hidden sm:block">
-          <span class="font-serif font-bold text-lg block">Private Chat</span>
-          <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">1-on-1 &amp; Calls</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="mess.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition">
-          <i data-lucide="users" class="w-4 h-4 text-sage"></i>
-          <span class="hidden md:inline">Family Group</span>
-        </a>
-        <a href="album.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition">
-          <i data-lucide="images" class="w-4 h-4 text-terracotta"></i>
-          <span class="hidden md:inline">Album</span>
-        </a>
-        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="app.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>Dashboard</span>
         </a>
-        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition shrink-0">
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg block">Family Chat</span>
+          <span id="me-status" class="text-[11px] opacity-65">Connecting...</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="mess.html" class="px-3 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition">
+          Group Room
+        </a>
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
         </button>
@@ -76,61 +62,75 @@
     </div>
   </header>
 
-  <!-- Main Chat Layout -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 md:grid-cols-12 gap-4 min-h-[calc(100vh-5rem)]">
-
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Members Sidebar -->
-    <aside class="md:col-span-4 lg:col-span-3 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 flex flex-col gap-3 max-h-[80vh]">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="font-serif font-bold text-lg">Family Members</h2>
-        <span id="member-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sage-light dark:bg-sage/20 text-sage">0</span>
+    <aside class="lg:col-span-4 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 flex flex-col h-[76vh]">
+      <div class="flex items-center justify-between px-2 pb-3 border-b border-sage/10 dark:border-white/10">
+        <h2 class="font-serif text-xl font-bold">Family Members</h2>
+        <span id="member-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light">0</span>
       </div>
-      <div id="members-list" class="space-y-1.5 overflow-y-auto flex-1 pr-1">
-        <div class="text-xs opacity-50 py-6 text-center">Loading members...</div>
+      <div id="members-list" class="mt-3 space-y-2 overflow-y-auto flex-1 pr-1">
+        <div class="text-xs opacity-60 text-center py-8">Loading members...</div>
       </div>
     </aside>
 
-    <!-- Conversation Panel -->
-    <section class="md:col-span-8 lg:col-span-9 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl flex flex-col overflow-hidden max-h-[80vh]">
-
-      <!-- Active Chat Header -->
-      <div id="chat-header" class="px-5 py-3.5 border-b border-sage/15 dark:border-white/10 flex items-center justify-between gap-3">
+    <!-- Chat + Video Panel -->
+    <section class="lg:col-span-8 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl flex flex-col h-[76vh] overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-sage/10 dark:border-white/10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="peer-avatar" class="w-10 h-10 rounded-full bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg overflow-hidden shrink-0 border border-sage/20">👤</div>
+          <div id="peer-avatar" class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg shrink-0 overflow-hidden">
+            <i data-lucide="user" class="w-5 h-5 text-sage"></i>
+          </div>
           <div class="min-w-0">
-            <div id="peer-name" class="font-bold text-sm truncate">Select a member to chat</div>
-            <div id="peer-email" class="text-[11px] opacity-60 truncate">Private 1-on-1 conversation</div>
+            <h1 id="peer-name" class="font-serif text-lg font-bold truncate">Select a member to chat</h1>
+            <p id="peer-sub" class="text-xs opacity-65 truncate">Private 1-on-1 conversation</p>
           </div>
         </div>
-
-        <div id="chat-actions" class="hidden items-center gap-1.5 shrink-0">
-          <a id="peer-profile-link" href="profile.html" class="px-3 py-2 rounded-full bg-cream dark:bg-[#161816] border border-sage/20 dark:border-white/15 text-xs font-semibold hover:bg-sage-light/60 transition inline-flex items-center gap-1.5" title="See Profile">
-            <i data-lucide="user" class="w-3.5 h-3.5 text-sage"></i>
-            <span class="hidden sm:inline">Profile</span>
-          </a>
-          <button id="voice-call-btn" type="button" class="w-9 h-9 rounded-full bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center hover:bg-sage hover:text-white transition" title="Voice Call">
-            <i data-lucide="phone" class="w-4 h-4"></i>
-          </button>
-          <button id="video-call-btn" type="button" class="w-9 h-9 rounded-full bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center hover:bg-terracotta hover:text-white transition" title="Video Call">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="start-video-btn" type="button" disabled class="px-3.5 py-2 rounded-full bg-sage text-white text-xs font-semibold disabled:opacity-40 hover:bg-sage-dark transition inline-flex items-center gap-1.5">
             <i data-lucide="video" class="w-4 h-4"></i>
+            <span>Video Call</span>
+          </button>
+          <button id="hangup-btn" type="button" class="hidden px-3.5 py-2 rounded-full bg-terracotta text-white text-xs font-semibold hover:bg-terracotta-dark transition inline-flex items-center gap-1.5">
+            <i data-lucide="phone-off" class="w-4 h-4"></i>
+            <span>End</span>
           </button>
         </div>
       </div>
 
-      <!-- Messages Feed -->
-      <div id="dm-feed" class="flex-1 overflow-y-auto p-5 space-y-3 bg-cream/35 dark:bg-[#161816]/40">
-        <div class="h-full flex flex-col items-center justify-center text-center opacity-50 py-16">
-          <i data-lucide="message-circle-heart" class="w-10 h-10 mb-2"></i>
-          <p class="text-sm font-semibold">Pick a family member on the left to start a private chat or call.</p>
+      <!-- Video Call Stage -->
+      <div id="video-stage" class="hidden bg-[#111311] text-white p-3 border-b border-white/10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="relative rounded-2xl overflow-hidden bg-black aspect-video">
+            <video id="remote-video" autoplay playsinline class="w-full h-full object-cover"></video>
+            <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 px-2 py-0.5 rounded-full">Family Member</span>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden bg-black aspect-video">
+            <video id="local-video" autoplay playsinline muted class="w-full h-full object-cover mirror"></video>
+            <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 px-2 py-0.5 rounded-full">You</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-2 mt-3">
+          <button id="toggle-mic-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-semibold hover:bg-white/25">Mute Mic</button>
+          <button id="toggle-cam-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-semibold hover:bg-white/25">Hide Camera</button>
+          <span id="call-status" class="text-xs text-white/75 ml-2"></span>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages-box" class="flex-1 overflow-y-auto p-5 space-y-3 flex flex-col justify-center">
+        <div class="text-center opacity-65 space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-medium">Pick a family member on the left to start a private chat or call.</p>
         </div>
       </div>
 
       <!-- Composer -->
-      <form id="dm-form" class="p-3.5 border-t border-sage/15 dark:border-white/10 flex items-center gap-2">
-        <input id="dm-input" type="text" disabled autocomplete="off" placeholder="Select a member first..."
-               class="flex-1 px-4 py-3 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/70 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40 disabled:opacity-50" />
-        <button id="dm-send-btn" type="submit" disabled
-                class="px-5 py-3 rounded-2xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition shadow-sm inline-flex items-center gap-1.5 disabled:opacity-50">
+      <form id="message-form" class="p-4 border-t border-sage/10 dark:border-white/10 flex items-center gap-2.5">
+        <input id="message-input" type="text" disabled placeholder="Select a member first..." class="flex-1 px-4 py-3 rounded-2xl border border-sage/20 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        <button id="send-btn" type="submit" disabled class="px-5 py-3 rounded-2xl bg-sage text-white text-sm font-semibold disabled:opacity-45 hover:bg-sage-dark transition inline-flex items-center gap-1.5">
           <i data-lucide="send" class="w-4 h-4"></i>
           <span>Send</span>
         </button>
@@ -138,70 +138,22 @@
     </section>
   </main>
 
-  <!-- Incoming Call Banner -->
-  <div id="incoming-call-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white dark:bg-[#202320] rounded-3xl p-7 max-w-sm w-full text-center border border-sage/20 dark:border-white/10 shadow-2xl space-y-4">
-      <div class="w-16 h-16 mx-auto rounded-full bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center animate-pulse">
-        <i id="incoming-call-icon" data-lucide="phone-incoming" class="w-7 h-7"></i>
-      </div>
-      <div>
-        <h3 id="incoming-caller-name" class="font-serif text-2xl font-bold">Incoming Call</h3>
-        <p id="incoming-call-type" class="text-xs opacity-65 mt-1">Voice Call</p>
-      </div>
-      <div class="grid grid-cols-2 gap-3 pt-2">
-        <button id="decline-call-btn" type="button" class="py-3 rounded-2xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition">Decline</button>
-        <button id="accept-call-btn" type="button" class="py-3 rounded-2xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Answer</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Active Call Overlay -->
-  <div id="active-call-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-[#161816] text-white rounded-3xl p-5 max-w-2xl w-full border border-white/10 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 id="call-peer-title" class="font-serif text-xl font-bold">In Call</h3>
-          <p id="call-status-text" class="text-xs text-white/60">Connecting...</p>
-        </div>
-        <span id="call-mode-badge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold">Voice</span>
-      </div>
-
-      <div class="relative rounded-2xl overflow-hidden bg-black aspect-video flex items-center justify-center">
-        <video id="remote-video" autoplay playsinline class="w-full h-full object-cover"></video>
-        <video id="local-video" autoplay muted playsinline class="w-28 sm:w-36 aspect-video object-cover rounded-xl border border-white/30 absolute bottom-3 right-3 bg-charcoal"></video>
-        <div id="audio-only-avatar" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#1d201d]">
-          <div class="w-20 h-20 rounded-full bg-sage/30 flex items-center justify-center text-3xl">📞</div>
-          <p class="text-sm font-semibold">Voice Call Active</p>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-center gap-3">
-        <button id="toggle-mic-btn" type="button" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Mute / Unmute">
-          <i data-lucide="mic" class="w-5 h-5"></i>
-        </button>
-        <button id="toggle-cam-btn" type="button" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" title="Camera On / Off">
-          <i data-lucide="video" class="w-5 h-5"></i>
-        </button>
-        <button id="end-call-btn" type="button" class="px-6 h-12 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-sm inline-flex items-center gap-2 transition">
-          <i data-lucide="phone-off" class="w-4 h-4"></i>
-          <span>End Call</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
-    function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
-    }
     if (localStorage.getItem("hap_theme") === "dark") document.documentElement.classList.add("dark");
     document.getElementById("theme-toggle-btn").addEventListener("click", () => {
-      const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+      const dark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", dark ? "dark" : "light");
     });
+    function refreshIcons() { window.lucide?.createIcons?.(); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
     refreshIcons();
   </script>
 
@@ -209,8 +161,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc,
-      onSnapshot, query, orderBy, limitToLast, where, serverTimestamp
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
+      onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -227,355 +179,313 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const rtcConfig = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }] };
+    const rtcConfig = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 
-    let currentUser = null;
-    let myProfile = { name: "Family Member", email: "", avatar: "😊", photo: "" };
-    let allMembers = [];
-    let activePeer = null;
-    let unsubDM = null;
-    let unsubIncomingCalls = null;
-
-    // WebRTC state
-    let pc = null;
-    let localStream = null;
-    let remoteStream = null;
-    let activeCallId = null;
+    let me = null;
+    let selectedPeer = null;
+    let unsubMessages = null;
     let unsubCallDoc = null;
     let unsubCandidates = null;
-    let pendingIncomingCall = null;
-    let micMuted = false;
-    let camOff = false;
+    let pc = null;
+    let localStream = null;
 
-    const dmFeed = document.getElementById("dm-feed");
-    const dmInput = document.getElementById("dm-input");
-    const dmSendBtn = document.getElementById("dm-send-btn");
+    const membersListEl = document.getElementById("members-list");
+    const memberCountEl = document.getElementById("member-count");
+    const messagesBoxEl = document.getElementById("messages-box");
+    const messageInputEl = document.getElementById("message-input");
+    const sendBtnEl = document.getElementById("send-btn");
+    const startVideoBtn = document.getElementById("start-video-btn");
+    const hangupBtn = document.getElementById("hangup-btn");
+    const videoStage = document.getElementById("video-stage");
+    const localVideo = document.getElementById("local-video");
+    const remoteVideo = document.getElementById("remote-video");
+    const callStatusEl = document.getElementById("call-status");
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
-    }
     function escapeHtml(s = "") {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-    function isSafeImage(src = "") {
-      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
-    }
-    function threadIdFor(a, b) {
-      return [a, b].sort().join("__");
+    function roomIdFor(a, b) {
+      return [a, b].sort().join("_");
     }
 
-    function renderMembers() {
-      const list = document.getElementById("members-list");
-      const others = allMembers.filter((m) => m.uid !== currentUser?.uid);
-      document.getElementById("member-count").textContent = others.length;
+    async function loadMembers(currentUser) {
+      const byUid = new Map();
+      let hadError = false;
 
-      if (!others.length) {
-        list.innerHTML = `<div class="text-xs opacity-50 py-6 text-center">No other members found yet. Ask them to sign in and save their profile once.</div>`;
+      // Ensure current user's own profile exists so others can see them
+      const myFallback = {
+        uid: currentUser.uid,
+        name: currentUser.displayName || (currentUser.email || "Member").split("@")[0],
+        email: currentUser.email || "",
+        avatar: "😊",
+        photo: ""
+      };
+
+      try {
+        const snap = await getDocs(collection(db, "profiles"));
+        snap.forEach(d => {
+          const data = d.data() || {};
+          const uid = data.uid || d.id;
+          if (uid && uid !== currentUser.uid) {
+            byUid.set(uid, { uid, name: data.name || data.email || "Family Member", email: data.email || "", avatar: data.avatar || "😊", photo: data.photo || "" });
+          }
+        });
+      } catch (err) {
+        hadError = true;
+        console.warn("profiles read failed:", err);
+      }
+
+      if (byUid.size === 0) {
+        try {
+          const usersSnap = await getDocs(collection(db, "users"));
+          usersSnap.forEach(d => {
+            const data = d.data() || {};
+            const uid = data.uid || d.id;
+            if (uid && uid !== currentUser.uid) {
+              byUid.set(uid, { uid, name: data.name || data.displayName || data.email || "Family Member", email: data.email || "", avatar: data.avatar || "😊", photo: data.photo || "" });
+            }
+          });
+        } catch (err) {
+          console.warn("users read failed:", err);
+        }
+      }
+
+      // Keep current user's profile synced when possible
+      try {
+        await setDoc(doc(db, "profiles", currentUser.uid), { ...myFallback, updatedAt: Date.now() }, { merge: true });
+      } catch {}
+
+      const members = Array.from(byUid.values());
+      memberCountEl.textContent = String(members.length);
+
+      if (!members.length) {
+        membersListEl.innerHTML = `
+          <div class="text-xs opacity-70 text-center py-8 px-3 space-y-1">
+            <p class="font-semibold">${hadError ? "Could not load profiles (check Firestore rules)." : "No other family profiles found yet."}</p>
+            <p>Have other family members sign in once so their profile appears here.</p>
+          </div>`;
         return;
       }
 
-      list.innerHTML = others.map((m) => {
-        const selected = activePeer && activePeer.uid === m.uid;
-        const avatar = isSafeImage(m.photo)
-          ? `<img src="${escapeHtml(m.photo)}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-sage/20" />`
-          : `<div class="w-10 h-10 rounded-full bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg shrink-0">${escapeHtml(m.avatar || "😊")}</div>`;
-        return `
-          <button type="button" data-peer-uid="${escapeHtml(m.uid)}"
-                  class="w-full text-left flex items-center gap-3 p-2.5 rounded-2xl transition border ${
-                    selected ? "bg-sage-light dark:bg-sage/20 border-sage/30" : "border-transparent hover:bg-cream dark:hover:bg-[#161816]"
-                  }">
-            ${avatar}
-            <div class="min-w-0 flex-1">
-              <div class="font-bold text-sm truncate">${escapeHtml(m.name || "Member")}</div>
-              <div class="text-[11px] opacity-60 truncate">${escapeHtml(m.email || "")}</div>
-            </div>
-          </button>`;
-      }).join("");
+      membersListEl.innerHTML = members.map(m => `
+        <button type="button" data-uid="${escapeHtml(m.uid)}" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border border-transparent hover:bg-sage-light/60 dark:hover:bg-sage/15 transition">
+          <div class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg overflow-hidden shrink-0">
+            ${m.photo ? `<img src="${escapeHtml(m.photo)}" class="w-full h-full object-cover" />` : escapeHtml(m.avatar || "😊")}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate">${escapeHtml(m.name)}</div>
+            <div class="text-[11px] opacity-60 truncate">${escapeHtml(m.email)}</div>
+          </div>
+        </button>
+      `).join("");
 
-      list.querySelectorAll("[data-peer-uid]").forEach((btn) => {
+      membersListEl.querySelectorAll(".member-item").forEach(btn => {
         btn.addEventListener("click", () => {
-          const peer = others.find((x) => x.uid === btn.dataset.peerUid);
-          if (peer) selectPeer(peer);
+          const peer = members.find(x => x.uid === btn.dataset.uid);
+          if (peer) selectPeer(peer, btn);
         });
       });
     }
 
-    function selectPeer(peer) {
-      activePeer = peer;
-      renderMembers();
+    function selectPeer(peer, btnEl) {
+      selectedPeer = peer;
+      document.querySelectorAll(".member-item").forEach(el => el.classList.remove("bg-sage-light", "dark:bg-sage/20", "border-sage/30"));
+      btnEl?.classList.add("bg-sage-light", "dark:bg-sage/20", "border-sage/30");
 
-      document.getElementById("peer-name").textContent = peer.name || "Family Member";
-      document.getElementById("peer-email").textContent = peer.email || "";
-      document.getElementById("peer-profile-link").href = `profile.html?uid=${encodeURIComponent(peer.uid)}`;
-
-      const av = document.getElementById("peer-avatar");
-      av.innerHTML = isSafeImage(peer.photo)
-        ? `<img src="${escapeHtml(peer.photo)}" class="w-full h-full object-cover rounded-full" />`
+      document.getElementById("peer-name").textContent = peer.name;
+      document.getElementById("peer-sub").textContent = peer.email || "Private 1-on-1 conversation";
+      const avatarEl = document.getElementById("peer-avatar");
+      avatarEl.innerHTML = peer.photo
+        ? `<img src="${escapeHtml(peer.photo)}" class="w-full h-full object-cover" />`
         : escapeHtml(peer.avatar || "😊");
 
-      document.getElementById("chat-actions").classList.remove("hidden");
-      document.getElementById("chat-actions").classList.add("flex");
-      dmInput.disabled = false;
-      dmSendBtn.disabled = false;
-      dmInput.placeholder = `Message ${peer.name || "member"}...`;
+      messageInputEl.disabled = false;
+      messageInputEl.placeholder = `Message ${peer.name}...`;
+      sendBtnEl.disabled = false;
+      startVideoBtn.disabled = false;
 
-      if (unsubDM) unsubDM();
-      const tid = threadIdFor(currentUser.uid, peer.uid);
-      const q = query(collection(db, "dmThreads", tid, "messages"), orderBy("clientTime", "asc"), limitToLast(100));
+      subscribeRoom();
+    }
 
-      unsubDM = onSnapshot(q, (snap) => {
+    function subscribeRoom() {
+      if (unsubMessages) unsubMessages();
+      if (unsubCallDoc) unsubCallDoc();
+      if (!me || !selectedPeer) return;
+
+      const roomId = roomIdFor(me.uid, selectedPeer.uid);
+      const msgsRef = collection(db, "chats", roomId, "messages");
+      const q = query(msgsRef, orderBy("createdAt", "asc"));
+
+      messagesBoxEl.classList.remove("justify-center");
+      messagesBoxEl.innerHTML = `<div class="text-xs opacity-60 text-center py-6">Loading messages...</div>`;
+
+      unsubMessages = onSnapshot(q, (snap) => {
         if (snap.empty) {
-          dmFeed.innerHTML = `<div class="text-center text-xs opacity-50 py-12">No private messages yet. Say hello to ${escapeHtml(peer.name || "them")}!</div>`;
+          messagesBoxEl.innerHTML = `<div class="text-xs opacity-60 text-center py-8">No messages yet. Say hello!</div>`;
           return;
         }
-        dmFeed.innerHTML = snap.docs.map((d) => {
+        messagesBoxEl.innerHTML = snap.docs.map(d => {
           const m = d.data();
-          const mine = m.uid === currentUser.uid;
-          const time = m.clientTime ? new Date(m.clientTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          const mine = m.senderId === me.uid;
           return `
             <div class="flex ${mine ? "justify-end" : "justify-start"}">
-              <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-sm border ${
-                mine ? "bg-sage text-white border-sage-dark/20" : "bg-white dark:bg-[#202320] border-sage/15 dark:border-white/10"
-              }">
-                <p class="break-words whitespace-pre-wrap">${escapeHtml(m.text || "")}</p>
-                <div class="text-[10px] mt-1 ${mine ? "text-white/75" : "opacity-50"}">${time}</div>
+              <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-sm ${mine ? "bg-sage text-white rounded-br-sm" : "bg-cream dark:bg-[#161816] border border-sage/15 dark:border-white/10 rounded-bl-sm"}">
+                ${escapeHtml(m.text || "")}
               </div>
             </div>`;
         }).join("");
-        dmFeed.scrollTop = dmFeed.scrollHeight;
+        messagesBoxEl.scrollTop = messagesBoxEl.scrollHeight;
+      }, (err) => {
+        messagesBoxEl.innerHTML = `<div class="text-xs text-terracotta text-center py-8">Could not load messages: ${escapeHtml(err.code || err.message)}</div>`;
+      });
+
+      // Watch incoming video call offer
+      const callDocRef = doc(db, "chats", roomId, "calls", "active");
+      unsubCallDoc = onSnapshot(callDocRef, async (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.offer && data.callerId !== me.uid && !pc && data.status === "calling") {
+          const accept = confirm(`${selectedPeer.name} is starting a video call. Join?`);
+          if (accept) await answerCall(roomId, data.offer);
+        } else if (data.answer && pc && data.callerId === me.uid && !pc.currentRemoteDescription) {
+          await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+          callStatusEl.textContent = "Connected";
+        } else if (data.status === "ended") {
+          cleanupCall(false);
+        }
       });
     }
 
-    document.getElementById("dm-form").addEventListener("submit", async (e) => {
+    document.getElementById("message-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!activePeer || !currentUser) return;
-      const text = dmInput.value.trim();
+      if (!me || !selectedPeer) return;
+      const text = messageInputEl.value.trim();
       if (!text) return;
-      dmInput.value = "";
-      const tid = threadIdFor(currentUser.uid, activePeer.uid);
+
+      const roomId = roomIdFor(me.uid, selectedPeer.uid);
+      messageInputEl.value = "";
       try {
-        await addDoc(collection(db, "dmThreads", tid, "messages"), {
-          uid: currentUser.uid,
-          toUid: activePeer.uid,
+        await addDoc(collection(db, "chats", roomId, "messages"), {
           text,
-          clientTime: Date.now(),
-          createdAt: serverTimestamp(),
+          senderId: me.uid,
+          senderName: me.displayName || me.email || "Member",
+          createdAt: serverTimestamp()
         });
       } catch (err) {
-        showToast("Failed to send: " + (err.code || err.message));
+        showToast(`Failed to send: ${err.code || err.message}`);
       }
     });
 
-    // --- WebRTC Calls ---
-    async function cleanupCall(updateRemote = false) {
-      if (updateRemote && activeCallId) {
-        try { await updateDoc(doc(db, "calls", activeCallId), { status: "ended" }); } catch {}
+    async function setupPeerConnection(roomId, isCaller) {
+      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      localVideo.srcObject = localStream;
+      videoStage.classList.remove("hidden");
+      startVideoBtn.classList.add("hidden");
+      hangupBtn.classList.remove("hidden");
+      callStatusEl.textContent = isCaller ? "Calling..." : "Connecting...";
+
+      pc = new RTCPeerConnection(rtcConfig);
+      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+      const remoteStream = new MediaStream();
+      remoteVideo.srcObject = remoteStream;
+      pc.ontrack = (ev) => ev.streams[0]?.getTracks().forEach(t => remoteStream.addTrack(t));
+
+      const candCol = collection(db, "chats", roomId, isCaller ? "callerCandidates" : "calleeCandidates");
+      const remoteCandCol = collection(db, "chats", roomId, isCaller ? "calleeCandidates" : "callerCandidates");
+
+      pc.onicecandidate = async (ev) => {
+        if (ev.candidate) {
+          try { await addDoc(candCol, ev.candidate.toJSON()); } catch {}
+        }
+      };
+
+      unsubCandidates = onSnapshot(remoteCandCol, (snap) => {
+        snap.docChanges().forEach(async (ch) => {
+          if (ch.type === "added" && pc) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())); } catch {}
+          }
+        });
+      });
+    }
+
+    startVideoBtn.addEventListener("click", async () => {
+      if (!me || !selectedPeer) return;
+      const roomId = roomIdFor(me.uid, selectedPeer.uid);
+      try {
+        await setupPeerConnection(roomId, true);
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await setDoc(doc(db, "chats", roomId, "calls", "active"), {
+          callerId: me.uid,
+          offer: { type: offer.type, sdp: offer.sdp },
+          status: "calling",
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        showToast(`Video call failed: ${err.message || err.code}`);
+        cleanupCall(false);
       }
-      if (unsubCallDoc) { unsubCallDoc(); unsubCallDoc = null; }
+    });
+
+    async function answerCall(roomId, offer) {
+      try {
+        await setupPeerConnection(roomId, false);
+        await pc.setRemoteDescription(new RTCSessionDescription(offer));
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await setDoc(doc(db, "chats", roomId, "calls", "active"), {
+          answer: { type: answer.type, sdp: answer.sdp },
+          status: "connected",
+          updatedAt: Date.now()
+        }, { merge: true });
+        callStatusEl.textContent = "Connected";
+      } catch (err) {
+        showToast(`Could not answer call: ${err.message || err.code}`);
+        cleanupCall(false);
+      }
+    }
+
+    async function cleanupCall(notifyRemote = true) {
       if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
       if (pc) { pc.close(); pc = null; }
-      if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
-      remoteStream = null;
-      activeCallId = null;
-      pendingIncomingCall = null;
-      micMuted = false; camOff = false;
-
-      document.getElementById("active-call-modal").classList.add("hidden");
-      document.getElementById("active-call-modal").classList.remove("flex");
-      document.getElementById("incoming-call-modal").classList.add("hidden");
-      document.getElementById("incoming-call-modal").classList.remove("flex");
-      document.getElementById("remote-video").srcObject = null;
-      document.getElementById("local-video").srcObject = null;
-    }
-
-    function openActiveCallUI(peerName, mode, statusText) {
-      document.getElementById("call-peer-title").textContent = peerName;
-      document.getElementById("call-mode-badge").textContent = mode === "video" ? "Video Call" : "Voice Call";
-      document.getElementById("call-status-text").textContent = statusText;
-      document.getElementById("audio-only-avatar").classList.toggle("hidden", mode === "video");
-      document.getElementById("local-video").classList.toggle("hidden", mode !== "video");
-      document.getElementById("active-call-modal").classList.remove("hidden");
-      document.getElementById("active-call-modal").classList.add("flex");
-      refreshIcons();
-    }
-
-    async function startCall(mode) {
-      if (!activePeer || !currentUser) return;
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: mode === "video" });
-      } catch {
-        showToast("Microphone/camera permission denied.");
-        return;
+      if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+      localVideo.srcObject = null;
+      remoteVideo.srcObject = null;
+      videoStage.classList.add("hidden");
+      hangupBtn.classList.add("hidden");
+      startVideoBtn.classList.remove("hidden");
+      if (notifyRemote && me && selectedPeer) {
+        const roomId = roomIdFor(me.uid, selectedPeer.uid);
+        try { await setDoc(doc(db, "chats", roomId, "calls", "active"), { status: "ended", updatedAt: Date.now() }, { merge: true }); } catch {}
       }
-
-      openActiveCallUI(activePeer.name || "Member", mode, "Calling...");
-      document.getElementById("local-video").srcObject = localStream;
-
-      pc = new RTCPeerConnection(rtcConfig);
-      remoteStream = new MediaStream();
-      document.getElementById("remote-video").srcObject = remoteStream;
-      localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
-      pc.ontrack = (e) => e.streams[0].getTracks().forEach((t) => remoteStream.addTrack(t));
-
-      const callRef = doc(collection(db, "calls"));
-      activeCallId = callRef.id;
-      const callerCandidates = collection(callRef, "callerCandidates");
-      const calleeCandidates = collection(callRef, "calleeCandidates");
-
-      pc.onicecandidate = (e) => {
-        if (e.candidate) addDoc(callerCandidates, e.candidate.toJSON()).catch(() => {});
-      };
-
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-
-      await setDoc(callRef, {
-        fromUid: currentUser.uid,
-        fromName: myProfile.name || currentUser.email,
-        toUid: activePeer.uid,
-        toName: activePeer.name || activePeer.email,
-        mode,
-        status: "ringing",
-        offer: { type: offer.type, sdp: offer.sdp },
-        createdAt: Date.now(),
-      });
-
-      unsubCallDoc = onSnapshot(callRef, async (snap) => {
-        const data = snap.data();
-        if (!data || data.status === "ended" || data.status === "declined") {
-          showToast(data?.status === "declined" ? "Call declined." : "Call ended.");
-          cleanupCall(false);
-          return;
-        }
-        if (data.answer && !pc.currentRemoteDescription) {
-          await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-          document.getElementById("call-status-text").textContent = "Connected";
-        }
-      });
-
-      unsubCandidates = onSnapshot(calleeCandidates, (snap) => {
-        snap.docChanges().forEach((change) => {
-          if (change.type === "added" && pc) {
-            pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
-          }
-        });
-      });
     }
 
-    async function answerIncomingCall() {
-      if (!pendingIncomingCall) return;
-      const call = pendingIncomingCall;
-      document.getElementById("incoming-call-modal").classList.add("hidden");
-      document.getElementById("incoming-call-modal").classList.remove("flex");
+    hangupBtn.addEventListener("click", () => cleanupCall(true));
 
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.mode === "video" });
-      } catch {
-        showToast("Microphone/camera permission denied.");
-        cleanupCall(true);
-        return;
-      }
-
-      activeCallId = call.id;
-      openActiveCallUI(call.fromName || "Family Member", call.mode, "Connecting...");
-      document.getElementById("local-video").srcObject = localStream;
-
-      pc = new RTCPeerConnection(rtcConfig);
-      remoteStream = new MediaStream();
-      document.getElementById("remote-video").srcObject = remoteStream;
-      localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
-      pc.ontrack = (e) => e.streams[0].getTracks().forEach((t) => remoteStream.addTrack(t));
-
-      const callRef = doc(db, "calls", call.id);
-      const callerCandidates = collection(callRef, "callerCandidates");
-      const calleeCandidates = collection(callRef, "calleeCandidates");
-
-      pc.onicecandidate = (e) => {
-        if (e.candidate) addDoc(calleeCandidates, e.candidate.toJSON()).catch(() => {});
-      };
-
-      await pc.setRemoteDescription(new RTCSessionDescription(call.offer));
-      const answer = await pc.createAnswer();
-      await pc.setLocalDescription(answer);
-      await updateDoc(callRef, { answer: { type: answer.type, sdp: answer.sdp }, status: "connected" });
-      document.getElementById("call-status-text").textContent = "Connected";
-
-      unsubCallDoc = onSnapshot(callRef, (snap) => {
-        const data = snap.data();
-        if (!data || data.status === "ended") {
-          showToast("Call ended.");
-          cleanupCall(false);
-        }
-      });
-
-      unsubCandidates = onSnapshot(callerCandidates, (snap) => {
-        snap.docChanges().forEach((change) => {
-          if (change.type === "added" && pc) {
-            pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
-          }
-        });
-      });
-    }
-
-    document.getElementById("voice-call-btn").addEventListener("click", () => startCall("voice"));
-    document.getElementById("video-call-btn").addEventListener("click", () => startCall("video"));
-    document.getElementById("accept-call-btn").addEventListener("click", answerIncomingCall);
-    document.getElementById("decline-call-btn").addEventListener("click", async () => {
-      if (pendingIncomingCall) {
-        try { await updateDoc(doc(db, "calls", pendingIncomingCall.id), { status: "declined" }); } catch {}
-      }
-      cleanupCall(false);
+    document.getElementById("toggle-mic-btn").addEventListener("click", (e) => {
+      const track = localStream?.getAudioTracks?.()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      e.currentTarget.textContent = track.enabled ? "Mute Mic" : "Unmute Mic";
     });
-    document.getElementById("end-call-btn").addEventListener("click", () => cleanupCall(true));
-    document.getElementById("toggle-mic-btn").addEventListener("click", () => {
-      if (!localStream) return;
-      micMuted = !micMuted;
-      localStream.getAudioTracks().forEach((t) => (t.enabled = !micMuted));
-      showToast(micMuted ? "Microphone muted" : "Microphone on");
-    });
-    document.getElementById("toggle-cam-btn").addEventListener("click", () => {
-      if (!localStream) return;
-      camOff = !camOff;
-      localStream.getVideoTracks().forEach((t) => (t.enabled = !camOff));
-      showToast(camOff ? "Camera off" : "Camera on");
+
+    document.getElementById("toggle-cam-btn").addEventListener("click", (e) => {
+      const track = localStream?.getVideoTracks?.()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      e.currentTarget.textContent = track.enabled ? "Hide Camera" : "Show Camera";
     });
 
     onAuthStateChanged(auth, async (user) => {
-      if (!user) { window.location.href = "login-hfamily.html"; return; }
-      currentUser = user;
-
-      try {
-        const meSnap = await getDoc(doc(db, "profiles", user.uid));
-        if (meSnap.exists()) myProfile = { ...myProfile, ...meSnap.data() };
-      } catch {}
-
-      onSnapshot(collection(db, "profiles"), (snap) => {
-        allMembers = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
-        renderMembers();
-
-        const targetUid = new URLSearchParams(window.location.search).get("uid");
-        if (targetUid && !activePeer) {
-          const found = allMembers.find((m) => m.uid === targetUid);
-          if (found) selectPeer(found);
-        }
-      });
-
-      if (unsubIncomingCalls) unsubIncomingCalls();
-      const callsQ = query(collection(db, "calls"), where("toUid", "==", user.uid), where("status", "==", "ringing"));
-      unsubIncomingCalls = onSnapshot(callsQ, (snap) => {
-        if (snap.empty || activeCallId) return;
-        const callDoc = snap.docs[0];
-        pendingIncomingCall = { id: callDoc.id, ...callDoc.data() };
-        document.getElementById("incoming-caller-name").textContent = pendingIncomingCall.fromName || "Family Member";
-        document.getElementById("incoming-call-type").textContent = pendingIncomingCall.mode === "video" ? "Incoming Video Call" : "Incoming Voice Call";
-        document.getElementById("incoming-call-modal").classList.remove("hidden");
-        document.getElementById("incoming-call-modal").classList.add("flex");
-        refreshIcons();
-      });
+      if (!user) {
+        window.location.href = "login-hfamily.html";
+        return;
+      }
+      me = user;
+      document.getElementById("me-status").textContent = user.email || "Signed in";
+      await loadMembers(user);
+      refreshIcons();
     });
   </script>
 </body>
