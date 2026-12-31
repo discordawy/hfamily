@@ -34,6 +34,7 @@
     body { font-family: "Plus Jakarta Sans", sans-serif; }
     .font-serif { font-family: "Playfair Display", serif; }
     .soft-card { box-shadow: 0 10px 30px -12px rgba(43, 43, 43, 0.08); }
+    .modal-backdrop { background: rgba(15, 17, 15, 0.72); backdrop-filter: blur(5px); }
   </style>
 </head>
 <body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
@@ -138,6 +139,35 @@
     </section>
   </main>
 
+  <!-- Desktop Incoming Call Modal -->
+  <div id="incoming-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white dark:bg-[#202320] border border-sage/20 dark:border-white/10 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center animate-pulse">
+        <i data-lucide="video" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl font-bold">Incoming Video Call</h3>
+        <p id="incoming-caller" class="text-sm opacity-75 mt-1">Family Member is calling...</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button id="decline-call-btn" type="button" class="py-3 rounded-2xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition">Decline</button>
+        <button id="accept-call-btn" type="button" class="py-3 rounded-2xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Answer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone Alert-Only Call Banner -->
+  <div id="phone-call-alert" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden w-[92%] max-w-sm bg-terracotta text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <i data-lucide="bell-ring" class="w-5 h-5 shrink-0"></i>
+      <div class="min-w-0">
+        <div class="text-xs font-bold uppercase tracking-wider">Incoming Call Alert</div>
+        <div id="phone-alert-text" class="text-sm font-semibold truncate">Family Member is calling</div>
+      </div>
+    </div>
+    <button id="dismiss-phone-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/20 text-xs font-semibold hover:bg-white/30 shrink-0">Dismiss</button>
+  </div>
+
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
@@ -186,8 +216,11 @@
       ]
     };
 
+    const isPhoneDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.matchMedia("(max-width: 768px)").matches;
+
     let me = null;
     let selectedPeer = null;
+    let membersCache = [];
     let unsubMessages = null;
     let unsubCallDoc = null;
     let unsubCandidates = null;
@@ -196,7 +229,9 @@
     let remoteStream = null;
     let activeCallSession = null;
     let handledOfferSession = null;
+    let pendingIncomingCall = null;
     let isAnsweringCall = false;
+    let ringTimer = null;
 
     const membersListEl = document.getElementById("members-list");
     const memberCountEl = document.getElementById("member-count");
@@ -209,6 +244,8 @@
     const localVideo = document.getElementById("local-video");
     const remoteVideo = document.getElementById("remote-video");
     const callStatusEl = document.getElementById("call-status");
+    const incomingModal = document.getElementById("incoming-modal");
+    const phoneCallAlert = document.getElementById("phone-call-alert");
 
     remoteVideo.addEventListener("click", () => {
       remoteVideo.muted = false;
@@ -218,9 +255,69 @@
     function escapeHtml(s = "") {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+    function isSafeImage(src = "") {
+      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    }
     function roomIdFor(a, b) {
       return [a, b].sort().join("_");
     }
+
+    function playRingTone() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.46);
+      } catch {}
+      if ("vibrate" in navigator) {
+        try { navigator.vibrate([400, 200, 400]); } catch {}
+      }
+    }
+
+    function startRingAlerts() {
+      stopRingAlerts();
+      playRingTone();
+      ringTimer = setInterval(playRingTone, 1800);
+    }
+
+    function stopRingAlerts() {
+      clearInterval(ringTimer);
+      ringTimer = null;
+      if ("vibrate" in navigator) {
+        try { navigator.vibrate(0); } catch {}
+      }
+    }
+
+    function triggerPhoneAlert(callerName) {
+      document.getElementById("phone-alert-text").textContent = `${callerName} is calling`;
+      phoneCallAlert.classList.remove("hidden");
+      refreshIcons();
+      startRingAlerts();
+      showToast(`Incoming call from ${callerName}`);
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("Hap.Family Call Alert", {
+            body: `${callerName} is calling`,
+            icon: "icon.png",
+            tag: "hap-call-alert",
+            renotify: true
+          });
+        } catch {}
+      }
+    }
+
+    document.getElementById("dismiss-phone-alert-btn").addEventListener("click", () => {
+      phoneCallAlert.classList.add("hidden");
+      stopRingAlerts();
+    });
 
     async function clearCandidateDocs(roomId, subCol) {
       try {
@@ -229,105 +326,86 @@
       } catch {}
     }
 
-    async function loadMembers(currentUser) {
-      const byUid = new Map();
-      let hadError = false;
-
-      const myFallback = {
-        uid: currentUser.uid,
-        name: currentUser.displayName || (currentUser.email || "Member").split("@")[0],
-        email: currentUser.email || "",
-        avatar: "😊",
-        photo: ""
-      };
-
-      try {
-        const snap = await getDocs(collection(db, "profiles"));
-        snap.forEach(d => {
-          const data = d.data() || {};
-          const uid = data.uid || d.id;
-          if (uid && uid !== currentUser.uid) {
-            byUid.set(uid, {
-              uid,
-              name: data.name || data.email || "Family Member",
-              email: data.email || "",
-              avatar: data.avatar || "😊",
-              photo: data.photo || ""
-            });
-          }
-        });
-      } catch (err) {
-        hadError = true;
-        console.warn("profiles read failed:", err);
-      }
-
-      if (byUid.size === 0) {
-        try {
-          const usersSnap = await getDocs(collection(db, "users"));
-          usersSnap.forEach(d => {
-            const data = d.data() || {};
-            const uid = data.uid || d.id;
-            if (uid && uid !== currentUser.uid) {
-              byUid.set(uid, {
-                uid,
-                name: data.name || data.displayName || data.email || "Family Member",
-                email: data.email || "",
-                avatar: data.avatar || "😊",
-                photo: data.photo || ""
-              });
-            }
-          });
-        } catch (err) {
-          console.warn("users read failed:", err);
-        }
-      }
-
-      try {
-        await setDoc(doc(db, "profiles", currentUser.uid), { ...myFallback, updatedAt: Date.now() }, { merge: true });
-      } catch {}
-
-      const members = Array.from(byUid.values());
+    function renderMembers(members) {
       memberCountEl.textContent = String(members.length);
-
       if (!members.length) {
         membersListEl.innerHTML = `
           <div class="text-xs opacity-70 text-center py-8 px-3 space-y-1">
-            <p class="font-semibold">${hadError ? "Could not load profiles (check Firestore rules)." : "No other family profiles found yet."}</p>
+            <p class="font-semibold">No other family profiles found yet.</p>
             <p>Have other family members sign in once so their profile appears here.</p>
           </div>`;
         return;
       }
 
-      membersListEl.innerHTML = members.map(m => `
-        <button type="button" data-uid="${escapeHtml(m.uid)}" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border border-transparent hover:bg-sage-light/60 dark:hover:bg-sage/15 transition">
-          <div class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg overflow-hidden shrink-0">
-            ${m.photo ? `<img src="${escapeHtml(m.photo)}" class="w-full h-full object-cover" />` : escapeHtml(m.avatar || "😊")}
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="text-sm font-semibold truncate">${escapeHtml(m.name)}</div>
-            <div class="text-[11px] opacity-60 truncate">${escapeHtml(m.email)}</div>
-          </div>
-        </button>
-      `).join("");
+      membersListEl.innerHTML = members.map(m => {
+        const selected = selectedPeer?.uid === m.uid;
+        return `
+          <button type="button" data-uid="${escapeHtml(m.uid)}" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border ${selected ? "bg-sage-light dark:bg-sage/20 border-sage/30" : "border-transparent hover:bg-sage-light/60 dark:hover:bg-sage/15"} transition">
+            <div class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg overflow-hidden shrink-0">
+              ${isSafeImage(m.photo) ? `<img src="${escapeHtml(m.photo)}" class="w-full h-full object-cover" />` : escapeHtml(m.avatar || "😊")}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-semibold truncate">${escapeHtml(m.name)}</div>
+              <div class="text-[11px] opacity-60 truncate">${escapeHtml(m.email)}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
 
       membersListEl.querySelectorAll(".member-item").forEach(btn => {
         btn.addEventListener("click", () => {
           const peer = members.find(x => x.uid === btn.dataset.uid);
-          if (peer) selectPeer(peer, btn);
+          if (peer) selectPeer(peer);
         });
       });
     }
 
-    function selectPeer(peer, btnEl) {
+    async function loadMembers(currentUser) {
+      // Load cached member profiles first so names/photos stay stable
+      const cacheKey = `hap_members_cache_${currentUser.uid}`;
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || "[]");
+        if (Array.isArray(cached) && cached.length) {
+          membersCache = cached;
+          renderMembers(membersCache);
+        }
+      } catch {}
+
+      try {
+        const snap = await getDocs(collection(db, "profiles"));
+        const byUid = new Map();
+        snap.forEach(d => {
+          const data = d.data() || {};
+          const uid = d.id;
+          if (!uid || uid === currentUser.uid) return;
+          const prev = byUid.get(uid);
+          byUid.set(uid, {
+            uid,
+            name: (data.name || prev?.name || data.email || "Family Member").trim(),
+            email: (data.email || prev?.email || "").trim(),
+            avatar: data.avatar || prev?.avatar || "😊",
+            photo: isSafeImage(data.photo) ? data.photo : (prev?.photo || "")
+          });
+        });
+        membersCache = Array.from(byUid.values());
+        try { localStorage.setItem(cacheKey, JSON.stringify(membersCache)); } catch {}
+        renderMembers(membersCache);
+      } catch (err) {
+        if (!membersCache.length) {
+          membersListEl.innerHTML = `<div class="text-xs text-terracotta text-center py-8 px-3">Could not load members: ${escapeHtml(err.code || err.message)}</div>`;
+        }
+      }
+    }
+
+    function selectPeer(peer) {
       selectedPeer = peer;
       handledOfferSession = null;
-      document.querySelectorAll(".member-item").forEach(el => el.classList.remove("bg-sage-light", "dark:bg-sage/20", "border-sage/30"));
-      btnEl?.classList.add("bg-sage-light", "dark:bg-sage/20", "border-sage/30");
+      renderMembers(membersCache);
 
       document.getElementById("peer-name").textContent = peer.name;
       document.getElementById("peer-sub").textContent = peer.email || "Private 1-on-1 conversation";
       const avatarEl = document.getElementById("peer-avatar");
-      avatarEl.innerHTML = peer.photo
+      avatarEl.innerHTML = isSafeImage(peer.photo)
         ? `<img src="${escapeHtml(peer.photo)}" class="w-full h-full object-cover" />`
         : escapeHtml(peer.avatar || "😊");
 
@@ -361,12 +439,28 @@
           const mine = m.senderId === me.uid;
           return `
             <div class="flex ${mine ? "justify-end" : "justify-start"}">
-              <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-sm ${mine ? "bg-sage text-white rounded-br-sm" : "bg-cream dark:bg-[#161816] border border-sage/15 dark:border-white/10 rounded-bl-sm"}">
-                ${escapeHtml(m.text || "")}
+              <div class="max-w-[78%] px-4 py-2.5 rounded-2xl text-sm ${mine ? "bg-sage text-white rounded-br-sm" : "bg-cream dark:bg-[#161816] border border-sage/15 dark:border-white/10 rounded-bl-sm"}">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="break-words whitespace-pre-wrap">${escapeHtml(m.text || "")}</span>
+                  ${mine ? `<button type="button" data-del-msg="${escapeHtml(d.id)}" class="opacity-75 hover:opacity-100 shrink-0 mt-0.5" title="Remove message"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
+                </div>
               </div>
             </div>`;
         }).join("");
+        refreshIcons();
         messagesBoxEl.scrollTop = messagesBoxEl.scrollHeight;
+
+        messagesBoxEl.querySelectorAll("[data-del-msg]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const msgId = btn.dataset.delMsg;
+            try {
+              await deleteDoc(doc(db, "chats", roomId, "messages", msgId));
+              showToast("Message removed.");
+            } catch (err) {
+              showToast(`Remove failed: ${err.code || err.message}`);
+            }
+          });
+        });
       }, (err) => {
         messagesBoxEl.innerHTML = `<div class="text-xs text-terracotta text-center py-8">Could not load messages: ${escapeHtml(err.code || err.message)}</div>`;
       });
@@ -387,11 +481,16 @@
           sessionId !== handledOfferSession
         ) {
           handledOfferSession = sessionId;
-          const accept = confirm(`${selectedPeer.name} is starting a video call. Join?`);
-          if (accept) {
-            await answerCall(roomId, data.offer, sessionId);
+          const callerName = data.callerName || selectedPeer.name || "Family Member";
+          if (isPhoneDevice) {
+            triggerPhoneAlert(callerName);
           } else {
-            try { await setDoc(callDocRef, { status: "ended", updatedAt: Date.now() }, { merge: true }); } catch {}
+            pendingIncomingCall = { roomId, offer: data.offer, sessionId, callDocRef };
+            document.getElementById("incoming-caller").textContent = `${callerName} is calling...`;
+            incomingModal.classList.remove("hidden");
+            incomingModal.classList.add("flex");
+            startRingAlerts();
+            refreshIcons();
           }
         } else if (data.answer && pc && data.callerId === me.uid && !pc.currentRemoteDescription) {
           try {
@@ -400,11 +499,37 @@
           } catch (err) {
             console.warn("setRemoteDescription failed:", err);
           }
-        } else if (data.status === "ended" && (pc || activeCallSession)) {
-          cleanupCall(false);
+        } else if (data.status === "ended") {
+          incomingModal.classList.add("hidden");
+          incomingModal.classList.remove("flex");
+          phoneCallAlert.classList.add("hidden");
+          stopRingAlerts();
+          pendingIncomingCall = null;
+          if (pc || activeCallSession) cleanupCall(false);
         }
       });
     }
+
+    document.getElementById("accept-call-btn").addEventListener("click", async () => {
+      if (!pendingIncomingCall) return;
+      const { roomId, offer, sessionId } = pendingIncomingCall;
+      incomingModal.classList.add("hidden");
+      incomingModal.classList.remove("flex");
+      stopRingAlerts();
+      pendingIncomingCall = null;
+      await answerCall(roomId, offer, sessionId);
+    });
+
+    document.getElementById("decline-call-btn").addEventListener("click", async () => {
+      const pending = pendingIncomingCall;
+      incomingModal.classList.add("hidden");
+      incomingModal.classList.remove("flex");
+      stopRingAlerts();
+      pendingIncomingCall = null;
+      if (pending?.callDocRef) {
+        try { await setDoc(pending.callDocRef, { status: "ended", updatedAt: Date.now() }, { merge: true }); } catch {}
+      }
+    });
 
     document.getElementById("message-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -485,9 +610,7 @@
 
       pc.onicecandidate = async (ev) => {
         if (ev.candidate) {
-          try {
-            await addDoc(candCol, { ...ev.candidate.toJSON(), sessionId });
-          } catch {}
+          try { await addDoc(candCol, { ...ev.candidate.toJSON(), sessionId }); } catch {}
         }
       };
 
@@ -531,6 +654,7 @@
         await setDoc(doc(db, "chats", roomId, "calls", "active"), {
           sessionId,
           callerId: me.uid,
+          callerName: me.displayName || me.email || "Family Member",
           offer: { type: offer.type, sdp: offer.sdp },
           answer: null,
           status: "calling",
@@ -564,6 +688,7 @@
     }
 
     async function cleanupCall(notifyRemote = true) {
+      stopRingAlerts();
       if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
