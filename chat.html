@@ -527,6 +527,7 @@
     const db = getFirestore(app);
 
     const CACHE_LAST_USER_KEY = "hap_last_user_v1";
+    const MEZA_RINGTONE_SRC = "video_1.mp4";
     const params = new URLSearchParams(window.location.search);
     const receiverUid = params.get("meza_receiver");
 
@@ -619,8 +620,17 @@
         return "data:audio/wav;base64," + btoa(binary);
       }
 
-      const alarmAudio = new Audio(createChimeDataUri());
-      alarmAudio.loop = true;
+      const fallbackAudio = new Audio(createChimeDataUri());
+      fallbackAudio.loop = true;
+
+      const mezaRingAudio = new Audio(MEZA_RINGTONE_SRC);
+      mezaRingAudio.loop = true;
+      mezaRingAudio.preload = "auto";
+      let usingFallbackAudio = false;
+      mezaRingAudio.addEventListener("error", () => {
+        usingFallbackAudio = true;
+        if (phoneIsRinging) fallbackAudio.play().catch(() => {});
+      });
 
       async function requestWakeLock() {
         try {
@@ -634,11 +644,17 @@
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && isPaired) {
           requestWakeLock();
-          if (phoneIsRinging) alarmAudio.play().catch(() => {});
+          if (phoneIsRinging) {
+            (usingFallbackAudio ? fallbackAudio : mezaRingAudio).play().catch(() => {});
+          }
         }
       });
 
       const playBeep = () => {
+        if ("vibrate" in navigator) {
+          try { navigator.vibrate([500, 200, 500, 200, 700]); } catch {}
+        }
+        if (!usingFallbackAudio && !mezaRingAudio.paused) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
@@ -654,9 +670,6 @@
           osc.start();
           osc.stop(audioCtx.currentTime + 0.35);
         } catch {}
-        if ("vibrate" in navigator) {
-          try { navigator.vibrate([500, 200, 500, 200, 700]); } catch {}
-        }
       };
 
       const startPhoneSound = () => {
@@ -665,7 +678,13 @@
         document.getElementById("receiver-icon-wrap").classList.add("ringing", "bg-terracotta-light", "text-terracotta");
         document.getElementById("receiver-status").textContent = "MezaFinder is ringing! Find your phone!";
         document.getElementById("stop-phone-ring-btn").classList.remove("hidden");
-        alarmAudio.play().catch(() => {});
+
+        mezaRingAudio.currentTime = 0;
+        mezaRingAudio.play().catch(() => {
+          usingFallbackAudio = true;
+          fallbackAudio.currentTime = 0;
+          fallbackAudio.play().catch(() => {});
+        });
         playBeep();
         alarmTimer = setInterval(playBeep, 1200);
       };
@@ -674,8 +693,10 @@
         phoneIsRinging = false;
         clearInterval(alarmTimer);
         alarmTimer = null;
-        alarmAudio.pause();
-        alarmAudio.currentTime = 0;
+        mezaRingAudio.pause();
+        mezaRingAudio.currentTime = 0;
+        fallbackAudio.pause();
+        fallbackAudio.currentTime = 0;
         if ("vibrate" in navigator) {
           try { navigator.vibrate(0); } catch {}
         }
@@ -735,7 +756,9 @@
       document.getElementById("activate-receiver-btn").addEventListener("click", async () => {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
-        alarmAudio.play().then(() => { alarmAudio.pause(); alarmAudio.currentTime = 0; }).catch(() => {});
+        mezaRingAudio.play().then(() => { mezaRingAudio.pause(); mezaRingAudio.currentTime = 0; }).catch(() => {
+          fallbackAudio.play().then(() => { fallbackAudio.pause(); fallbackAudio.currentTime = 0; }).catch(() => {});
+        });
         await requestWakeLock();
 
         const nextState = {
