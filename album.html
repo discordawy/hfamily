@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Album | Happy Family (Hap.Family)</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="shortcut icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF7F2",
+            sage: { DEFAULT: "#5F7A61", light: "#E9F0EA", dark: "#485E4A" },
+            terracotta: { DEFAULT: "#C86D51", light: "#F9EAE5", dark: "#A9553B" },
+            charcoal: "#2B2B2B",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "serif"],
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .font-serif { font-family: "Playfair Display", serif; }
+    .soft-card { box-shadow: 0 10px 30px -12px rgba(43, 43, 43, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="app.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="icon.png" alt="Happy Family" class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))" />
+        <div class="leading-tight hidden sm:block">
+          <span class="font-serif font-bold text-lg block">Family Album</span>
+          <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Photos &amp; Videos</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="chat.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition">
+          <i data-lucide="message-circle" class="w-4 h-4 text-sage"></i>
+          <span class="hidden sm:inline">Private Chat</span>
+        </a>
+        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </a>
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex p-1 rounded-full bg-white dark:bg-[#202320] border border-sage/20 dark:border-white/10">
+        <button id="tab-public" type="button" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white transition">Public Family Album</button>
+        <button id="tab-private" type="button" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold opacity-70 hover:opacity-100 transition">My Private Album</button>
+      </div>
+
+      <span id="permission-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-cream dark:bg-[#202320] border border-sage/20 dark:border-white/10 opacity-80">
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-terracotta"></i>
+        <span>Checking access...</span>
+      </span>
+    </div>
+
+    <!-- Upload Box (Hidden on Public tab for non-admin accounts) -->
+    <section id="upload-section" class="hidden soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-5 sm:p-6">
+      <form id="album-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <label class="px-4 py-2.5 rounded-2xl bg-cream dark:bg-[#161816] border border-sage/25 dark:border-white/15 text-xs sm:text-sm font-semibold cursor-pointer hover:bg-sage-light/60 transition inline-flex items-center justify-center gap-2 shrink-0">
+          <i data-lucide="upload" class="w-4 h-4 text-sage"></i>
+          <span id="file-label">Choose Photo / Video</span>
+          <input id="album-file" type="file" accept="image/*,video/*" required class="hidden" />
+        </label>
+        <input id="album-caption" type="text" placeholder="Add a caption (optional)..."
+               class="flex-1 px-4 py-2.5 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        <button id="upload-btn" type="submit" class="px-5 py-2.5 rounded-2xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition shadow-sm inline-flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Add to Album</span>
+        </button>
+      </form>
+      <p class="text-[11px] opacity-55 mt-2">Tip: Photos are automatically compressed for fast loading. Keep videos short (&lt; 700 KB) when stored directly in Firestore.</p>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="col-span-full text-center text-xs opacity-50 py-14">Loading album...</div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    }
+    if (localStorage.getItem("hap_theme") === "dark") document.documentElement.classList.add("dark");
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+    });
+    refreshIcons();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
+      authDomain: "hfamily1.firebaseapp.com",
+      projectId: "hfamily1",
+      storageBucket: "hfamily1.firebasestorage.app",
+      messagingSenderId: "138836536666",
+      appId: "1:138836536666:web:40e1ee760bc814507b9763",
+      measurementId: "G-VXQQWP1CP0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const PUBLIC_ADMIN_EMAIL = "business.mezawyxo1@outlook.com";
+
+    let currentUser = null;
+    let isPublicAdmin = false;
+    let activeTab = "public"; // "public" | "private"
+    let unsubAlbum = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+    function escapeHtml(s = "") {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updateTabUI() {
+      const pubBtn = document.getElementById("tab-public");
+      const privBtn = document.getElementById("tab-private");
+      const uploadSec = document.getElementById("upload-section");
+      const badge = document.getElementById("permission-badge");
+
+      if (activeTab === "public") {
+        pubBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white transition";
+        privBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold opacity-70 hover:opacity-100 transition";
+        if (isPublicAdmin) {
+          uploadSec.classList.remove("hidden");
+          badge.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage"></i><span>Public Album Admin (You can add &amp; delete)</span>`;
+        } else {
+          uploadSec.classList.add("hidden");
+          badge.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5 text-sage"></i><span>View Only — Only ${PUBLIC_ADMIN_EMAIL} can add</span>`;
+        }
+      } else {
+        privBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white transition";
+        pubBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold opacity-70 hover:opacity-100 transition";
+        uploadSec.classList.remove("hidden");
+        badge.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 text-terracotta"></i><span>Private — Only you can see these</span>`;
+      }
+      refreshIcons();
+    }
+
+    function getActiveColPath() {
+      if (activeTab === "public") return ["publicAlbum"];
+      return ["privateAlbums", currentUser.uid, "items"];
+    }
+
+    function subscribeActiveAlbum() {
+      if (unsubAlbum) unsubAlbum();
+      const grid = document.getElementById("album-grid");
+      const colRef = collection(db, ...getActiveColPath());
+      const q = query(colRef, orderBy("clientTime", "desc"));
+
+      unsubAlbum = onSnapshot(q, (snap) => {
+        if (snap.empty) {
+          grid.innerHTML = `<div class="col-span-full text-center text-xs opacity-50 py-14">No photos or videos in this album yet.</div>`;
+          return;
+        }
+        const canDelete = activeTab === "private" || isPublicAdmin;
+        grid.innerHTML = snap.docs.map((d) => {
+          const item = d.data();
+          const isVideo = (item.type || "").startsWith("video/");
+          const media = isVideo
+            ? `<video src="${item.url}" controls class="w-full h-56 object-cover bg-black"></video>`
+            : `<img src="${item.url}" alt="${escapeHtml(item.caption || "Photo")}" class="w-full h-56 object-cover" />`;
+          return `
+            <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl overflow-hidden flex flex-col">
+              ${media}
+              <div class="p-3.5 flex items-center justify-between gap-2">
+                <p class="text-xs font-medium truncate">${escapeHtml(item.caption || "Untitled")}</p>
+                ${canDelete ? `<button type="button" data-del-id="${d.id}" class="text-terracotta hover:opacity-80 shrink-0" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+        refreshIcons();
+
+        grid.querySelectorAll("[data-del-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            try {
+              await deleteDoc(doc(db, ...getActiveColPath(), btn.dataset.delId));
+              showToast("Deleted from album.");
+            } catch (err) {
+              showToast("Delete failed: " + (err.code || err.message));
+            }
+          });
+        });
+      });
+    }
+
+    document.getElementById("tab-public").addEventListener("click", () => {
+      activeTab = "public"; updateTabUI(); subscribeActiveAlbum();
+    });
+    document.getElementById("tab-private").addEventListener("click", () => {
+      activeTab = "private"; updateTabUI(); subscribeActiveAlbum();
+    });
+
+    document.getElementById("album-file").addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      document.getElementById("file-label").textContent = f ? f.name : "Choose Photo / Video";
+    });
+
+    function fileToCompressedDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.onload = () => {
+          if (file.type.startsWith("video/")) {
+            if (file.size > 700000) return reject(new Error("Please choose a short video under 700 KB."));
+            return resolve(reader.result);
+          }
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("album-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (activeTab === "public" && !isPublicAdmin) {
+        showToast("Only the family album admin can upload here.");
+        return;
+      }
+      const file = document.getElementById("album-file").files?.[0];
+      if (!file) return;
+      const btn = document.getElementById("upload-btn");
+      btn.disabled = true;
+
+      try {
+        const dataUrl = await fileToCompressedDataUrl(file);
+        await addDoc(collection(db, ...getActiveColPath()), {
+          url: dataUrl,
+          type: file.type,
+          caption: document.getElementById("album-caption").value.trim(),
+          uid: currentUser.uid,
+          email: currentUser.email,
+          clientTime: Date.now(),
+          createdAt: serverTimestamp(),
+        });
+        e.target.reset();
+        document.getElementById("file-label").textContent = "Choose Photo / Video";
+        showToast("Added to album!");
+      } catch (err) {
+        showToast(err.message || "Upload failed.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { window.location.href = "login-hfamily.html"; return; }
+      currentUser = user;
+      isPublicAdmin = (user.email || "").toLowerCase() === PUBLIC_ADMIN_EMAIL.toLowerCase();
+      updateTabUI();
+      subscribeActiveAlbum();
+    });
+  </script>
+</body>
+</html>

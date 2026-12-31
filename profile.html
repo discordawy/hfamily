@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | Happy Family (Hap.Family)</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="shortcut icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF7F2",
+            sage: { DEFAULT: "#5F7A61", light: "#E9F0EA", dark: "#485E4A" },
+            terracotta: { DEFAULT: "#C86D51", light: "#F9EAE5", dark: "#A9553B" },
+            charcoal: "#2B2B2B",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "serif"],
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .font-serif { font-family: "Playfair Display", serif; }
+    .soft-card { box-shadow: 0 12px 32px -14px rgba(43, 43, 43, 0.1); }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="app.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="icon.png" alt="Happy Family" class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))" />
+        <span class="font-serif font-bold text-lg hidden sm:block">Profile</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="chat.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition">
+          <i data-lucide="message-circle" class="w-4 h-4 text-sage"></i>
+          <span class="hidden sm:inline">Private Chat</span>
+        </a>
+        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </a>
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <article class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl overflow-hidden">
+      <!-- Banner -->
+      <div id="profile-banner" class="h-44 sm:h-60 w-full bg-gradient-to-r from-sage via-sage-dark to-terracotta/80 relative overflow-hidden">
+        <img id="profile-banner-img" src="" alt="Banner" class="hidden w-full h-full object-cover" />
+      </div>
+
+      <!-- Profile Body -->
+      <div class="px-6 sm:px-8 pb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-5 relative z-10">
+          <!-- Circular Profile Picture -->
+          <div id="profile-avatar-wrap" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-sage-light dark:bg-sage/30 border-4 border-white dark:border-[#202320] flex items-center justify-center text-5xl overflow-hidden shadow-md shrink-0">
+            <span id="profile-avatar-emoji">😊</span>
+            <img id="profile-avatar-img" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="message-member-btn" href="chat.html" class="hidden px-4 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Message</span>
+            </a>
+            <a id="edit-own-btn" href="app.html" class="hidden px-4 py-2.5 rounded-full bg-cream dark:bg-[#161816] border border-sage/25 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition inline-flex items-center gap-1.5">
+              <i data-lucide="user-pen" class="w-4 h-4 text-sage"></i>
+              <span>Edit Profile in Dashboard</span>
+            </a>
+          </div>
+        </div>
+
+        <h1 id="profile-name" class="font-serif text-3xl sm:text-4xl font-bold">Loading...</h1>
+        <p id="profile-email" class="text-sm text-sage dark:text-sage-light/80 font-medium mt-0.5 flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span></span>
+        </p>
+
+        <div class="mt-5 p-4 rounded-2xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+          <h2 class="text-xs font-bold uppercase tracking-wider opacity-55 mb-1.5">Bio</h2>
+          <p id="profile-bio" class="text-sm leading-relaxed whitespace-pre-wrap">No bio yet.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    if (localStorage.getItem("hap_theme") === "dark") document.documentElement.classList.add("dark");
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+    });
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
+      authDomain: "hfamily1.firebaseapp.com",
+      projectId: "hfamily1",
+      storageBucket: "hfamily1.firebasestorage.app",
+      messagingSenderId: "138836536666",
+      appId: "1:138836536666:web:40e1ee760bc814507b9763",
+      measurementId: "G-VXQQWP1CP0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    function isSafeImage(src = "") {
+      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = "login-hfamily.html"; return; }
+      const targetUid = new URLSearchParams(window.location.search).get("uid") || user.uid;
+      const isSelf = targetUid === user.uid;
+
+      if (isSelf) {
+        document.getElementById("edit-own-btn").classList.remove("hidden");
+      } else {
+        const msgBtn = document.getElementById("message-member-btn");
+        msgBtn.href = `chat.html?uid=${encodeURIComponent(targetUid)}`;
+        msgBtn.classList.remove("hidden");
+      }
+
+      let data = { name: isSelf ? (user.displayName || user.email.split("@")[0]) : "Family Member", email: isSelf ? user.email : "", bio: "No bio added yet.", avatar: "😊", photo: "", banner: "" };
+      try {
+        const snap = await getDoc(doc(db, "profiles", targetUid));
+        if (snap.exists()) data = { ...data, ...snap.data() };
+      } catch {}
+
+      document.getElementById("profile-name").textContent = data.name || "Family Member";
+      document.querySelector("#profile-email span").textContent = data.email || "";
+      document.getElementById("profile-bio").textContent = data.bio || "No bio added yet.";
+
+      if (isSafeImage(data.photo)) {
+        const img = document.getElementById("profile-avatar-img");
+        img.src = data.photo;
+        img.classList.remove("hidden");
+        document.getElementById("profile-avatar-emoji").classList.add("hidden");
+      } else {
+        document.getElementById("profile-avatar-emoji").textContent = data.avatar || "😊";
+      }
+
+      if (isSafeImage(data.banner)) {
+        const bImg = document.getElementById("profile-banner-img");
+        bImg.src = data.banner;
+        bImg.classList.remove("hidden");
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members Login | Happy Family (Hap.Family)</title>
+
+  <!-- Website Icon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+  <link rel="shortcut icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF7F2",
+            sage: { DEFAULT: "#5F7A61", light: "#E9F0EA", dark: "#485E4A" },
+            terracotta: { DEFAULT: "#C86D51", light: "#F9EAE5", dark: "#A9553B" },
+            charcoal: "#2B2B2B",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "serif"],
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .font-serif { font-family: "Playfair Display", serif; }
+    .soft-card { box-shadow: 0 18px 40px -16px rgba(43, 43, 43, 0.14); }
+
+    /* Keep browser autofill matching Light / Dark theme */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #2B2B2B;
+      -webkit-box-shadow: 0 0 0px 1000px #FAF7F2 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    .dark input:-webkit-autofill,
+    .dark input:-webkit-autofill:hover,
+    .dark input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #F2EFE9;
+      -webkit-box-shadow: 0 0 0px 1000px #161816 inset;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors flex flex-col justify-center items-center p-4 sm:p-6 relative">
+
+  <!-- Theme Toggle -->
+  <button
+    id="theme-toggle-btn"
+    type="button"
+    class="fixed top-4 right-4 w-10 h-10 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition shadow-sm"
+    title="Toggle Dark / Light Mode"
+  >
+    <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+  </button>
+
+  <!-- Login Card -->
+  <main class="w-full max-w-md soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-7 sm:p-9">
+    <!-- Brand Header -->
+    <div class="text-center mb-7">
+      <div class="w-16 h-16 mx-auto mb-4">
+        <img
+          src="icon.png"
+          alt="Happy Family"
+          class="w-16 h-16 rounded-full object-cover border border-sage/25 shadow-sm mx-auto"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-16 h-16 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-2xl mx-auto shadow-sm', textContent: 'HF' }))"
+        />
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">Happy Family</h1>
+      <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sage dark:text-sage-light/80 mt-1.5">
+        HAP.FAMILY &bull; MEMBERS LOGIN
+      </p>
+    </div>
+
+    <!-- Error Banner -->
+    <div
+      id="error-box"
+      class="hidden mb-4 rounded-2xl px-4 py-3 text-xs font-semibold bg-terracotta-light dark:bg-terracotta/20 text-terracotta-dark dark:text-terracotta-light border border-terracotta/30 flex items-start gap-2"
+    >
+      <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+      <span id="error-text"></span>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label for="email" class="block text-xs font-semibold opacity-80 mb-1.5">Email Address</label>
+        <div class="relative">
+          <i data-lucide="mail" class="w-4 h-4 text-charcoal/60 dark:text-[#F2EFE9]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10"></i>
+          <input
+            id="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="name@example.com"
+            class="w-full pl-10 pr-4 py-3 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-charcoal dark:text-[#F2EFE9] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="password" class="block text-xs font-semibold opacity-80 mb-1.5">Password</label>
+        <div class="relative">
+          <i data-lucide="lock" class="w-4 h-4 text-charcoal/60 dark:text-[#F2EFE9]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10"></i>
+          <input
+            id="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            class="w-full pl-10 pr-11 py-3 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-charcoal dark:text-[#F2EFE9] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"
+          />
+          <button
+            id="toggle-pw-btn"
+            type="button"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-charcoal/70 dark:text-[#F2EFE9]/80 hover:opacity-100 transition z-10"
+            title="Show / Hide Password"
+          >
+            <i data-lucide="eye" id="pw-eye-icon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <button
+        id="login-btn"
+        type="submit"
+        class="w-full py-3.5 rounded-2xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition shadow-sm inline-flex items-center justify-center gap-2 disabled:opacity-60"
+      >
+        <i data-lucide="log-in" class="w-4 h-4"></i>
+        <span id="login-btn-text">Sign In</span>
+      </button>
+    </form>
+
+    <div class="mt-6 pt-5 border-t border-sage/10 dark:border-white/10 text-center">
+      <p class="text-[11px] opacity-55">
+        Private family portal &bull; Accounts are managed in Firebase Auth.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    if (localStorage.getItem("hap_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+    });
+
+    const pwInput = document.getElementById("password");
+    const togglePwBtn = document.getElementById("toggle-pw-btn");
+    togglePwBtn.addEventListener("click", () => {
+      const isHidden = pwInput.type === "password";
+      pwInput.type = isHidden ? "text" : "password";
+      togglePwBtn.innerHTML = `<i data-lucide="${isHidden ? "eye-off" : "eye"}" class="w-4 h-4"></i>`;
+      refreshIcons();
+    });
+
+    refreshIcons();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
+      authDomain: "hfamily1.firebaseapp.com",
+      projectId: "hfamily1",
+      storageBucket: "hfamily1.firebasestorage.app",
+      messagingSenderId: "138836536666",
+      appId: "1:138836536666:web:40e1ee760bc814507b9763",
+      measurementId: "G-VXQQWP1CP0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginBtn = document.getElementById("login-btn");
+    const loginBtnText = document.getElementById("login-btn-text");
+    const errorBox = document.getElementById("error-box");
+    const errorText = document.getElementById("error-text");
+
+    function showError(msg) {
+      errorText.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    function clearError() {
+      errorText.textContent = "";
+      errorBox.classList.add("hidden");
+    }
+
+    function friendlyAuthError(code) {
+      switch (code) {
+        case "auth/invalid-email":
+          return "Please enter a valid email address.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "Incorrect email or password. Please try again.";
+        case "auth/too-many-requests":
+          return "Too many attempts. Please wait a moment and try again.";
+        case "auth/network-request-failed":
+          return "Network error. Check your internet connection.";
+        default:
+          return "Could not sign in (" + (code || "unknown error") + ").";
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.href = "app.html";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!email || !password) return;
+
+      loginBtn.disabled = true;
+      loginBtnText.textContent = "Signing in...";
+
+      try {
+        try { localStorage.removeItem("hap_last_user_v1"); } catch {}
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "app.html";
+      } catch (err) {
+        showError(friendlyAuthError(err.code));
+        loginBtn.disabled = false;
+        loginBtnText.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Messages | Happy Family (Hap.Family)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Website Icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
+<link rel="shortcut icon" href="icon.png" />
+<link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF7F2",
+            sage: { DEFAULT: "#5F7A61", light: "#E9F0EA", dark: "#485E4A" },
+            terracotta: { DEFAULT: "#C86D51", light: "#F9EAE5", dark: "#A9553B" },
+            charcoal: "#2B2B2B",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "serif"],
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .font-serif { font-family: "Playfair Display", serif; }
+    .soft-card { box-shadow: 0 10px 30px -12px rgba(43, 43, 43, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="app.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light dark:hover:bg-sage/20 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-sage"></i>
+          <span>Dashboard</span>
+        </a>
+        <div class="leading-tight hidden sm:block">
+          <span class="font-serif font-bold text-lg block">Family Chat</span>
+          <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Hap.Family</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition" title="Toggle Dark / Light Mode">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-85 hover:opacity-100 transition" title="Sign Out">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chat Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
+    <!-- User Header -->
+    <div class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-xl overflow-hidden shrink-0 border border-sage/20">
+          <span id="me-avatar-fallback">😊</span>
+          <img id="me-avatar-img" src="" alt="" class="hidden w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0">
+          <div id="me-name" class="font-bold text-sm truncate">Family Member</div>
+          <div id="me-email" class="text-xs opacity-60 truncate"></div>
+        </div>
+      </div>
+      <span id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light text-xs font-semibold shrink-0">
+        <i data-lucide="users" class="w-3.5 h-3.5"></i>
+        <span id="sync-text">Family Room</span>
+      </span>
+    </div>
+
+    <!-- Error / Status Banner -->
+    <div id="status-banner" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold bg-terracotta-light dark:bg-terracotta/20 text-terracotta-dark dark:text-terracotta-light border border-terracotta/30"></div>
+
+    <!-- Messages Feed -->
+    <div id="messages-feed" class="flex-1 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 sm:p-6 space-y-4 overflow-y-auto min-h-[320px] max-h-[60vh]">
+      <div class="text-center text-xs opacity-50 py-10">No messages yet. Say hello to Happy Family!</div>
+    </div>
+
+    <!-- Send Form -->
+    <form id="message-form" class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-3 sm:p-4 flex items-center gap-2.5">
+      <input
+        id="message-input"
+        type="text"
+        required
+        autocomplete="off"
+        placeholder="Write a message to Happy Family..."
+        class="flex-1 px-4 py-2.5 rounded-2xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"
+      />
+      <button
+        id="send-btn"
+        type="submit"
+        class="px-5 py-2.5 rounded-2xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center gap-1.5 shrink-0 disabled:opacity-60"
+      >
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>Send</span>
+      </button>
+    </form>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+    if (localStorage.getItem("hap_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+    });
+    refreshIcons();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      getDoc,
+      query,
+      orderBy,
+      limitToLast,
+      onSnapshot,
+      serverTimestamp,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
+      authDomain: "hfamily1.firebaseapp.com",
+      projectId: "hfamily1",
+      storageBucket: "hfamily1.firebasestorage.app",
+      messagingSenderId: "138836536666",
+      appId: "1:138836536666:web:40e1ee760bc814507b9763",
+      measurementId: "G-VXQQWP1CP0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const CACHE_MSGS_KEY = "hap_messages_cache_v1";
+    const CACHE_LAST_USER_KEY = "hap_last_user_v1";
+
+    const statusBanner = document.getElementById("status-banner");
+    const feed = document.getElementById("messages-feed");
+    const form = document.getElementById("message-form");
+    const input = document.getElementById("message-input");
+    const syncText = document.getElementById("sync-text");
+
+    let currentUser = null;
+    let myProfile = { uid: "", name: "Family Member", email: "", avatar: "😊", photo: "" };
+    let localMessages = [];
+    let unsubscribeFeed = null;
+
+    function showBanner(msg) {
+      statusBanner.textContent = msg;
+      statusBanner.classList.remove("hidden");
+    }
+    function clearBanner() {
+      statusBanner.textContent = "";
+      statusBanner.classList.add("hidden");
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
+    }
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function isSafeImage(src = "") {
+      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    }
+    function formatTime(clientTime) {
+      if (typeof clientTime === "number") {
+        return new Date(clientTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+      return "Just now";
+    }
+    function defaultNameFromEmail(email = "") {
+      const raw = (email || "Member").split("@")[0];
+      return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Family Member";
+    }
+    function applyHeaderProfile() {
+      document.getElementById("me-name").textContent = myProfile.name || "Family Member";
+      document.getElementById("me-email").textContent = myProfile.email || "";
+      const meImg = document.getElementById("me-avatar-img");
+      const meFallback = document.getElementById("me-avatar-fallback");
+      if (isSafeImage(myProfile.photo)) {
+        meImg.src = myProfile.photo;
+        meImg.classList.remove("hidden");
+        meFallback.classList.add("hidden");
+      } else {
+        meImg.classList.add("hidden");
+        meImg.src = "";
+        meFallback.classList.remove("hidden");
+        meFallback.textContent = myProfile.avatar || "😊";
+      }
+    }
+    function saveCache(msgs) {
+      try {
+        localStorage.setItem(CACHE_MSGS_KEY, JSON.stringify(msgs.slice(-100)));
+      } catch {}
+    }
+
+    function renderMessages(msgs) {
+      if (!msgs.length) {
+        feed.innerHTML = `<div class="text-center text-xs opacity-50 py-10">No messages yet. Say hello to Happy Family!</div>`;
+        return;
+      }
+
+      const sorted = [...msgs].sort((a, b) => (a.clientTime || 0) - (b.clientTime || 0));
+
+      feed.innerHTML = sorted
+        .map((m) => {
+          const isMine = currentUser && m.uid === currentUser.uid;
+          const hasPhoto = isSafeImage(m.photo);
+          const avatarHtml = hasPhoto
+            ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name || "Member")}" class="w-10 h-10 rounded-2xl object-cover border border-sage/20 shrink-0" />`
+            : `<div class="w-10 h-10 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg shrink-0">${escapeHtml(m.avatar || "😊")}</div>`;
+
+          return `
+            <div class="flex items-start gap-3 ${isMine ? "flex-row-reverse" : ""}">
+              ${avatarHtml}
+              <div class="max-w-[78%] rounded-2xl p-3.5 border ${
+                isMine
+                  ? "bg-sage-light/80 dark:bg-sage/20 border-sage/25"
+                  : "bg-cream/80 dark:bg-[#161816] border-sage/15 dark:border-white/10"
+              }">
+                <div class="flex items-center justify-between gap-3 mb-1">
+                  <div class="min-w-0">
+                    <span class="font-bold text-xs">${escapeHtml(m.name || "Member")}</span>
+                    <span class="text-[11px] opacity-55 ml-1.5 break-all">${escapeHtml(m.email || "")}</span>
+                  </div>
+                  ${
+                    isMine
+                      ? `<button type="button" data-del-msg="${escapeHtml(m.id)}" class="text-charcoal/45 dark:text-white/45 hover:text-terracotta transition shrink-0" title="Delete your message">
+                           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                         </button>`
+                      : ""
+                  }
+                </div>
+                <p class="text-sm leading-relaxed break-words whitespace-pre-wrap">${escapeHtml(m.text || "")}</p>
+                <div class="text-[10px] opacity-50 mt-1.5">${formatTime(m.clientTime)}${m.pending ? " • Saving..." : ""}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      refreshIcons();
+      feed.scrollTop = feed.scrollHeight;
+
+      feed.querySelectorAll("[data-del-msg]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const msgId = btn.dataset.delMsg;
+          localMessages = localMessages.filter((m) => m.id !== msgId);
+          saveCache(localMessages);
+          renderMessages(localMessages);
+
+          if (!msgId.startsWith("local_")) {
+            try {
+              await deleteDoc(doc(db, "messages", msgId));
+              showToast("Message deleted.");
+            } catch (err) {
+              showToast("Delete failed: " + (err.code || err.message));
+            }
+          } else {
+            showToast("Message deleted.");
+          }
+        });
+      });
+    }
+
+    // Fast initial paint from cache (messages only; header waits to match uid)
+    try {
+      const cachedMsgs = JSON.parse(localStorage.getItem(CACHE_MSGS_KEY) || "[]");
+      if (Array.isArray(cachedMsgs) && cachedMsgs.length) {
+        localMessages = cachedMsgs;
+        renderMessages(localMessages);
+      }
+    } catch {}
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      try { localStorage.removeItem(CACHE_LAST_USER_KEY); } catch {}
+      try { await signOut(auth); } catch {}
+      window.location.href = "login-hfamily.html";
+    });
+
+    function startMessagesListener() {
+      if (unsubscribeFeed) unsubscribeFeed();
+      const messagesCol = collection(db, "messages");
+
+      const handleSnapshot = (snapshot) => {
+        clearBanner();
+        syncText.textContent = "Live Synced";
+        const remoteMsgs = snapshot.docs.map((d) => {
+          const data = d.data();
+          const clientTime = data.createdAt?.toMillis ? data.createdAt.toMillis() : (data.clientTime || Date.now());
+          return {
+            id: d.id,
+            uid: data.uid || "",
+            name: data.name || "Member",
+            email: data.email || "",
+            avatar: data.avatar || "😊",
+            photo: data.photo || "",
+            text: data.text || "",
+            clientTime,
+          };
+        });
+        const localOnly = localMessages.filter((m) => String(m.id).startsWith("local_") && m.offlineOnly);
+        localMessages = [...remoteMsgs, ...localOnly];
+        saveCache(localMessages);
+        renderMessages(localMessages);
+      };
+
+      const attachFallback = () => {
+        unsubscribeFeed = onSnapshot(
+          messagesCol,
+          handleSnapshot,
+          (err) => {
+            syncText.textContent = "Offline Mode";
+            showBanner("Firestore read error (" + (err.code || err.message) + "). Showing locally saved messages.");
+          }
+        );
+      };
+
+      try {
+        const q = query(messagesCol, orderBy("clientTime", "asc"), limitToLast(100));
+        unsubscribeFeed = onSnapshot(q, handleSnapshot, () => attachFallback());
+      } catch {
+        attachFallback();
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login-hfamily.html";
+        return;
+      }
+      currentUser = user;
+
+      // Fresh per-account baseline (never reuse another account's name/photo)
+      myProfile = {
+        uid: user.uid,
+        name: user.displayName || defaultNameFromEmail(user.email),
+        email: user.email || "",
+        avatar: "😊",
+        photo: "",
+      };
+
+      // Only use last-user header cache if it belongs to THIS exact uid
+      try {
+        const lastUser = JSON.parse(localStorage.getItem(CACHE_LAST_USER_KEY) || "null");
+        if (lastUser && lastUser.uid === user.uid) {
+          myProfile = { ...myProfile, ...lastUser, email: user.email || "" };
+        }
+      } catch {}
+
+      // Merge per-uid cached profile
+      try {
+        const cached = JSON.parse(localStorage.getItem(`hap_profile_${user.uid}`) || "null");
+        if (cached) {
+          myProfile = { ...myProfile, ...cached, uid: user.uid, email: user.email || "" };
+        }
+      } catch {}
+
+      applyHeaderProfile();
+      renderMessages(localMessages);
+      startMessagesListener();
+
+      // Fetch authoritative per-uid profile from Firestore
+      getDoc(doc(db, "profiles", user.uid))
+        .then((snap) => {
+          if (!currentUser || currentUser.uid !== user.uid) return;
+          if (snap.exists()) {
+            const remote = snap.data();
+            myProfile = {
+              uid: user.uid,
+              name: remote.name || user.displayName || defaultNameFromEmail(user.email),
+              email: user.email || "",
+              avatar: remote.avatar || "😊",
+              photo: isSafeImage(remote.photo) ? remote.photo : "",
+            };
+            try {
+              localStorage.setItem(`hap_profile_${user.uid}`, JSON.stringify(myProfile));
+              localStorage.setItem(CACHE_LAST_USER_KEY, JSON.stringify(myProfile));
+            } catch {}
+            applyHeaderProfile();
+          }
+        })
+        .catch(() => {});
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast("Please sign in first.");
+        return;
+      }
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      input.focus();
+
+      const safePhoto = isSafeImage(myProfile.photo) && myProfile.photo.length < 150000 ? myProfile.photo : "";
+      const tempId = "local_" + Date.now();
+      const now = Date.now();
+
+      const newMsg = {
+        id: tempId,
+        uid: currentUser.uid,
+        name: myProfile.name || defaultNameFromEmail(currentUser.email),
+        email: currentUser.email || "",
+        avatar: myProfile.avatar || "😊",
+        photo: safePhoto,
+        text,
+        clientTime: now,
+        pending: true,
+      };
+
+      localMessages.push(newMsg);
+      saveCache(localMessages);
+      renderMessages(localMessages);
+
+      try {
+        const ref = await addDoc(collection(db, "messages"), {
+          uid: newMsg.uid,
+          name: newMsg.name,
+          email: newMsg.email,
+          avatar: newMsg.avatar,
+          photo: newMsg.photo,
+          text: newMsg.text,
+          clientTime: now,
+          createdAt: serverTimestamp(),
+        });
+        localMessages = localMessages.map((m) =>
+          m.id === tempId ? { ...m, id: ref.id, pending: false } : m
+        );
+        saveCache(localMessages);
+        renderMessages(localMessages);
+      } catch (err) {
+        localMessages = localMessages.map((m) =>
+          m.id === tempId ? { ...m, pending: false, offlineOnly: true } : m
+        );
+        saveCache(localMessages);
+        renderMessages(localMessages);
+        showBanner("Saved on this device only (" + (err.code || err.message) + ").");
+      }
+    });
+  </script>
+</body>
+</html>
