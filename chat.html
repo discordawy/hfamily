@@ -212,8 +212,19 @@
     const rtcConfig = {
       iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" }
-      ]
+        { urls: "stun:stun1.l.google.com:19302" },
+        // Replace with your own TURN server credentials for cross-network calls:
+        {
+          urls: [
+            "turn:relay.metered.ca:80",
+            "turn:relay.metered.ca:443",
+            "turns:relay.metered.ca:443?transport=tcp"
+          ],
+          username: "YOUR_TURN_USERNAME",
+          credential: "YOUR_TURN_CREDENTIAL"
+        }
+      ],
+      iceTransportPolicy: "all"
     };
 
     const isPhoneDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.matchMedia("(max-width: 768px)").matches;
@@ -361,7 +372,6 @@
     }
 
     async function loadMembers(currentUser) {
-      // Load cached member profiles first so names/photos stay stable
       const cacheKey = `hap_members_cache_${currentUser.uid}`;
       try {
         const cached = JSON.parse(localStorage.getItem(cacheKey) || "[]");
@@ -599,7 +609,7 @@
       pc.onconnectionstatechange = () => {
         if (!pc) return;
         if (pc.connectionState === "failed") {
-          showToast("Connection failed (firewall/NAT). Try same Wi-Fi or add a TURN server.");
+          showToast("Call connection failed. Check TURN server settings or network.");
         }
       };
 
