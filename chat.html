@@ -102,11 +102,11 @@
       <div id="video-stage" class="hidden bg-[#111311] text-white p-3 border-b border-white/10">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="relative rounded-2xl overflow-hidden bg-black aspect-video">
-            <video id="remote-video" autoplay playsinline class="w-full h-full object-cover"></video>
+            <video id="remote-video" autoplay playsinline class="w-full h-full object-cover cursor-pointer"></video>
             <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 px-2 py-0.5 rounded-full">Family Member</span>
           </div>
           <div class="relative rounded-2xl overflow-hidden bg-black aspect-video">
-            <video id="local-video" autoplay playsinline muted class="w-full h-full object-cover mirror"></video>
+            <video id="local-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
             <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 px-2 py-0.5 rounded-full">You</span>
           </div>
         </div>
@@ -161,7 +161,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
+      getFirestore, collection, doc, getDocs, setDoc, addDoc, deleteDoc,
       onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -179,7 +179,12 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const rtcConfig = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+    const rtcConfig = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" }
+      ]
+    };
 
     let me = null;
     let selectedPeer = null;
@@ -188,6 +193,10 @@
     let unsubCandidates = null;
     let pc = null;
     let localStream = null;
+    let remoteStream = null;
+    let activeCallSession = null;
+    let handledOfferSession = null;
+    let isAnsweringCall = false;
 
     const membersListEl = document.getElementById("members-list");
     const memberCountEl = document.getElementById("member-count");
@@ -201,6 +210,11 @@
     const remoteVideo = document.getElementById("remote-video");
     const callStatusEl = document.getElementById("call-status");
 
+    remoteVideo.addEventListener("click", () => {
+      remoteVideo.muted = false;
+      remoteVideo.play().catch(() => {});
+    });
+
     function escapeHtml(s = "") {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -208,11 +222,17 @@
       return [a, b].sort().join("_");
     }
 
+    async function clearCandidateDocs(roomId, subCol) {
+      try {
+        const snap = await getDocs(collection(db, "chats", roomId, subCol));
+        await Promise.all(snap.docs.map(d => deleteDoc(d.ref).catch(() => {})));
+      } catch {}
+    }
+
     async function loadMembers(currentUser) {
       const byUid = new Map();
       let hadError = false;
 
-      // Ensure current user's own profile exists so others can see them
       const myFallback = {
         uid: currentUser.uid,
         name: currentUser.displayName || (currentUser.email || "Member").split("@")[0],
@@ -227,7 +247,13 @@
           const data = d.data() || {};
           const uid = data.uid || d.id;
           if (uid && uid !== currentUser.uid) {
-            byUid.set(uid, { uid, name: data.name || data.email || "Family Member", email: data.email || "", avatar: data.avatar || "😊", photo: data.photo || "" });
+            byUid.set(uid, {
+              uid,
+              name: data.name || data.email || "Family Member",
+              email: data.email || "",
+              avatar: data.avatar || "😊",
+              photo: data.photo || ""
+            });
           }
         });
       } catch (err) {
@@ -242,7 +268,13 @@
             const data = d.data() || {};
             const uid = data.uid || d.id;
             if (uid && uid !== currentUser.uid) {
-              byUid.set(uid, { uid, name: data.name || data.displayName || data.email || "Family Member", email: data.email || "", avatar: data.avatar || "😊", photo: data.photo || "" });
+              byUid.set(uid, {
+                uid,
+                name: data.name || data.displayName || data.email || "Family Member",
+                email: data.email || "",
+                avatar: data.avatar || "😊",
+                photo: data.photo || ""
+              });
             }
           });
         } catch (err) {
@@ -250,7 +282,6 @@
         }
       }
 
-      // Keep current user's profile synced when possible
       try {
         await setDoc(doc(db, "profiles", currentUser.uid), { ...myFallback, updatedAt: Date.now() }, { merge: true });
       } catch {}
@@ -289,6 +320,7 @@
 
     function selectPeer(peer, btnEl) {
       selectedPeer = peer;
+      handledOfferSession = null;
       document.querySelectorAll(".member-item").forEach(el => el.classList.remove("bg-sage-light", "dark:bg-sage/20", "border-sage/30"));
       btnEl?.classList.add("bg-sage-light", "dark:bg-sage/20", "border-sage/30");
 
@@ -339,18 +371,36 @@
         messagesBoxEl.innerHTML = `<div class="text-xs text-terracotta text-center py-8">Could not load messages: ${escapeHtml(err.code || err.message)}</div>`;
       });
 
-      // Watch incoming video call offer
       const callDocRef = doc(db, "chats", roomId, "calls", "active");
       unsubCallDoc = onSnapshot(callDocRef, async (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
-        if (data.offer && data.callerId !== me.uid && !pc && data.status === "calling") {
+        const sessionId = data.sessionId || null;
+
+        if (
+          data.offer &&
+          data.callerId !== me.uid &&
+          !pc &&
+          !isAnsweringCall &&
+          data.status === "calling" &&
+          sessionId &&
+          sessionId !== handledOfferSession
+        ) {
+          handledOfferSession = sessionId;
           const accept = confirm(`${selectedPeer.name} is starting a video call. Join?`);
-          if (accept) await answerCall(roomId, data.offer);
+          if (accept) {
+            await answerCall(roomId, data.offer, sessionId);
+          } else {
+            try { await setDoc(callDocRef, { status: "ended", updatedAt: Date.now() }, { merge: true }); } catch {}
+          }
         } else if (data.answer && pc && data.callerId === me.uid && !pc.currentRemoteDescription) {
-          await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-          callStatusEl.textContent = "Connected";
-        } else if (data.status === "ended") {
+          try {
+            await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+            callStatusEl.textContent = "Connected";
+          } catch (err) {
+            console.warn("setRemoteDescription failed:", err);
+          }
+        } else if (data.status === "ended" && (pc || activeCallSession)) {
           cleanupCall(false);
         }
       });
@@ -376,34 +426,90 @@
       }
     });
 
-    async function setupPeerConnection(roomId, isCaller) {
+    async function setupPeerConnection(roomId, isCaller, sessionId) {
+      if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
+      if (pc) { pc.close(); pc = null; }
+      if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+
+      activeCallSession = sessionId;
       localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
       localVideo.srcObject = localStream;
+      localVideo.muted = true;
+      localVideo.play().catch(() => {});
+
       videoStage.classList.remove("hidden");
       startVideoBtn.classList.add("hidden");
       hangupBtn.classList.remove("hidden");
       callStatusEl.textContent = isCaller ? "Calling..." : "Connecting...";
 
       pc = new RTCPeerConnection(rtcConfig);
+      remoteStream = new MediaStream();
+      remoteVideo.srcObject = remoteStream;
+      remoteVideo.muted = false;
+
       localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
 
-      const remoteStream = new MediaStream();
-      remoteVideo.srcObject = remoteStream;
-      pc.ontrack = (ev) => ev.streams[0]?.getTracks().forEach(t => remoteStream.addTrack(t));
+      pc.ontrack = (ev) => {
+        const stream = ev.streams?.[0];
+        if (stream) {
+          remoteVideo.srcObject = stream;
+        } else if (ev.track) {
+          remoteStream.addTrack(ev.track);
+          remoteVideo.srcObject = remoteStream;
+        }
+        remoteVideo.muted = false;
+        remoteVideo.play().catch(() => {
+          callStatusEl.textContent = "Tap video to enable sound";
+        });
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        if (!pc) return;
+        callStatusEl.textContent = `ICE: ${pc.iceConnectionState}`;
+        if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") {
+          callStatusEl.textContent = "Connected";
+        }
+      };
+
+      pc.onconnectionstatechange = () => {
+        if (!pc) return;
+        if (pc.connectionState === "failed") {
+          showToast("Connection failed (firewall/NAT). Try same Wi-Fi or add a TURN server.");
+        }
+      };
 
       const candCol = collection(db, "chats", roomId, isCaller ? "callerCandidates" : "calleeCandidates");
       const remoteCandCol = collection(db, "chats", roomId, isCaller ? "calleeCandidates" : "callerCandidates");
+      const pendingCandidates = [];
+      let remoteDescSet = false;
 
       pc.onicecandidate = async (ev) => {
         if (ev.candidate) {
-          try { await addDoc(candCol, ev.candidate.toJSON()); } catch {}
+          try {
+            await addDoc(candCol, { ...ev.candidate.toJSON(), sessionId });
+          } catch {}
+        }
+      };
+
+      const origSetRemote = pc.setRemoteDescription.bind(pc);
+      pc.setRemoteDescription = async (desc) => {
+        await origSetRemote(desc);
+        remoteDescSet = true;
+        while (pendingCandidates.length) {
+          const c = pendingCandidates.shift();
+          try { await pc.addIceCandidate(new RTCIceCandidate(c)); } catch {}
         }
       };
 
       unsubCandidates = onSnapshot(remoteCandCol, (snap) => {
         snap.docChanges().forEach(async (ch) => {
-          if (ch.type === "added" && pc) {
-            try { await pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())); } catch {}
+          if (ch.type !== "added" || !pc) return;
+          const data = ch.doc.data();
+          if (data.sessionId && data.sessionId !== sessionId) return;
+          if (remoteDescSet) {
+            try { await pc.addIceCandidate(new RTCIceCandidate(data)); } catch {}
+          } else {
+            pendingCandidates.push(data);
           }
         });
       });
@@ -412,13 +518,21 @@
     startVideoBtn.addEventListener("click", async () => {
       if (!me || !selectedPeer) return;
       const roomId = roomIdFor(me.uid, selectedPeer.uid);
+      const sessionId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
       try {
-        await setupPeerConnection(roomId, true);
+        await Promise.all([
+          clearCandidateDocs(roomId, "callerCandidates"),
+          clearCandidateDocs(roomId, "calleeCandidates")
+        ]);
+        await setupPeerConnection(roomId, true, sessionId);
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
         await setDoc(doc(db, "chats", roomId, "calls", "active"), {
+          sessionId,
           callerId: me.uid,
           offer: { type: offer.type, sdp: offer.sdp },
+          answer: null,
           status: "calling",
           updatedAt: Date.now()
         });
@@ -428,9 +542,10 @@
       }
     });
 
-    async function answerCall(roomId, offer) {
+    async function answerCall(roomId, offer, sessionId) {
+      isAnsweringCall = true;
       try {
-        await setupPeerConnection(roomId, false);
+        await setupPeerConnection(roomId, false, sessionId);
         await pc.setRemoteDescription(new RTCSessionDescription(offer));
         const answer = await pc.createAnswer();
         await pc.setLocalDescription(answer);
@@ -443,6 +558,8 @@
       } catch (err) {
         showToast(`Could not answer call: ${err.message || err.code}`);
         cleanupCall(false);
+      } finally {
+        isAnsweringCall = false;
       }
     }
 
@@ -450,11 +567,16 @@
       if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+      remoteStream = null;
+      activeCallSession = null;
+      isAnsweringCall = false;
       localVideo.srcObject = null;
       remoteVideo.srcObject = null;
       videoStage.classList.add("hidden");
       hangupBtn.classList.add("hidden");
       startVideoBtn.classList.remove("hidden");
+      document.getElementById("toggle-mic-btn").textContent = "Mute Mic";
+      document.getElementById("toggle-cam-btn").textContent = "Hide Camera";
       if (notifyRemote && me && selectedPeer) {
         const roomId = roomIdFor(me.uid, selectedPeer.uid);
         try { await setDoc(doc(db, "chats", roomId, "calls", "active"), { status: "ended", updatedAt: Date.now() }, { merge: true }); } catch {}
