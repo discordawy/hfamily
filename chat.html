@@ -561,13 +561,26 @@
       }
     });
 
+    async function acquireLocalMedia() {
+      try {
+        return await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      } catch (mediaErr) {
+        if (mediaErr.name === "NotFoundError" || mediaErr.name === "NotReadableError") {
+          const audioOnly = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+          showToast("Camera unavailable — joined with microphone only.");
+          return audioOnly;
+        }
+        throw mediaErr;
+      }
+    }
+
     async function setupPeerConnection(roomId, isCaller, sessionId) {
       if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
       if (pc) { pc.close(); pc = null; }
       if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
 
       activeCallSession = sessionId;
-      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      localStream = await acquireLocalMedia();
       localVideo.srcObject = localStream;
       localVideo.muted = true;
       localVideo.play().catch(() => {});
