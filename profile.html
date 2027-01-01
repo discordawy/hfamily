@@ -182,6 +182,27 @@
 
       if (window.lucide) window.lucide.createIcons();
     });
+
+    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
+
+const params = new URLSearchParams(window.location.search);
+const hasUidParam = params.has("uid");
+const targetUid = hasUidParam ? (params.get("uid") || "").trim() : user.uid;
+
+if (hasUidParam) {
+  const check = await verifyProfileUid(db, targetUid);
+  if (!check.exists) {
+    renderNotFoundState({
+      containerId: "not-found-state",
+      contentId: "profile-card", // wrap your profile <section> in id="profile-card"
+      title: "No Profile Like This",
+      message: `${check.reason} Check the link or ID and try again.`,
+      backHref: "app.html",
+      backLabel: "Back to Dashboard",
+    });
+    return;
+  }
+}
   </script>
 </body>
 </html>
