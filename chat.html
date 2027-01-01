@@ -36,16 +36,14 @@
     .soft-card { box-shadow: 0 12px 32px -14px rgba(43, 43, 43, 0.1); }
     .chat-scroll::-webkit-scrollbar { width: 6px; }
     .chat-scroll::-webkit-scrollbar-thumb { background: rgba(95, 122, 97, 0.25); border-radius: 9999px; }
-    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
 <body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
 
-  <!-- Header -->
   <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 dark:hover:bg-sage/20 transition shrink-0">
+        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold shrink-0">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Dashboard</span>
         </a>
@@ -56,11 +54,11 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="mess.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
+        <a href="mess.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition">
           <i data-lucide="messages-square" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Group Room</span>
         </a>
-        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition" title="Toggle Dark / Light Mode">
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center" title="Toggle Dark / Light Mode">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
         </button>
@@ -68,11 +66,8 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-[calc(100vh-7.5rem)] min-h-[540px]">
-
-      <!-- Sidebar: Family Members -->
       <aside class="lg:col-span-4 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-4 flex flex-col overflow-hidden">
         <div class="flex items-center justify-between px-2 pb-3">
           <div>
@@ -81,23 +76,16 @@
           </div>
           <span id="member-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light">0</span>
         </div>
-
-        <!-- Search -->
         <div class="relative mb-3">
           <i data-lucide="search" class="w-4 h-4 opacity-45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="member-search" type="text" placeholder="Search family..." class="w-full pl-9 pr-3.5 py-2.5 rounded-2xl border border-sage/15 dark:border-white/10 bg-cream/70 dark:bg-[#161816] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage/35 transition" />
+          <input id="member-search" type="text" placeholder="Search family..." class="w-full pl-9 pr-3.5 py-2.5 rounded-2xl border border-sage/15 dark:border-white/10 bg-cream/70 dark:bg-[#161816] text-xs sm:text-sm focus:outline-none" />
         </div>
-
-        <!-- Members List -->
         <div id="members-list" class="chat-scroll space-y-1.5 overflow-y-auto flex-1 pr-1">
           <div class="text-xs opacity-60 text-center py-10">Loading family members...</div>
         </div>
       </aside>
 
-      <!-- Chat Conversation Panel -->
       <section class="lg:col-span-8 soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl flex flex-col overflow-hidden">
-
-        <!-- Chat Header -->
         <div class="px-5 py-3.5 border-b border-sage/10 dark:border-white/10 flex items-center justify-between gap-3 bg-cream/40 dark:bg-[#1a1d1a]/60">
           <div class="flex items-center gap-3 min-w-0">
             <div id="peer-avatar" class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 border border-sage/20 flex items-center justify-center text-xl shrink-0 overflow-hidden">
@@ -114,29 +102,23 @@
           </span>
         </div>
 
-        <!-- Messages Stream -->
-        <div id="messages-box" class="chat-scroll flex-1 overflow-y-auto p-5 space-y-3 flex flex-col justify-center bg-[radial-gradient(circle_at_top_right,rgba(95,122,97,0.06),transparent_45%)]">
-          <div class="text-center max-w-xs mx-auto space-y-3 opacity-75">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
-              <i data-lucide="heart-handshake" class="w-7 h-7"></i>
-            </div>
-            <div>
-              <p class="font-serif text-lg font-bold">Welcome to Family Chat</p>
-              <p class="text-xs opacity-75 mt-1">Pick a member from the list to send a private message. Messages sync in real time.</p>
-            </div>
+        <div id="chat-not-found-state" class="hidden flex-1 overflow-y-auto p-6"></div>
+
+        <div id="messages-box" class="chat-scroll flex-1 overflow-y-auto p-5 space-y-3 flex flex-col justify-center">
+          <div class="text-center max-w-xs mx-auto space-y-2 opacity-75">
+            <p class="font-serif text-lg font-bold">Welcome to Family Chat</p>
+            <p class="text-xs">Pick a member from the list to send a private message.</p>
           </div>
         </div>
 
-        <!-- Composer -->
-        <form id="message-form" class="p-3.5 sm:p-4 border-t border-sage/10 dark:border-white/10 bg-white dark:bg-[#202320] flex items-center gap-2.5">
-          <input id="message-input" type="text" disabled placeholder="Select a family member first..." autocomplete="off" class="flex-1 px-4 py-3 rounded-2xl border border-sage/20 dark:border-white/15 bg-cream/70 dark:bg-[#161816] text-sm disabled:opacity-55 focus:outline-none focus:ring-2 focus:ring-sage/40 transition" />
-          <button id="send-btn" type="submit" disabled class="px-5 py-3 rounded-2xl bg-sage text-white text-sm font-semibold disabled:opacity-45 hover:bg-sage-dark transition inline-flex items-center gap-2 shadow-sm shrink-0">
+        <form id="message-form" class="p-3.5 sm:p-4 border-t border-sage/10 dark:border-white/10 flex items-center gap-2.5">
+          <input id="message-input" type="text" disabled placeholder="Select a family member first..." autocomplete="off" class="flex-1 px-4 py-3 rounded-2xl border border-sage/20 dark:border-white/15 bg-cream/70 dark:bg-[#161816] text-sm disabled:opacity-55 focus:outline-none" />
+          <button id="send-btn" type="submit" disabled class="px-5 py-3 rounded-2xl bg-sage text-white text-sm font-semibold disabled:opacity-45 hover:bg-sage-dark transition inline-flex items-center gap-2 shrink-0">
             <i data-lucide="send" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Send</span>
           </button>
         </form>
       </section>
-
     </div>
   </main>
 
@@ -163,9 +145,10 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, doc, getDocs, addDoc, deleteDoc,
+      getFirestore, collection, getDocs, addDoc, deleteDoc, doc,
       onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
@@ -194,36 +177,25 @@
     const memberCountEl = document.getElementById("member-count");
     const memberSearchEl = document.getElementById("member-search");
     const messagesBoxEl = document.getElementById("messages-box");
+    const notFoundEl = document.getElementById("chat-not-found-state");
     const messageInputEl = document.getElementById("message-input");
     const sendBtnEl = document.getElementById("send-btn");
 
-    function escapeHtml(s = "") {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function isSafeImage(src = "") {
-      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
-    }
-    function isBlockedAccount(uid = "") {
-      return uid === ADMIN_UID;
-    }
-    function roomIdFor(a, b) {
-      return [a, b].sort().join("_");
-    }
-    function profileUrlFor(uid) {
-      return `profile.html?uid=${encodeURIComponent(uid)}`;
-    }
-    function formatTime(ts) {
-      if (!ts) return "";
-      try {
-        const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
-        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      } catch {
-        return "";
-      }
+    const escapeHtml = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isSafeImage = (src = "") => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    const isBlocked = (uid = "") => uid === ADMIN_UID;
+    const roomIdFor = (a, b) => [a, b].sort().join("_");
+    const profileUrlFor = (uid) => `profile.html?uid=${encodeURIComponent(uid)}`;
+
+    function clearNotFound() {
+      notFoundEl.classList.add("hidden");
+      notFoundEl.innerHTML = "";
+      messagesBoxEl.classList.remove("hidden");
     }
 
     function showBlockedState(targetUid = ADMIN_UID) {
       if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+      clearNotFound();
       selectedPeer = null;
       renderMembers(membersCache);
 
@@ -236,8 +208,7 @@
       messagesBoxEl.innerHTML = `
         <div class="text-center max-w-sm mx-auto space-y-2.5 p-6 rounded-2xl bg-terracotta-light/60 dark:bg-terracotta/15 border border-terracotta/25">
           <div class="font-serif text-lg font-bold text-terracotta">${escapeHtml(BLOCKED_MSG)}</div>
-          <p class="text-xs opacity-75">Direct messages to this account are disabled.</p>
-          ${targetUid === ADMIN_UID ? `<a href="profile.html?uid=${encodeURIComponent(ADMIN_UID)}" class="inline-block text-xs font-semibold underline mt-1">View Profile</a>` : ""}
+          <a href="${escapeHtml(profileUrlFor(targetUid))}" class="inline-block text-xs font-semibold underline">View Profile</a>
         </div>`;
 
       messageInputEl.disabled = true;
@@ -248,52 +219,40 @@
     }
 
     function renderMembers(members) {
-      const visibleMembers = members.filter(m => !isBlockedAccount(m.uid));
+      const visible = members.filter(m => !isBlocked(m.uid));
       const q = searchTerm.trim().toLowerCase();
-      const filtered = q
-        ? visibleMembers.filter(m => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q))
-        : visibleMembers;
-
-      memberCountEl.textContent = String(visibleMembers.length);
+      const filtered = q ? visible.filter(m => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q)) : visible;
+      memberCountEl.textContent = String(visible.length);
 
       if (!filtered.length) {
-        membersListEl.innerHTML = `
-          <div class="text-xs opacity-65 text-center py-10 px-4 space-y-1">
-            <p class="font-semibold">${q ? "No matching members" : "No other family profiles yet"}</p>
-            <p>${q ? "Try a different search." : "Have other family members sign in once so they appear here."}</p>
-          </div>`;
+        membersListEl.innerHTML = `<div class="text-xs opacity-65 text-center py-10">No other family profiles found.</div>`;
         return;
       }
 
       membersListEl.innerHTML = filtered.map(m => {
         const selected = selectedPeer?.uid === m.uid;
         return `
-          <div data-uid="${escapeHtml(m.uid)}" role="button" tabindex="0" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border cursor-pointer transition ${
-            selected
-              ? "bg-sage-light dark:bg-sage/25 border-sage/35 shadow-sm"
-              : "border-transparent hover:bg-cream dark:hover:bg-[#2a2e2a]"
-          }">
-            <a href="${escapeHtml(profileUrlFor(m.uid))}" data-profile-link title="View ${escapeHtml(m.name)}'s profile" class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 border border-sage/15 flex items-center justify-center text-lg overflow-hidden shrink-0 hover:ring-2 hover:ring-sage/50 transition">
+          <div data-uid="${escapeHtml(m.uid)}" role="button" tabindex="0" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border cursor-pointer transition ${selected ? "bg-sage-light dark:bg-sage/25 border-sage/35" : "border-transparent hover:bg-cream dark:hover:bg-[#2a2e2a]"}">
+            <a href="${escapeHtml(profileUrlFor(m.uid))}" data-profile-link class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-lg overflow-hidden shrink-0">
               ${isSafeImage(m.photo) ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" />` : escapeHtml(m.avatar || "😊")}
             </a>
             <div class="min-w-0 flex-1">
               <div class="text-sm font-semibold truncate">${escapeHtml(m.name)}</div>
               <div class="text-[11px] opacity-60 truncate">${escapeHtml(m.email)}</div>
             </div>
-            ${selected ? `<span class="w-2 h-2 rounded-full bg-sage shrink-0"></span>` : ""}
           </div>`;
       }).join("");
 
       membersListEl.querySelectorAll(".member-item").forEach(btn => {
         btn.addEventListener("click", (e) => {
           if (e.target.closest("[data-profile-link]")) return;
-          const peer = visibleMembers.find(x => x.uid === btn.dataset.uid);
+          const peer = visible.find(x => x.uid === btn.dataset.uid);
           if (peer) selectPeer(peer);
         });
         btn.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            const peer = visibleMembers.find(x => x.uid === btn.dataset.uid);
+            const peer = visible.find(x => x.uid === btn.dataset.uid);
             if (peer) selectPeer(peer);
           }
         });
@@ -306,157 +265,87 @@
     });
 
     async function loadMembers(currentUser) {
-      const cacheKey = `hap_members_cache_${currentUser.uid}`;
-      try {
-        const cached = JSON.parse(localStorage.getItem(cacheKey) || "[]");
-        if (Array.isArray(cached) && cached.length) {
-          membersCache = cached.filter(m => !isBlockedAccount(m.uid));
-          renderMembers(membersCache);
-        }
-      } catch {}
-
-      try {
-        const snap = await getDocs(collection(db, "profiles"));
-        const byUid = new Map();
-        snap.forEach(d => {
-          const data = d.data() || {};
-          const uid = d.id;
-          if (!uid || uid === currentUser.uid || isBlockedAccount(uid)) return;
-          const prev = byUid.get(uid);
-          byUid.set(uid, {
-            uid,
-            name: (data.name || prev?.name || data.email || "Family Member").trim(),
-            email: (data.email || prev?.email || "").trim(),
-            avatar: data.avatar || prev?.avatar || "😊",
-            photo: isSafeImage(data.photo) ? data.photo : (prev?.photo || "")
-          });
+      const snap = await getDocs(collection(db, "profiles"));
+      const map = new Map();
+      snap.forEach(d => {
+        const uid = d.id;
+        if (!uid || uid === currentUser.uid || isBlocked(uid)) return;
+        const data = d.data() || {};
+        map.set(uid, {
+          uid,
+          name: (data.name || data.email || "Family Member").trim(),
+          email: (data.email || "").trim(),
+          avatar: data.avatar || "😊",
+          photo: isSafeImage(data.photo) ? data.photo : ""
         });
-        membersCache = Array.from(byUid.values());
-        try { localStorage.setItem(cacheKey, JSON.stringify(membersCache)); } catch {}
-        renderMembers(membersCache);
-      } catch (err) {
-        if (!membersCache.length) {
-          membersListEl.innerHTML = `<div class="text-xs text-terracotta text-center py-8 px-3">Could not load members: ${escapeHtml(err.code || err.message)}</div>`;
-        }
-      }
+      });
+      membersCache = Array.from(map.values());
+      renderMembers(membersCache);
     }
 
     function selectPeer(peer) {
-      if (!peer || isBlockedAccount(peer.uid)) {
-        showBlockedState(peer?.uid || ADMIN_UID);
-        return;
-      }
-
+      if (!peer || isBlocked(peer.uid)) return showBlockedState(peer?.uid || ADMIN_UID);
+      clearNotFound();
       selectedPeer = peer;
       renderMembers(membersCache);
 
       document.getElementById("peer-name").textContent = peer.name;
       document.getElementById("peer-sub").textContent = peer.email || "Private 1-on-1 conversation";
-      const avatarEl = document.getElementById("peer-avatar");
       const avatarInner = isSafeImage(peer.photo)
         ? `<img src="${escapeHtml(peer.photo)}" alt="${escapeHtml(peer.name)}" class="w-full h-full object-cover" />`
         : escapeHtml(peer.avatar || "😊");
-      avatarEl.innerHTML = `<a href="${escapeHtml(profileUrlFor(peer.uid))}" title="View ${escapeHtml(peer.name)}'s profile" class="w-full h-full flex items-center justify-center hover:opacity-90 transition">${avatarInner}</a>`;
+      document.getElementById("peer-avatar").innerHTML = `<a href="${escapeHtml(profileUrlFor(peer.uid))}" class="w-full h-full flex items-center justify-center">${avatarInner}</a>`;
 
       messageInputEl.disabled = false;
       messageInputEl.placeholder = `Message ${peer.name}...`;
       sendBtnEl.disabled = false;
-      messageInputEl.focus();
-
       subscribeRoom();
     }
 
     function subscribeRoom() {
       if (unsubMessages) { unsubMessages(); unsubMessages = null; }
-      if (!me || !selectedPeer || isBlockedAccount(selectedPeer.uid)) {
-        if (selectedPeer && isBlockedAccount(selectedPeer.uid)) showBlockedState(selectedPeer.uid);
-        return;
-      }
+      if (!me || !selectedPeer || isBlocked(selectedPeer.uid)) return;
 
       const roomId = roomIdFor(me.uid, selectedPeer.uid);
       const msgsRef = collection(db, "chats", roomId, "messages");
-      const q = query(msgsRef, orderBy("createdAt", "asc"));
-
-      messagesBoxEl.classList.remove("justify-center");
-      messagesBoxEl.innerHTML = `<div class="text-xs opacity-60 text-center py-8">Loading messages...</div>`;
-
-      unsubMessages = onSnapshot(q, (snap) => {
+      unsubMessages = onSnapshot(query(msgsRef, orderBy("createdAt", "asc")), (snap) => {
         if (snap.empty) {
           messagesBoxEl.classList.add("justify-center");
-          messagesBoxEl.innerHTML = `<div class="text-xs opacity-65 text-center py-8">No messages with ${escapeHtml(selectedPeer.name)} yet. Say hello!</div>`;
+          messagesBoxEl.innerHTML = `<div class="text-xs opacity-65 text-center py-8">No messages yet. Say hello!</div>`;
           return;
         }
         messagesBoxEl.classList.remove("justify-center");
         messagesBoxEl.innerHTML = snap.docs.map(d => {
           const m = d.data();
           const mine = m.senderId === me.uid;
-          const timeStr = formatTime(m.createdAt);
-          const peerAvatarInner = isSafeImage(selectedPeer.photo)
-            ? `<img src="${escapeHtml(selectedPeer.photo)}" alt="${escapeHtml(selectedPeer.name)}" class="w-full h-full object-cover" />`
-            : escapeHtml(selectedPeer.avatar || "😊");
           return `
-            <div class="flex items-end gap-2 ${mine ? "justify-end" : "justify-start"} group">
-              ${!mine ? `
-                <a href="${escapeHtml(profileUrlFor(selectedPeer.uid))}" title="View ${escapeHtml(selectedPeer.name)}'s profile" class="w-8 h-8 rounded-xl bg-sage-light dark:bg-sage/20 border border-sage/15 flex items-center justify-center text-sm overflow-hidden shrink-0 hover:ring-2 hover:ring-sage/50 transition">
-                  ${peerAvatarInner}
-                </a>
-              ` : ""}
-              <div class="max-w-[78%] sm:max-w-[70%] space-y-1">
-                <div class="px-4 py-2.5 rounded-2xl text-sm shadow-sm ${
-                  mine
-                    ? "bg-sage text-white rounded-br-sm"
-                    : "bg-cream dark:bg-[#161816] border border-sage/15 dark:border-white/10 rounded-bl-sm"
-                }">
-                  <div class="flex items-start justify-between gap-3">
-                    <span class="break-words whitespace-pre-wrap leading-relaxed">${escapeHtml(m.text || "")}</span>
-                    ${mine ? `<button type="button" data-del-msg="${escapeHtml(d.id)}" class="opacity-60 hover:opacity-100 shrink-0 mt-0.5 transition" title="Remove message"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
-                  </div>
-                </div>
-                ${timeStr ? `<div class="text-[10px] opacity-50 px-1 ${mine ? "text-right" : "text-left"}">${escapeHtml(timeStr)}</div>` : ""}
+            <div class="flex ${mine ? "justify-end" : "justify-start"}">
+              <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-sm ${mine ? "bg-sage text-white" : "bg-cream dark:bg-[#161816] border border-sage/15 dark:border-white/10"}">
+                <span>${escapeHtml(m.text || "")}</span>
+                ${mine ? `<button type="button" data-del="${escapeHtml(d.id)}" class="ml-2 opacity-65 hover:opacity-100 text-xs">×</button>` : ""}
               </div>
             </div>`;
         }).join("");
-        refreshIcons();
         messagesBoxEl.scrollTop = messagesBoxEl.scrollHeight;
-
-        messagesBoxEl.querySelectorAll("[data-del-msg]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const msgId = btn.dataset.delMsg;
-            try {
-              await deleteDoc(doc(db, "chats", roomId, "messages", msgId));
-              showToast("Message removed.");
-            } catch (err) {
-              showToast(`Remove failed: ${err.code || err.message}`);
-            }
-          });
+        messagesBoxEl.querySelectorAll("[data-del]").forEach(btn => {
+          btn.addEventListener("click", () => deleteDoc(doc(db, "chats", roomId, "messages", btn.dataset.del)));
         });
-      }, (err) => {
-        messagesBoxEl.innerHTML = `<div class="text-xs text-terracotta text-center py-8">Could not load messages: ${escapeHtml(err.code || err.message)}</div>`;
       });
     }
 
     document.getElementById("message-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!me || !selectedPeer) return;
-      if (isBlockedAccount(selectedPeer.uid)) {
-        showBlockedState(selectedPeer.uid);
-        return;
-      }
+      if (isBlocked(selectedPeer.uid)) return showBlockedState(selectedPeer.uid);
       const text = messageInputEl.value.trim();
       if (!text) return;
-
-      const roomId = roomIdFor(me.uid, selectedPeer.uid);
       messageInputEl.value = "";
-      try {
-        await addDoc(collection(db, "chats", roomId, "messages"), {
-          text,
-          senderId: me.uid,
-          senderName: me.displayName || me.email || "Member",
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        showToast(`Failed to send: ${err.code || err.message}`);
-      }
+      await addDoc(collection(db, "chats", roomIdFor(me.uid, selectedPeer.uid), "messages"), {
+        text,
+        senderId: me.uid,
+        senderName: me.displayName || me.email || "Member",
+        createdAt: serverTimestamp()
+      });
     });
 
     onAuthStateChanged(auth, async (user) => {
@@ -468,39 +357,46 @@
       document.getElementById("me-status").textContent = user.email || "Signed in";
       await loadMembers(user);
 
-      const requestedUid = new URLSearchParams(window.location.search).get("uid");
-      if (requestedUid) {
-        if (isBlockedAccount(requestedUid)) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("uid")) {
+        const requestedUid = (params.get("uid") || "").trim();
+        if (isBlocked(requestedUid)) {
           showBlockedState(requestedUid);
+          return;
+        }
+        const check = await verifyProfileUid(db, requestedUid);
+        if (!check.exists) {
+          if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+          selectedPeer = null;
+          document.getElementById("peer-name").textContent = "Not Found";
+          document.getElementById("peer-sub").textContent = check.reason;
+          messageInputEl.disabled = true;
+          messageInputEl.placeholder = "No chat with this ID";
+          sendBtnEl.disabled = true;
+          renderNotFoundState({
+            containerId: "chat-not-found-state",
+            contentId: "messages-box",
+            title: "No Chat With This ID",
+            message: `${escapeHtml(check.reason)} There is no conversation for this ID.`,
+            backHref: "chat.html",
+            backLabel: "All Family Chats",
+          });
+          return;
+        }
+        const match = membersCache.find(m => m.uid === check.uid);
+        if (match) {
+          selectPeer(match);
         } else {
-          const match = membersCache.find(m => m.uid === requestedUid);
-          if (match) selectPeer(match);
+          selectPeer({
+            uid: check.uid,
+            name: (check.data.name || check.data.email || "Family Member").trim(),
+            email: (check.data.email || "").trim(),
+            avatar: check.data.avatar || "😊",
+            photo: isSafeImage(check.data.photo) ? check.data.photo : ""
+          });
         }
       }
-      refreshIcons();
     });
-
-    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
-
-const requestedUid = new URLSearchParams(window.location.search).get("uid");
-if (requestedUid !== null) {
-  const check = await verifyProfileUid(db, requestedUid);
-  if (!check.exists) {
-    document.getElementById("message-input").disabled = true;
-    document.getElementById("send-btn").disabled = true;
-    renderNotFoundState({
-      containerId: "chat-not-found-state",
-      contentId: "messages-box",
-      title: "No Chat With This ID",
-      message: `${check.reason} There is no conversation for this ID.`,
-      backHref: "chat.html",
-      backLabel: "All Family Chats",
-    });
-  } else {
-    const match = membersCache.find((m) => m.uid === check.uid);
-    if (match) selectPeer(match);
-  }
-}
   </script>
 </body>
 </html>
