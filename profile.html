@@ -6,10 +6,6 @@
   <title>Profile | Happy Family (Hap.Family)</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon.png" />
-  <link rel="shortcut icon" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,87 +38,64 @@
 </head>
 <body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
 
-  <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <a href="app.html" class="flex items-center gap-2.5 shrink-0">
-        <img src="icon.png" alt="Happy Family" class="w-9 h-9 rounded-full object-cover border border-sage/25 shrink-0"
-             onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))" />
-        <span class="font-serif font-bold text-lg hidden sm:block">Profile</span>
+      <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Dashboard</span>
       </a>
-      <div class="flex items-center gap-2">
-        <a href="chat.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition">
-          <i data-lucide="message-circle" class="w-4 h-4 text-sage"></i>
-          <span class="hidden sm:inline">Private Chat</span>
-        </a>
-        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>Dashboard</span>
-        </a>
-        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-        </button>
-      </div>
+      <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center" title="Toggle Dark / Light Mode">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      </button>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-    <article class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl overflow-hidden">
-      <!-- Banner -->
-      <div id="profile-banner" class="h-44 sm:h-60 w-full bg-gradient-to-r from-sage via-sage-dark to-terracotta/80 relative overflow-hidden">
-        <img id="profile-banner-img" src="" alt="Banner" class="hidden w-full h-full object-cover" />
-      </div>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div id="not-found-state" class="hidden"></div>
 
-      <!-- Profile Body -->
-      <div class="px-6 sm:px-8 pb-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-5 relative z-10">
-          <!-- Circular Profile Picture -->
-          <div id="profile-avatar-wrap" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-sage-light dark:bg-sage/30 border-4 border-white dark:border-[#202320] flex items-center justify-center text-5xl overflow-hidden shadow-md shrink-0">
-            <span id="profile-avatar-emoji">😊</span>
-            <img id="profile-avatar-img" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-2">
-            <a id="message-member-btn" href="chat.html" class="hidden px-4 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Message</span>
-            </a>
-            <a id="edit-own-btn" href="app.html" class="hidden px-4 py-2.5 rounded-full bg-cream dark:bg-[#161816] border border-sage/25 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 transition inline-flex items-center gap-1.5">
-              <i data-lucide="user-pen" class="w-4 h-4 text-sage"></i>
-              <span>Edit Profile in Dashboard</span>
-            </a>
+    <section id="profile-card" class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="profile-avatar" class="w-16 h-16 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-3xl overflow-hidden">😊</div>
+          <div>
+            <h1 id="profile-name" class="font-serif text-2xl sm:text-3xl font-bold">Loading Profile...</h1>
+            <p id="profile-email" class="text-xs opacity-65"></p>
           </div>
         </div>
-
-        <h1 id="profile-name" class="font-serif text-3xl sm:text-4xl font-bold">Loading...</h1>
-        <p id="profile-email" class="text-sm text-sage dark:text-sage-light/80 font-medium mt-0.5 flex items-center gap-1.5">
-          <i data-lucide="mail" class="w-4 h-4"></i>
-          <span></span>
-        </p>
-
-        <div class="mt-5 p-4 rounded-2xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
-          <h2 class="text-xs font-bold uppercase tracking-wider opacity-55 mb-1.5">Bio</h2>
-          <p id="profile-bio" class="text-sm leading-relaxed whitespace-pre-wrap">No bio yet.</p>
-        </div>
+        <button id="message-btn" type="button" class="px-4 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Message</span>
+        </button>
       </div>
-    </article>
+      <p id="profile-status-note" class="text-sm opacity-75"></p>
+    </section>
   </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
     if (localStorage.getItem("hap_theme") === "dark") document.documentElement.classList.add("dark");
     document.getElementById("theme-toggle-btn").addEventListener("click", () => {
-      const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+      const dark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", dark ? "dark" : "light");
     });
-    if (window.lucide) window.lucide.createIcons();
+    function refreshIcons() { window.lucide?.createIcons?.(); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+    refreshIcons();
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
@@ -134,75 +107,72 @@
       measurementId: "G-VXQQWP1CP0"
     };
 
+    const ADMIN_UID = "XPdqjBfekWNMlNCgpxjf2PDLjIj1";
+    const BLOCKED_MSG = "This Account Can Not Be Messaged";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    function isSafeImage(src = "") {
-      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
-    }
+    const isSafeImage = (src = "") => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    const escapeHtml = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     onAuthStateChanged(auth, async (user) => {
-      if (!user) { window.location.href = "login-hfamily.html"; return; }
-      const targetUid = new URLSearchParams(window.location.search).get("uid") || user.uid;
-      const isSelf = targetUid === user.uid;
+      if (!user) {
+        window.location.href = "login-hfamily.html";
+        return;
+      }
 
-      if (isSelf) {
-        document.getElementById("edit-own-btn").classList.remove("hidden");
+      const params = new URLSearchParams(window.location.search);
+      const hasUidParam = params.has("uid");
+      const targetUid = hasUidParam ? (params.get("uid") || "").trim() : user.uid;
+
+      let data = {};
+      if (hasUidParam) {
+        const check = await verifyProfileUid(db, targetUid);
+        if (!check.exists) {
+          renderNotFoundState({
+            containerId: "not-found-state",
+            contentId: "profile-card",
+            title: "No Profile Like This",
+            message: `${escapeHtml(check.reason)} Check the link or ID and try again.`,
+            backHref: "app.html",
+            backLabel: "Back to Dashboard",
+          });
+          return;
+        }
+        data = check.data;
       } else {
-        const msgBtn = document.getElementById("message-member-btn");
-        msgBtn.href = `chat.html?uid=${encodeURIComponent(targetUid)}`;
-        msgBtn.classList.remove("hidden");
+        try {
+          const snap = await getDoc(doc(db, "profiles", targetUid));
+          if (snap.exists()) data = snap.data() || {};
+        } catch {}
       }
 
-      let data = { name: isSelf ? (user.displayName || user.email.split("@")[0]) : "Family Member", email: isSelf ? user.email : "", bio: "No bio added yet.", avatar: "😊", photo: "", banner: "" };
-      try {
-        const snap = await getDoc(doc(db, "profiles", targetUid));
-        if (snap.exists()) data = { ...data, ...snap.data() };
-      } catch {}
+      const isAdminProfile = targetUid === ADMIN_UID;
+      const avatarEl = document.getElementById("profile-avatar");
+      avatarEl.innerHTML = isSafeImage(data.photo)
+        ? `<img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.name || "Member")}" class="w-full h-full object-cover" />`
+        : escapeHtml(data.avatar || "😊");
 
-      document.getElementById("profile-name").textContent = data.name || "Family Member";
-      document.querySelector("#profile-email span").textContent = data.email || "";
-      document.getElementById("profile-bio").textContent = data.bio || "No bio added yet.";
+      document.getElementById("profile-name").textContent = data.name || (isAdminProfile ? "Admin" : "Family Member");
+      document.getElementById("profile-email").textContent = data.email || targetUid;
+      document.getElementById("profile-status-note").textContent = isAdminProfile
+        ? BLOCKED_MSG
+        : (data.bio || "Hap.Family member profile.");
 
-      if (isSafeImage(data.photo)) {
-        const img = document.getElementById("profile-avatar-img");
-        img.src = data.photo;
-        img.classList.remove("hidden");
-        document.getElementById("profile-avatar-emoji").classList.add("hidden");
+      const msgBtn = document.getElementById("message-btn");
+      if (isAdminProfile || targetUid === user.uid) {
+        msgBtn.disabled = true;
+        msgBtn.className = "px-4 py-2.5 rounded-full bg-terracotta/20 text-terracotta text-xs sm:text-sm font-semibold cursor-not-allowed";
+        msgBtn.querySelector("span").textContent = isAdminProfile ? BLOCKED_MSG : "Your Profile";
+        msgBtn.addEventListener("click", () => showToast(BLOCKED_MSG));
       } else {
-        document.getElementById("profile-avatar-emoji").textContent = data.avatar || "😊";
+        msgBtn.addEventListener("click", () => {
+          window.location.href = `chat.html?uid=${encodeURIComponent(targetUid)}`;
+        });
       }
-
-      if (isSafeImage(data.banner)) {
-        const bImg = document.getElementById("profile-banner-img");
-        bImg.src = data.banner;
-        bImg.classList.remove("hidden");
-      }
-
-      if (window.lucide) window.lucide.createIcons();
     });
-
-    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
-
-const params = new URLSearchParams(window.location.search);
-const hasUidParam = params.has("uid");
-const targetUid = hasUidParam ? (params.get("uid") || "").trim() : user.uid;
-
-if (hasUidParam) {
-  const check = await verifyProfileUid(db, targetUid);
-  if (!check.exists) {
-    renderNotFoundState({
-      containerId: "not-found-state",
-      contentId: "profile-card", // wrap your profile <section> in id="profile-card"
-      title: "No Profile Like This",
-      message: `${check.reason} Check the link or ID and try again.`,
-      backHref: "app.html",
-      backLabel: "Back to Dashboard",
-    });
-    return;
-  }
-}
   </script>
 </body>
 </html>
