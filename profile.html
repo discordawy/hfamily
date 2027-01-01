@@ -33,30 +33,37 @@
   <style>
     body { font-family: "Plus Jakarta Sans", sans-serif; }
     .font-serif { font-family: "Playfair Display", serif; }
-    .soft-card { box-shadow: 0 10px 30px -12px rgba(43, 43, 43, 0.08); }
+    .soft-card { box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.35); }
+    .profile-banner {
+      background: linear-gradient(90deg, #56735B 0%, #6D7A62 46%, #B46850 100%);
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
+<body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#141614] dark:text-[#F2EFE9] transition-colors">
 
-  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#161816]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <a href="app.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 dark:hover:bg-sage/20 transition">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span>Dashboard</span>
-        </a>
-        <div class="leading-tight">
-          <span class="font-serif font-bold text-lg block">Profile</span>
-          <span class="text-[11px] font-semibold tracking-wider uppercase text-sage dark:text-sage-light/80">Hap.Family</span>
-        </div>
+  <!-- Header matching screenshot -->
+  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#141614]/90 backdrop-blur-md border-b border-sage/15 dark:border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="icon.png"
+          alt="Happy Family"
+          class="w-9 h-9 rounded-full object-cover border border-white/15 shrink-0"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center font-serif font-bold text-sm shrink-0', textContent: 'HF' }))"
+        />
+        <span class="font-serif font-bold text-xl tracking-tight truncate">Profile</span>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a href="chat.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Chat</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="chat.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#222522] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/50 dark:hover:bg-white/10 transition">
+          <i data-lucide="message-circle" class="w-4 h-4 opacity-80"></i>
+          <span>Private Chat</span>
         </a>
-        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition" title="Toggle Dark / Light Mode">
+        <a href="app.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition shadow-sm">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </a>
+        <button id="theme-toggle-btn" type="button" class="w-9 h-9 rounded-full bg-white dark:bg-[#222522] border border-sage/20 dark:border-white/15 flex items-center justify-center hover:scale-105 transition" title="Toggle Dark / Light Mode">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
         </button>
@@ -64,32 +71,43 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Invalid / Missing ID State -->
     <div id="not-found-state" class="hidden"></div>
 
-    <section id="profile-card" class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-        <div class="flex items-center gap-4 min-w-0">
-          <div id="profile-avatar" class="w-20 h-20 rounded-2xl bg-sage-light dark:bg-sage/20 border border-sage/20 flex items-center justify-center text-4xl overflow-hidden shrink-0">😊</div>
-          <div class="min-w-0">
-            <span id="profile-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light text-[11px] font-semibold uppercase tracking-wider mb-1.5">
-              <i data-lucide="user-check" class="w-3 h-3"></i>
-              <span id="profile-badge-text">Family Member</span>
-            </span>
-            <h1 id="profile-name" class="font-serif text-2xl sm:text-3xl font-bold truncate">Loading Profile...</h1>
-            <p id="profile-email" class="text-xs sm:text-sm opacity-65 truncate mt-0.5"></p>
+    <!-- Profile Card matching screenshot -->
+    <section id="profile-card" class="soft-card bg-white dark:bg-[#1E201E] border border-sage/15 dark:border-white/10 rounded-3xl overflow-hidden">
+      <div class="profile-banner h-44 sm:h-52 w-full"></div>
+
+      <div class="px-6 sm:px-9 pb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-5">
+          <div id="profile-avatar" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-sage-light dark:bg-[#262926] border-4 border-white dark:border-[#1E201E] flex items-center justify-center text-5xl overflow-hidden shrink-0 shadow-lg">
+            😊
+          </div>
+
+          <div class="flex items-center gap-2.5 sm:mb-2">
+            <button id="action-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream dark:bg-[#262926] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold hover:bg-sage-light/60 dark:hover:bg-white/10 transition">
+              <i data-lucide="user-pen" class="w-4 h-4 opacity-80"></i>
+              <span id="action-btn-text">Edit Profile in Dashboard</span>
+            </button>
           </div>
         </div>
 
-        <button id="message-btn" type="button" class="px-5 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center justify-center gap-2 shrink-0 shadow-sm">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Message</span>
-        </button>
-      </div>
+        <div class="space-y-1.5 mb-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 id="profile-name" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">Loading Profile...</h1>
+            <span id="profile-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-light dark:bg-sage/25 text-sage-dark dark:text-sage-light">Admin</span>
+          </div>
+          <p id="profile-email" class="text-sm opacity-75 flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 opacity-70 shrink-0"></i>
+            <span id="profile-email-text"></span>
+          </p>
+        </div>
 
-      <div class="pt-5 border-t border-sage/10 dark:border-white/10 space-y-2">
-        <h2 class="font-serif text-lg font-bold">About</h2>
-        <p id="profile-status-note" class="text-sm opacity-80 leading-relaxed">Hap.Family member profile.</p>
+        <div class="rounded-2xl bg-cream/70 dark:bg-[#191B19] border border-sage/15 dark:border-white/10 px-5 py-4">
+          <div class="text-[11px] font-semibold uppercase tracking-widest opacity-60 mb-1.5">BIO</div>
+          <p id="profile-status-note" class="text-sm sm:text-base opacity-90">Welcome to your personal Hap.Family dashboard.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -140,13 +158,15 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const isSafeImage = (src = "") => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
-    const escapeHtml = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isSafeImage = (src = "") =>
+      typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    const escapeHtml = (s = "") =>
+      String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     function showNotFound(title, message) {
       document.getElementById("profile-card").classList.add("hidden");
       const box = document.getElementById("not-found-state");
-      box.className = "soft-card bg-white dark:bg-[#202320] border border-terracotta/30 rounded-3xl p-8 text-center space-y-4";
+      box.className = "bg-white dark:bg-[#1E201E] border border-terracotta/30 rounded-3xl p-10 text-center space-y-4 shadow-lg";
       box.innerHTML = `
         <div class="w-14 h-14 mx-auto rounded-2xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
           <i data-lucide="search-x" class="w-7 h-7"></i>
@@ -154,7 +174,7 @@
         <h1 class="font-serif text-2xl sm:text-3xl font-bold">${escapeHtml(title)}</h1>
         <p class="text-sm opacity-75 max-w-md mx-auto">${escapeHtml(message)}</p>
         <div class="pt-1">
-          <a href="app.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Back to Dashboard</a>
+          <a href="app.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Back to Dashboard</a>
         </div>`;
       refreshIcons();
     }
@@ -190,29 +210,41 @@
       }
 
       const isAdminProfile = targetUid === ADMIN_UID;
+      const isOwnProfile = targetUid === user.uid;
+
       const avatarEl = document.getElementById("profile-avatar");
       avatarEl.innerHTML = isSafeImage(data.photo)
         ? `<img src="${escapeHtml(data.photo)}" alt="${escapeHtml(data.name || "Member")}" class="w-full h-full object-cover" />`
         : escapeHtml(data.avatar || (isAdminProfile ? "🛡️" : "😊"));
 
-      document.getElementById("profile-badge-text").textContent = isAdminProfile ? "Admin" : "Family Member";
-      document.getElementById("profile-name").textContent = data.name || (isAdminProfile ? "Admin" : "Family Member");
-      document.getElementById("profile-email").textContent = data.email || targetUid;
-      document.getElementById("profile-status-note").textContent = data.bio || (isAdminProfile ? "Hap.Family Admin account." : "Hap.Family member profile.");
+      const badgeEl = document.getElementById("profile-badge");
+      badgeEl.classList.toggle("hidden", !isAdminProfile);
 
-      const msgBtn = document.getElementById("message-btn");
-      if (targetUid === user.uid) {
-        msgBtn.disabled = true;
-        msgBtn.className = "px-5 py-2.5 rounded-full bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light text-xs sm:text-sm font-semibold cursor-not-allowed inline-flex items-center justify-center gap-2 shrink-0";
-        msgBtn.querySelector("span").textContent = "Your Profile";
+      document.getElementById("profile-name").textContent =
+        data.name || (isAdminProfile ? "Admin" : "Family Member");
+      document.getElementById("profile-email-text").textContent =
+        data.email || (isOwnProfile ? user.email || targetUid : targetUid);
+      document.getElementById("profile-status-note").textContent =
+        data.bio || "Welcome to your personal Hap.Family dashboard.";
+
+      const actionBtn = document.getElementById("action-btn");
+      const actionText = document.getElementById("action-btn-text");
+      const actionIcon = actionBtn.querySelector("i");
+
+      if (isOwnProfile) {
+        actionText.textContent = "Edit Profile in Dashboard";
+        actionIcon?.setAttribute("data-lucide", "user-pen");
+        actionBtn.addEventListener("click", () => {
+          window.location.href = "app.html#edit-profile";
+        });
       } else {
-        msgBtn.disabled = false;
-        msgBtn.className = "px-5 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center justify-center gap-2 shrink-0 shadow-sm";
-        msgBtn.querySelector("span").textContent = isAdminProfile ? "Message Admin" : "Message";
-        msgBtn.addEventListener("click", () => {
+        actionText.textContent = isAdminProfile ? "Message Admin" : "Message";
+        actionIcon?.setAttribute("data-lucide", "message-circle");
+        actionBtn.addEventListener("click", () => {
           window.location.href = `chat.html?uid=${encodeURIComponent(targetUid)}`;
         });
       }
+
       refreshIcons();
     });
   </script>
