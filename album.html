@@ -69,7 +69,32 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+  <!-- Locked View for Non-Admin Users -->
+  <main id="locked-view" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-16">
+    <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-8 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold">Admin Only Album</h1>
+      <p class="text-sm opacity-75">
+        Only the Admin account can view or upload photos in the Family Album.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+        <a href="app.html" class="px-4 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition">
+          Back to Dashboard
+        </a>
+        <a
+          href="https://discordawy.github.io/hfamily/profile.html?uid=XPdqjBfekWNMlNCgpxjf2PDLjIj1"
+          class="px-4 py-2.5 rounded-full bg-terracotta text-white text-xs sm:text-sm font-semibold hover:bg-terracotta-dark transition"
+        >
+          lets see Admin
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Album View -->
+  <main id="album-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-7">
 
     <!-- Upload Card -->
     <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
@@ -195,14 +220,20 @@
       measurementId: "G-VXQQWP1CP0"
     };
 
+    const ADMIN_UID = "XPdqjBfekWNMlNCgpxjf2PDLjIj1";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let me = null;
+    let isAdmin = false;
     let isOriginalSize = false;
     let unsubPublic = null;
     let unsubPrivate = null;
+
+    const lockedView = document.getElementById("locked-view");
+    const albumView = document.getElementById("album-view");
 
     const photoInputEl = document.getElementById("photo-input");
     const fileLabelEl = document.getElementById("file-label");
@@ -265,7 +296,7 @@
     }
 
     function openLightbox(src, title, meta) {
-      if (!isSafeImage(src)) return;
+      if (!isAdmin || !isSafeImage(src)) return;
       isOriginalSize = false;
       lightboxImg.src = src;
       lightboxImg.alt = title || "Photo";
@@ -324,35 +355,33 @@
         return;
       }
 
-      container.innerHTML = items.map(item => {
-        const mine = Boolean(me && item.ownerId === me.uid);
-        return `
-          <article class="rounded-2xl overflow-hidden border border-sage/15 dark:border-white/10 bg-cream/65 dark:bg-[#161816] flex flex-col">
-            <button
-              type="button"
-              data-open-photo="${escapeHtml(item.id)}"
-              class="w-full h-64 bg-[#111311]/90 flex items-center justify-center overflow-hidden cursor-zoom-in group"
-              title="Click to view original size"
-            >
-              <img
-                src="${escapeHtml(item.url)}"
-                alt="${escapeHtml(item.caption || "Family photo")}"
-                class="w-full h-full object-contain transition duration-200 group-hover:scale-[1.02]"
-              />
-            </button>
-            <div class="p-3.5 flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-sm font-semibold truncate">${escapeHtml(item.caption || "Untitled photo")}</div>
-                <div class="text-[11px] opacity-60 truncate">by ${escapeHtml(item.ownerName || "Family Member")}</div>
-              </div>
-              ${mine ? `
-                <button type="button" data-del-photo="${escapeHtml(item.id)}" class="opacity-55 hover:opacity-100 hover:text-terracotta shrink-0 p-1 transition" title="Delete photo">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              ` : ""}
+      container.innerHTML = items.map(item => `
+        <article class="rounded-2xl overflow-hidden border border-sage/15 dark:border-white/10 bg-cream/65 dark:bg-[#161816] flex flex-col">
+          <button
+            type="button"
+            data-open-photo="${escapeHtml(item.id)}"
+            class="w-full h-64 bg-[#111311]/90 flex items-center justify-center overflow-hidden cursor-zoom-in group"
+            title="Click to view original size"
+          >
+            <img
+              src="${escapeHtml(item.url)}"
+              alt="${escapeHtml(item.caption || "Family photo")}"
+              class="w-full h-full object-contain transition duration-200 group-hover:scale-[1.02]"
+            />
+          </button>
+          <div class="p-3.5 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">${escapeHtml(item.caption || "Untitled photo")}</div>
+              <div class="text-[11px] opacity-60 truncate">by ${escapeHtml(item.ownerName || "Admin")}</div>
             </div>
-          </article>`;
-      }).join("");
+            ${isAdmin ? `
+              <button type="button" data-del-photo="${escapeHtml(item.id)}" class="opacity-55 hover:opacity-100 hover:text-terracotta shrink-0 p-1 transition" title="Delete photo">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
 
       refreshIcons();
 
@@ -360,13 +389,14 @@
         btn.addEventListener("click", () => {
           const item = items.find(x => x.id === btn.dataset.openPhoto);
           if (item) {
-            openLightbox(item.url, item.caption || "Family photo", `Uploaded by ${item.ownerName || "Family Member"} • Click image to toggle 100% original size`);
+            openLightbox(item.url, item.caption || "Family photo", `Uploaded by ${item.ownerName || "Admin"} • Click image to toggle 100% original size`);
           }
         });
       });
 
       container.querySelectorAll("[data-del-photo]").forEach(btn => {
         btn.addEventListener("click", async () => {
+          if (!isAdmin) return;
           try {
             await deleteDoc(doc(db, "album_photos", btn.dataset.delPhoto));
             showToast("Photo deleted.");
@@ -379,7 +409,10 @@
 
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!me) return;
+      if (!me || !isAdmin) {
+        showToast("Only the Admin can upload photos.");
+        return;
+      }
       const file = photoInputEl.files?.[0];
       if (!file) return;
 
@@ -393,7 +426,7 @@
           caption: captionInputEl.value.trim(),
           visibility,
           ownerId: me.uid,
-          ownerName: me.displayName || me.email || "Family Member",
+          ownerName: me.displayName || me.email || "Admin",
           createdAt: serverTimestamp()
         });
         photoInputEl.value = "";
@@ -407,16 +440,36 @@
       }
     });
 
+    function cleanupListeners() {
+      if (unsubPublic) { unsubPublic(); unsubPublic = null; }
+      if (unsubPrivate) { unsubPrivate(); unsubPrivate = null; }
+      closeLightbox();
+    }
+
     onAuthStateChanged(auth, (user) => {
+      cleanupListeners();
+
       if (!user) {
         window.location.href = "login-hfamily.html";
         return;
       }
-      me = user;
-      document.getElementById("me-status").textContent = user.email || "Signed in";
 
-      if (unsubPublic) unsubPublic();
-      if (unsubPrivate) unsubPrivate();
+      me = user;
+      isAdmin = user.uid === ADMIN_UID;
+      document.getElementById("me-status").textContent = isAdmin
+        ? `${user.email || "Admin"} (Admin)`
+        : `${user.email || "Signed in"} (Restricted)`;
+
+      if (!isAdmin) {
+        albumView.classList.add("hidden");
+        lockedView.classList.remove("hidden");
+        refreshIcons();
+        return;
+      }
+
+      lockedView.classList.add("hidden");
+      albumView.classList.remove("hidden");
+      refreshIcons();
 
       const publicGrid = document.getElementById("public-grid");
       const privateGrid = document.getElementById("private-grid");
@@ -437,7 +490,7 @@
       );
 
       unsubPrivate = onSnapshot(
-        query(collection(db, "album_photos"), where("ownerId", "==", user.uid)),
+        query(collection(db, "album_photos"), where("ownerId", "==", ADMIN_UID)),
         (snap) => {
           const items = snap.docs
             .map(d => ({ id: d.id, ...d.data() }))
