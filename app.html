@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -49,9 +49,62 @@
       100% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0); }
     }
     .ringing { animation: pulseRing 1.2s infinite; }
+
+    /* 2027 Christmas Theme */
+    html.christmas-2027 body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(185, 28, 28, 0.14), transparent 40%),
+        linear-gradient(180deg, #F4F9F6 0%, #EEF5F0 100%);
+      color: #16261E;
+    }
+    html.christmas-2027.dark body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(234, 179, 8, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 12%, rgba(220, 38, 38, 0.14), transparent 42%),
+        linear-gradient(180deg, #0D1B16 0%, #11221C 100%);
+      color: #F8FAFC;
+    }
+    html.christmas-2027 header {
+      background: rgba(244, 249, 246, 0.86) !important;
+      border-bottom-color: rgba(22, 101, 52, 0.25) !important;
+    }
+    html.christmas-2027.dark header {
+      background: rgba(13, 27, 22, 0.88) !important;
+      border-bottom-color: rgba(234, 179, 8, 0.24) !important;
+    }
+    html.christmas-2027 .soft-card {
+      border-color: rgba(212, 175, 55, 0.35) !important;
+      box-shadow: 0 14px 34px -14px rgba(15, 63, 42, 0.22);
+    }
+    html.christmas-2027 #christmas-btn.is-active {
+      background: linear-gradient(135deg, #166534, #B91C1C);
+      color: #FEF9C3;
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    .snow-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      background-image:
+        radial-gradient(2px 2px at 18% 22%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(3px 3px at 46% 64%, rgba(254, 249, 195, 0.7), transparent),
+        radial-gradient(2px 2px at 78% 34%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(2.5px 2.5px at 88% 82%, rgba(255, 255, 255, 0.75), transparent);
+      background-size: 260px 260px;
+      animation: snowDrift 18s linear infinite;
+    }
+    html.christmas-2027 .snow-overlay { display: block; }
+    @keyframes snowDrift {
+      from { background-position: 0 0, 0 0, 0 0, 0 0; }
+      to { background-position: 90px 520px, -60px 440px, 120px 600px, -80px 480px; }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
+  <div class="snow-overlay" aria-hidden="true"></div>
 
   <!-- PHONE RECEIVER MODE -->
   <div id="receiver-view" class="hidden min-h-screen flex items-center justify-center p-6">
@@ -123,6 +176,16 @@
           <button id="open-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-90 hover:opacity-100 transition shrink-0" title="Edit Profile">
             <i data-lucide="user-pen" class="w-4 h-4 text-sage"></i>
             <span class="hidden lg:inline">Edit Profile</span>
+          </button>
+
+          <button id="christmas-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-amber-500/35 text-xs sm:text-sm font-semibold hover:scale-[1.02] transition shrink-0" title="Toggle 2027 Christmas Style">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+            <span class="hidden sm:inline">Christmas Style</span>
+          </button>
+
+          <button id="admin-christmas-toggle-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition shrink-0" title="Add or Remove Christmas Style Button for Everyone">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="admin-christmas-label" class="hidden lg:inline">Remove Xmas Btn</span>
           </button>
 
           <button id="open-meza-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-terracotta text-white text-xs sm:text-sm font-semibold hover:bg-terracotta-dark transition shadow-sm shrink-0" title="Set Up MezaFinder">
@@ -210,10 +273,26 @@
           </div>
           <div>
             <div id="kpi-contacts" class="font-serif text-2xl font-bold">0</div>
-            <div class="text-xs opacity-65">My Private Contacts</div>
+            <div class="text-xs opacity-65">Saved Contacts</div>
           </div>
         </div>
       </section>
+
+      <!-- Family Messages Teleport Card -->
+      <a href="mess.html" class="soft-card bg-gradient-to-r from-sage to-sage-dark text-white rounded-3xl p-5 sm:p-6 flex items-center justify-between gap-4 hover:opacity-95 transition group">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+            <i data-lucide="messages-square" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="font-serif text-xl font-bold">Family Messages</h2>
+            <p class="text-xs sm:text-sm text-white/80">Open the Hap.Family chat room to message everyone with your photo &amp; email.</p>
+          </div>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-1 transition shrink-0">
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </span>
+      </a>
 
       <!-- MOM ONLY: Medicines Reminder -->
       <section id="mom-medicines-section" class="hidden soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 border-l-4 border-l-terracotta rounded-3xl p-6 sm:p-7">
@@ -245,7 +324,7 @@
         <ul id="med-list" class="space-y-2.5"></ul>
       </section>
 
-      <!-- Row 1: Shared Events + Shared Groceries -->
+      <!-- Two-Column Core Tools: Shared Events + Shared Groceries -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
           <div class="flex items-center gap-2.5 mb-4">
@@ -263,9 +342,7 @@
             <input id="event-date" type="date" required class="sm:col-span-4 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
             <button type="submit" class="sm:col-span-3 px-3 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Add</button>
           </form>
-          <ul id="event-list" class="space-y-2 max-h-64 overflow-y-auto">
-            <li class="text-xs opacity-60 py-2">No upcoming events yet.</li>
-          </ul>
+          <ul id="event-list" class="space-y-2 max-h-64 overflow-y-auto"></ul>
         </section>
 
         <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
@@ -283,59 +360,7 @@
             <input id="grocery-input" type="text" required placeholder="Add item (e.g. Milk, Bread, Soap)..." class="flex-1 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta-dark transition">Add</button>
           </form>
-          <ul id="grocery-list" class="space-y-2 max-h-64 overflow-y-auto">
-            <li class="text-xs opacity-60 py-2">Grocery list is empty.</li>
-          </ul>
-        </section>
-      </div>
-
-      <!-- Row 2: Private Important Contacts + Family Gratitude Wall -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
-                <i data-lucide="shield-alert" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h2 class="font-serif text-xl font-bold">Important Contacts</h2>
-                <p class="text-[11px] opacity-60">Private to your account (doctors, relatives &amp; notes)</p>
-              </div>
-            </div>
-            <span class="inline-flex items-center gap-1 text-[11px] opacity-60">
-              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-              Private
-            </span>
-          </div>
-
-          <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
-            <input id="contact-label" type="text" required placeholder="Label (e.g. Family Doctor)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
-            <input id="contact-value" type="text" required placeholder="Phone / Note" class="sm:col-span-5 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
-            <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#2a2e2a] border border-sage/25 dark:border-white/15 text-xs font-semibold hover:bg-sage-light/50 transition">Save</button>
-          </form>
-          <ul id="contact-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
-            <li class="text-xs opacity-60 py-2">No private contacts saved yet.</li>
-          </ul>
-        </section>
-
-        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
-          <div class="flex items-center gap-2.5 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
-              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h2 class="font-serif text-xl font-bold">Family Gratitude Wall</h2>
-              <p class="text-[11px] opacity-60">One positive highlight per check-in</p>
-            </div>
-          </div>
-
-          <form id="gratitude-form" class="flex gap-2 mb-4">
-            <input id="gratitude-input" type="text" required placeholder="What are you grateful for today?" class="flex-1 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Post</button>
-          </form>
-          <ul id="gratitude-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
-            <li class="text-xs opacity-60 py-2">Share a happy moment from today.</li>
-          </ul>
+          <ul id="grocery-list" class="space-y-2 max-h-64 overflow-y-auto"></ul>
         </section>
       </div>
 
@@ -360,41 +385,9 @@
             Add
           </button>
         </form>
-        <ul id="task-list" class="space-y-2">
-          <li class="text-xs opacity-60 py-2">No personal reminders yet.</li>
-        </ul>
+        <ul id="task-list" class="space-y-2"></ul>
       </section>
     </main>
-
-    <!-- Edit Profile Modal -->
-    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-      <div class="w-full max-w-md bg-white dark:bg-[#202320] rounded-3xl p-6 border border-sage/20 dark:border-white/10 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif text-2xl font-bold">Edit Profile</h2>
-          <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center">✕</button>
-        </div>
-        <form id="edit-profile-form" class="space-y-3">
-          <input id="profile-name-input" type="text" required placeholder="Display name" class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm" />
-          <input id="profile-avatar-input" type="text" maxlength="4" placeholder="Emoji avatar (e.g. 😊)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm" />
-          <textarea id="profile-bio-input" rows="3" placeholder="Bio..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Save Profile</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- MezaFinder Modal -->
-    <div id="meza-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-      <div class="w-full max-w-md bg-white dark:bg-[#202320] rounded-3xl p-6 border border-sage/20 dark:border-white/10 shadow-2xl space-y-4 text-center">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif text-2xl font-bold">MezaFinder Setup</h2>
-          <button id="close-meza-btn" type="button" class="w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center">✕</button>
-        </div>
-        <p class="text-xs opacity-75">Scan this QR code or open the receiver link on your phone to pair it.</p>
-        <div id="meza-qr" class="mx-auto w-44 h-44 p-2 bg-white rounded-2xl flex items-center justify-center"></div>
-        <input id="meza-receiver-url" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-sage/20 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
-        <button id="copy-meza-url-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition">Copy Receiver Link</button>
-      </div>
-    </div>
   </div>
 
   <!-- Toast -->
@@ -426,10 +419,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, collection, addDoc, deleteDoc,
-      onSnapshot, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
@@ -441,255 +431,106 @@
       measurementId: "G-VXQQWP1CP0"
     };
 
+    const ADMIN_UID = "XPdqjBfekWNMlNCgpxjf2PDLjIj1";
+    const XMAS_FLAG_KEY = "hap_xmas_2027_enabled";
+    const XMAS_ACTIVE_KEY = "hap_xmas_2027_active";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const params = new URLSearchParams(window.location.search);
-    const isReceiverMode = params.get("mode") === "receiver";
-
-    const receiverView = document.getElementById("receiver-view");
-    const dashboardView = document.getElementById("dashboard-view");
-    const profileModal = document.getElementById("edit-profile-modal");
-    const mezaModal = document.getElementById("meza-modal");
-
-    if (isReceiverMode) {
-      receiverView.classList.remove("hidden");
-      dashboardView.classList.add("hidden");
-    }
-
-    const escapeHtml = (s = "") =>
-      String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-    function openModal(el) {
-      el?.classList.remove("hidden");
-      refreshIcons();
-    }
-    function closeModal(el) {
-      el?.classList.add("hidden");
-    }
-
-    function buildReceiverUrl(uid = "") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("mode", "receiver");
-      if (uid) url.searchParams.set("uid", uid);
-      return url.toString();
-    }
-
-    function renderMezaQr(link) {
-      const qrBox = document.getElementById("meza-qr");
-      const input = document.getElementById("meza-receiver-url");
-      if (input) input.value = link;
-      if (!qrBox) return;
-      qrBox.innerHTML = "";
-      if (typeof window.QRCode === "function") {
-        new window.QRCode(qrBox, { text: link, width: 152, height: 152 });
-      }
-    }
-
-    document.getElementById("open-profile-btn").addEventListener("click", () => openModal(profileModal));
-    document.getElementById("avatar-trigger").addEventListener("click", () => openModal(profileModal));
-    document.getElementById("close-profile-btn").addEventListener("click", () => closeModal(profileModal));
-    if (window.location.hash === "#edit-profile") openModal(profileModal);
-
-    document.getElementById("open-meza-btn").addEventListener("click", () => {
-      const uid = auth.currentUser?.uid || params.get("uid") || "";
-      renderMezaQr(buildReceiverUrl(uid));
-      openModal(mezaModal);
-    });
-    document.getElementById("close-meza-btn").addEventListener("click", () => closeModal(mezaModal));
-
-    document.getElementById("copy-meza-url-btn").addEventListener("click", async () => {
-      const val = document.getElementById("meza-receiver-url").value || "";
-      try { await navigator.clipboard.writeText(val); } catch {}
-      showToast("Receiver link copied.");
-    });
-
-    // Web Audio ring helper for MezaFinder
-    let ringTimer = null;
-    let audioCtx = null;
-    function startRingTone() {
-      stopRingTone();
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const beep = () => {
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 880;
-        gain.gain.value = 0.15;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.25);
-      };
-      beep();
-      ringTimer = setInterval(beep, 900);
-      document.getElementById("receiver-icon-wrap").classList.add("ringing");
-      document.getElementById("stop-phone-ring-btn").classList.remove("hidden");
-    }
-    function stopRingTone() {
-      clearInterval(ringTimer);
-      ringTimer = null;
-      if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
-      document.getElementById("receiver-icon-wrap").classList.remove("ringing");
-      document.getElementById("stop-phone-ring-btn").classList.add("hidden");
-    }
-
-    document.getElementById("activate-receiver-btn").addEventListener("click", () => {
-      document.getElementById("receiver-status").textContent = "MezaFinder is active on this phone. Waiting for ring signal...";
-      showToast("MezaFinder receiver activated.");
-    });
-    document.getElementById("stop-phone-ring-btn").addEventListener("click", stopRingTone);
-
-    document.getElementById("ring-btn").addEventListener("click", async () => {
-      const uid = auth.currentUser?.uid || "";
-      startRingTone();
-      document.getElementById("finder-status-pill").textContent = "MezaFinder: Ringing...";
-      if (uid) {
-        try {
-          await setDoc(doc(db, "users", uid, "mezaFinder", "signal"), { ringing: true, updatedAt: Date.now() }, { merge: true });
-        } catch {}
-      }
-    });
-
-    // Save Profile handler (bound once)
-    document.getElementById("edit-profile-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const user = auth.currentUser;
-      if (!user) return;
-      const nextName = document.getElementById("profile-name-input").value.trim() || "Family Member";
-      const nextAvatar = document.getElementById("profile-avatar-input").value.trim() || "😊";
-      const nextBio = document.getElementById("profile-bio-input").value.trim();
-
-      await setDoc(doc(db, "profiles", user.uid), {
-        name: nextName,
-        avatar: nextAvatar,
-        bio: nextBio,
-        email: user.email || "",
-        updatedAt: Date.now()
-      }, { merge: true });
-
-      document.getElementById("user-name").textContent = nextName;
-      document.getElementById("user-avatar").textContent = nextAvatar;
-      document.getElementById("user-greeting").textContent = nextBio || "Welcome to your personal Hap.Family dashboard.";
-      closeModal(profileModal);
-      showToast("Profile updated.");
-    });
-
-    // Private per-member Important Contacts
     let currentUid = "";
-    let unsubContacts = null;
-    const contactListEl = document.getElementById("contact-list");
-    const kpiContactsEl = document.getElementById("kpi-contacts");
+    let isAdmin = false;
+    let xmasButtonEnabled = localStorage.getItem(XMAS_FLAG_KEY) !== "false";
+    let xmasStyleActive = false;
+    let unsubXmasFlag = null;
 
-    const localContactsKey = (uid) => `hap_private_contacts_${uid}`;
-    function readLocalContacts(uid) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(localContactsKey(uid)) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
+    const xmasBtn = document.getElementById("christmas-btn");
+    const adminXmasBtn = document.getElementById("admin-christmas-toggle-btn");
+    const adminXmasLabel = document.getElementById("admin-christmas-label");
+
+    function applyChristmasUI() {
+      if (!xmasButtonEnabled) {
+        xmasStyleActive = false;
+        localStorage.removeItem(XMAS_ACTIVE_KEY);
       }
-    }
-    function writeLocalContacts(uid, items) {
-      try { localStorage.setItem(localContactsKey(uid), JSON.stringify(items)); } catch {}
-    }
+      document.documentElement.classList.toggle("christmas-2027", xmasButtonEnabled && xmasStyleActive);
+      xmasBtn.classList.toggle("hidden", !xmasButtonEnabled);
+      xmasBtn.classList.toggle("is-active", xmasButtonEnabled && xmasStyleActive);
 
-    function renderContacts(items) {
-      kpiContactsEl.textContent = String(items.length);
-      if (!items.length) {
-        contactListEl.innerHTML = `<li class="text-xs opacity-60 py-2">No private contacts saved yet.</li>`;
-        return;
+      adminXmasBtn.classList.toggle("hidden", !isAdmin);
+      if (adminXmasLabel) {
+        adminXmasLabel.textContent = xmasButtonEnabled ? "Remove Xmas Btn" : "Add Xmas Btn";
       }
-      contactListEl.innerHTML = items.map(it => `
-        <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/15 dark:border-white/10">
-          <div class="min-w-0">
-            <div class="text-xs font-semibold truncate">${escapeHtml(it.label)}</div>
-            <div class="text-[11px] opacity-65 truncate">${escapeHtml(it.value)}</div>
-          </div>
-          <button type="button" data-del-contact="${escapeHtml(it.id)}" class="text-xs opacity-60 hover:text-terracotta">✕</button>
-        </li>`).join("");
-
-      contactListEl.querySelectorAll("[data-del-contact]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (!currentUid) return;
-          const id = btn.dataset.delContact;
-          const next = readLocalContacts(currentUid).filter(x => x.id !== id);
-          writeLocalContacts(currentUid, next);
-          renderContacts(next);
-          try { await deleteDoc(doc(db, "users", currentUid, "contacts", id)); } catch {}
-        });
-      });
+      adminXmasBtn.title = xmasButtonEnabled
+        ? "Remove Christmas Style button and theme for everyone"
+        : "Add Christmas Style button for everyone";
+      window.refreshIcons();
     }
 
-    document.getElementById("contact-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUid) return;
-      const label = document.getElementById("contact-label").value.trim();
-      const value = document.getElementById("contact-value").value.trim();
-      if (!label || !value) return;
-
-      document.getElementById("contact-label").value = "";
-      document.getElementById("contact-value").value = "";
-
-      const next = [{ id: `local_${Date.now()}`, label, value }, ...readLocalContacts(currentUid)];
-      writeLocalContacts(currentUid, next);
-      renderContacts(next);
-
-      try {
-        await addDoc(collection(db, "users", currentUid, "contacts"), {
-          label,
-          value,
-          createdAt: serverTimestamp()
-        });
-        showToast("Saved to your private contacts.");
-      } catch {
-        showToast("Saved locally.");
+    xmasBtn.addEventListener("click", () => {
+      if (!xmasButtonEnabled) return;
+      xmasStyleActive = !xmasStyleActive;
+      if (currentUid) {
+        localStorage.setItem(`${XMAS_ACTIVE_KEY}_${currentUid}`, xmasStyleActive ? "1" : "0");
       }
+      localStorage.setItem(XMAS_ACTIVE_KEY, xmasStyleActive ? "1" : "0");
+      applyChristmasUI();
+      showToast(xmasStyleActive ? "2027 Christmas Style enabled!" : "Christmas Style removed.");
     });
+
+    adminXmasBtn.addEventListener("click", async () => {
+      if (!isAdmin) return;
+      const nextEnabled = !xmasButtonEnabled;
+      xmasButtonEnabled = nextEnabled;
+      localStorage.setItem(XMAS_FLAG_KEY, nextEnabled ? "true" : "false");
+      if (!nextEnabled) {
+        xmasStyleActive = false;
+      }
+      applyChristmasUI();
+      showToast(nextEnabled ? "Christmas Style button added." : "Christmas Style button & theme removed for everyone.");
+      try {
+        await setDoc(doc(db, "settings", "christmas_theme"), {
+          enabled: nextEnabled,
+          updatedBy: currentUid,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch {}
+    });
+
+    function subscribeChristmasFlag() {
+      if (unsubXmasFlag) { unsubXmasFlag(); unsubXmasFlag = null; }
+      try {
+        unsubXmasFlag = onSnapshot(doc(db, "settings", "christmas_theme"), (snap) => {
+          if (snap.exists()) {
+            xmasButtonEnabled = snap.data()?.enabled !== false;
+            localStorage.setItem(XMAS_FLAG_KEY, xmasButtonEnabled ? "true" : "false");
+          }
+          applyChristmasUI();
+        }, () => {
+          applyChristmasUI();
+        });
+      } catch {
+        applyChristmasUI();
+      }
+    }
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
       try { await signOut(auth); } catch {}
       window.location.href = "login-hfamily.html";
     });
 
-    onAuthStateChanged(auth, async (user) => {
-      if (unsubContacts) { unsubContacts(); unsubContacts = null; }
+    onAuthStateChanged(auth, (user) => {
       if (!user) {
-        if (!isReceiverMode) window.location.href = "login-hfamily.html";
+        window.location.href = "login-hfamily.html";
         return;
       }
-
       currentUid = user.uid;
-
-      const snap = await getDoc(doc(db, "profiles", user.uid)).catch(() => null);
-      const p = snap?.exists() ? snap.data() : {};
-      const name = p.name || user.displayName || user.email?.split("@")[0] || "Family Member";
-      const avatar = p.avatar || "😊";
-      const bio = p.bio || "Welcome to your personal Hap.Family dashboard.";
-
-      document.getElementById("user-name").textContent = name;
-      document.getElementById("user-avatar").textContent = avatar;
-      document.getElementById("user-greeting").textContent = bio;
-      document.getElementById("profile-name-input").value = name;
-      document.getElementById("profile-avatar-input").value = avatar;
-      document.getElementById("profile-bio-input").value = bio;
-
-      renderContacts(readLocalContacts(currentUid));
-      unsubContacts = onSnapshot(
-        query(collection(db, "users", currentUid, "contacts"), orderBy("createdAt", "desc")),
-        (s) => {
-          const items = s.docs.map(d => ({
-            id: d.id,
-            label: d.data()?.label || "",
-            value: d.data()?.value || ""
-          }));
-          writeLocalContacts(currentUid, items);
-          renderContacts(items);
-        },
-        () => renderContacts(readLocalContacts(currentUid))
-      );
+      isAdmin = user.uid === ADMIN_UID;
+      const savedActive = localStorage.getItem(`${XMAS_ACTIVE_KEY}_${currentUid}`) ?? localStorage.getItem(XMAS_ACTIVE_KEY);
+      xmasStyleActive = savedActive === "1";
+      applyChristmasUI();
+      subscribeChristmasFlag();
     });
   </script>
 </body>
