@@ -479,6 +479,28 @@
       }
       refreshIcons();
     });
+
+    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
+
+const requestedUid = new URLSearchParams(window.location.search).get("uid");
+if (requestedUid !== null) {
+  const check = await verifyProfileUid(db, requestedUid);
+  if (!check.exists) {
+    document.getElementById("message-input").disabled = true;
+    document.getElementById("send-btn").disabled = true;
+    renderNotFoundState({
+      containerId: "chat-not-found-state",
+      contentId: "messages-box",
+      title: "No Chat With This ID",
+      message: `${check.reason} There is no conversation for this ID.`,
+      backHref: "chat.html",
+      backLabel: "All Family Chats",
+    });
+  } else {
+    const match = membersCache.find((m) => m.uid === check.uid);
+    if (match) selectPeer(match);
+  }
+}
   </script>
 </body>
 </html>
