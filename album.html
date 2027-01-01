@@ -71,12 +71,12 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-7">
 
-    <!-- Upload Card (Admin Only) -->
-    <section id="upload-section" class="hidden soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+    <!-- Upload Card -->
+    <section id="upload-section" class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h1 class="font-serif text-2xl sm:text-3xl font-bold">Add a Memory</h1>
-          <p class="text-xs sm:text-sm opacity-65">Full photos stay uncropped in both albums; click any photo for its original size.</p>
+          <p id="upload-hint" class="text-xs sm:text-sm opacity-65">Everyone can upload to their own Private Album; only Admin can upload to the Public Album.</p>
         </div>
       </div>
 
@@ -90,8 +90,8 @@
         <input id="caption-input" type="text" placeholder="Caption (optional)" class="sm:col-span-4 px-4 py-2.5 rounded-2xl border border-sage/20 dark:border-white/15 bg-cream/70 dark:bg-[#161816] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
 
         <select id="visibility-select" class="sm:col-span-2 px-3.5 py-2.5 rounded-2xl border border-sage/20 dark:border-white/15 bg-cream/70 dark:bg-[#161816] text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sage/40">
-          <option value="public">Public</option>
           <option value="private">Private</option>
+          <option value="public">Public (Admin)</option>
         </select>
 
         <button id="upload-btn" type="submit" class="sm:col-span-2 px-4 py-2.5 rounded-2xl bg-sage text-white text-xs sm:text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center justify-center gap-1.5 shadow-sm">
@@ -101,26 +101,13 @@
       </form>
     </section>
 
-    <!-- Read-Only Notice for Non-Admins -->
-    <section id="readonly-banner" class="hidden soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center shrink-0">
-          <i data-lucide="eye" class="w-4 h-4"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="text-sm font-semibold">View-Only Album</div>
-          <div class="text-xs opacity-65">Everyone can view photos and open their original size; only the Admin can upload.</div>
-        </div>
-      </div>
-    </section>
-
     <!-- Tabs -->
     <div class="flex items-center gap-2">
       <button id="tab-public" type="button" class="px-4 py-2 rounded-full bg-sage text-white text-xs sm:text-sm font-semibold transition">
         Public Album
       </button>
       <button id="tab-private" type="button" class="px-4 py-2 rounded-full bg-white dark:bg-[#202320] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold transition">
-        Private Album
+        My Private Album
       </button>
     </div>
 
@@ -138,11 +125,11 @@
     <!-- Private Album -->
     <section id="private-section" class="hidden soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="font-serif text-2xl font-bold">Private Album</h2>
+        <h2 class="font-serif text-2xl font-bold">My Private Album</h2>
         <span id="private-count" class="text-xs font-bold px-3 py-1 rounded-full bg-terracotta-light dark:bg-terracotta/20 text-terracotta">0</span>
       </div>
       <div id="private-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="text-xs opacity-60 col-span-full text-center py-8">Loading private photos...</div>
+        <div class="text-xs opacity-60 col-span-full text-center py-8">Loading your private photos...</div>
       </div>
     </section>
 
@@ -220,13 +207,12 @@
     let unsubPublic = null;
     let unsubPrivate = null;
 
-    const uploadSection = document.getElementById("upload-section");
-    const readonlyBanner = document.getElementById("readonly-banner");
-
     const photoInputEl = document.getElementById("photo-input");
     const fileLabelEl = document.getElementById("file-label");
     const captionInputEl = document.getElementById("caption-input");
     const visibilitySelectEl = document.getElementById("visibility-select");
+    const publicOptionEl = visibilitySelectEl.querySelector('option[value="public"]');
+    const uploadHintEl = document.getElementById("upload-hint");
 
     const publicSection = document.getElementById("public-section");
     const privateSection = document.getElementById("private-section");
@@ -343,33 +329,36 @@
         return;
       }
 
-      container.innerHTML = items.map(item => `
-        <article class="rounded-2xl overflow-hidden border border-sage/15 dark:border-white/10 bg-cream/65 dark:bg-[#161816] flex flex-col">
-          <button
-            type="button"
-            data-open-photo="${escapeHtml(item.id)}"
-            class="w-full h-64 bg-[#111311]/90 flex items-center justify-center overflow-hidden cursor-zoom-in group"
-            title="Click to view original size"
-          >
-            <img
-              src="${escapeHtml(item.url)}"
-              alt="${escapeHtml(item.caption || "Family photo")}"
-              class="w-full h-full object-contain transition duration-200 group-hover:scale-[1.02]"
-            />
-          </button>
-          <div class="p-3.5 flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-sm font-semibold truncate">${escapeHtml(item.caption || "Untitled photo")}</div>
-              <div class="text-[11px] opacity-60 truncate">by ${escapeHtml(item.ownerName || "Admin")}</div>
+      container.innerHTML = items.map(item => {
+        const canDelete = isPrivate ? (me && item.ownerId === me.uid) : isAdmin;
+        return `
+          <article class="rounded-2xl overflow-hidden border border-sage/15 dark:border-white/10 bg-cream/65 dark:bg-[#161816] flex flex-col">
+            <button
+              type="button"
+              data-open-photo="${escapeHtml(item.id)}"
+              class="w-full h-64 bg-[#111311]/90 flex items-center justify-center overflow-hidden cursor-zoom-in group"
+              title="Click to view original size"
+            >
+              <img
+                src="${escapeHtml(item.url)}"
+                alt="${escapeHtml(item.caption || "Family photo")}"
+                class="w-full h-full object-contain transition duration-200 group-hover:scale-[1.02]"
+              />
+            </button>
+            <div class="p-3.5 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">${escapeHtml(item.caption || "Untitled photo")}</div>
+                <div class="text-[11px] opacity-60 truncate">by ${escapeHtml(item.ownerName || (isPrivate ? "You" : "Admin"))}</div>
+              </div>
+              ${canDelete ? `
+                <button type="button" data-del-photo="${escapeHtml(item.id)}" class="opacity-55 hover:opacity-100 hover:text-terracotta shrink-0 p-1 transition" title="Delete photo">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ""}
             </div>
-            ${isAdmin ? `
-              <button type="button" data-del-photo="${escapeHtml(item.id)}" class="opacity-55 hover:opacity-100 hover:text-terracotta shrink-0 p-1 transition" title="Delete photo">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            ` : ""}
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
 
       refreshIcons();
 
@@ -377,19 +366,22 @@
         btn.addEventListener("click", () => {
           const item = items.find(x => x.id === btn.dataset.openPhoto);
           if (item) {
-            openLightbox(item.url, item.caption || "Family photo", `Uploaded by ${item.ownerName || "Admin"} • Click image to toggle 100% original size`);
+            openLightbox(item.url, item.caption || "Family photo", `Uploaded by ${item.ownerName || "Member"} • Click image to toggle 100% original size`);
           }
         });
       });
 
       container.querySelectorAll("[data-del-photo]").forEach(btn => {
         btn.addEventListener("click", async () => {
-          if (!isAdmin) {
-            showToast("Only the Admin can delete photos.");
+          const item = items.find(x => x.id === btn.dataset.delPhoto);
+          if (!item) return;
+          const canDelete = isPrivate ? (me && item.ownerId === me.uid) : isAdmin;
+          if (!canDelete) {
+            showToast("You do not have permission to delete this photo.");
             return;
           }
           try {
-            await deleteDoc(doc(db, "album_photos", btn.dataset.delPhoto));
+            await deleteDoc(doc(db, "album_photos", item.id));
             showToast("Photo deleted.");
           } catch (err) {
             showToast(`Delete failed: ${err.code || err.message}`);
@@ -400,30 +392,33 @@
 
     document.getElementById("upload-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!me || !isAdmin) {
-        showToast("Only the Admin can upload photos.");
-        return;
-      }
+      if (!me) return;
       const file = photoInputEl.files?.[0];
       if (!file) return;
+
+      const requestedVisibility = visibilitySelectEl.value === "public" ? "public" : "private";
+      if (requestedVisibility === "public" && !isAdmin) {
+        visibilitySelectEl.value = "private";
+        showToast("Only the Admin can upload to the Public Album.");
+        return;
+      }
 
       const uploadBtn = document.getElementById("upload-btn");
       uploadBtn.disabled = true;
       try {
         const url = await fileToDataUrl(file);
-        const visibility = visibilitySelectEl.value === "private" ? "private" : "public";
         await addDoc(collection(db, "album_photos"), {
           url,
           caption: captionInputEl.value.trim(),
-          visibility,
+          visibility: requestedVisibility,
           ownerId: me.uid,
-          ownerName: me.displayName || me.email || "Admin",
+          ownerName: me.displayName || me.email || (isAdmin ? "Admin" : "Member"),
           createdAt: serverTimestamp()
         });
         photoInputEl.value = "";
         fileLabelEl.textContent = "Choose photo...";
         captionInputEl.value = "";
-        showToast(`Uploaded to ${visibility} album.`);
+        showToast(requestedVisibility === "public" ? "Uploaded to Public Album." : "Uploaded to your Private Album.");
       } catch (err) {
         showToast(`Upload failed: ${err.code || err.message}`);
       } finally {
@@ -449,11 +444,15 @@
       isAdmin = user.uid === ADMIN_UID;
       document.getElementById("me-status").textContent = isAdmin
         ? `${user.email || "Admin"} (Admin)`
-        : `${user.email || "Signed in"} (View Only)`;
+        : `${user.email || "Signed in"} (Private Upload)`;
 
-      uploadSection.classList.toggle("hidden", !isAdmin);
-      readonlyBanner.classList.toggle("hidden", isAdmin);
-      refreshIcons();
+      publicOptionEl.disabled = !isAdmin;
+      if (!isAdmin && visibilitySelectEl.value === "public") {
+        visibilitySelectEl.value = "private";
+      }
+      uploadHintEl.textContent = isAdmin
+        ? "As Admin, you can upload to Public or your Private Album. Other users can only upload to their own Private Album."
+        : "You can upload to your own Private Album. Public Album uploads are Admin-only.";
 
       const publicGrid = document.getElementById("public-grid");
       const privateGrid = document.getElementById("private-grid");
@@ -474,11 +473,11 @@
       );
 
       unsubPrivate = onSnapshot(
-        query(collection(db, "album_photos"), where("visibility", "==", "private")),
+        query(collection(db, "album_photos"), where("ownerId", "==", user.uid)),
         (snap) => {
           const items = snap.docs
             .map(d => ({ id: d.id, ...d.data() }))
-            .filter(x => isSafeImage(x.url))
+            .filter(x => x.visibility === "private" && isSafeImage(x.url))
             .sort((a, b) => createdAtMillis(b.createdAt) - createdAtMillis(a.createdAt));
           document.getElementById("private-count").textContent = String(items.length);
           renderGrid(privateGrid, items, true);
