@@ -136,8 +136,13 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
     }
+    window.addEventListener("error", (e) => {
+      const st = document.getElementById("me-status");
+      if (st) st.textContent = e.message || "Script error";
+      showToast(e.message || "Script error");
+    });
     refreshIcons();
   </script>
 
@@ -145,10 +150,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, getDocs, addDoc, deleteDoc, doc,
+      getFirestore, collection, getDocs, getDoc, addDoc, deleteDoc, doc,
       onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { verifyProfileUid, renderNotFoundState } from "./route-guard.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
@@ -162,6 +166,7 @@
 
     const ADMIN_UID = "XPdqjBfekWNMlNCgpxjf2PDLjIj1";
     const BLOCKED_MSG = "This Account Can Not Be Messaged";
+    const UID_PATTERN = /^[A-Za-z0-9_-]{6,128}$/;
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -186,6 +191,40 @@
     const isBlocked = (uid = "") => uid === ADMIN_UID;
     const roomIdFor = (a, b) => [a, b].sort().join("_");
     const profileUrlFor = (uid) => `profile.html?uid=${encodeURIComponent(uid)}`;
+
+    async function verifyProfileUid(uid) {
+      const clean = (uid || "").trim();
+      if (!UID_PATTERN.test(clean)) return { exists: false, reason: "This ID is not valid." };
+      try {
+        const snap = await getDoc(doc(db, "profiles", clean));
+        if (!snap.exists()) return { exists: false, reason: "There is no profile with this ID." };
+        return { exists: true, uid: clean, data: snap.data() || {} };
+      } catch (err) {
+        return { exists: false, reason: err?.message || "Could not verify this ID." };
+      }
+    }
+
+    function showNotFound(title, message) {
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+      selectedPeer = null;
+      messagesBoxEl.classList.add("hidden");
+      messageInputEl.disabled = true;
+      messageInputEl.value = "";
+      messageInputEl.placeholder = "No chat with this ID";
+      sendBtnEl.disabled = true;
+
+      notFoundEl.classList.remove("hidden");
+      notFoundEl.innerHTML = `
+        <div class="max-w-md mx-auto my-8 p-7 rounded-3xl bg-cream/80 dark:bg-[#161816] border border-terracotta/30 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-bold">${escapeHtml(title)}</h2>
+          <p class="text-sm opacity-75">${escapeHtml(message)}</p>
+          <a href="chat.html" class="inline-block px-5 py-2 rounded-full bg-sage text-white text-xs font-semibold">All Family Chats</a>
+        </div>`;
+      refreshIcons();
+    }
 
     function clearNotFound() {
       notFoundEl.classList.add("hidden");
@@ -249,13 +288,6 @@
           const peer = visible.find(x => x.uid === btn.dataset.uid);
           if (peer) selectPeer(peer);
         });
-        btn.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            const peer = visible.find(x => x.uid === btn.dataset.uid);
-            if (peer) selectPeer(peer);
-          }
-        });
       });
     }
 
@@ -265,22 +297,26 @@
     });
 
     async function loadMembers(currentUser) {
-      const snap = await getDocs(collection(db, "profiles"));
-      const map = new Map();
-      snap.forEach(d => {
-        const uid = d.id;
-        if (!uid || uid === currentUser.uid || isBlocked(uid)) return;
-        const data = d.data() || {};
-        map.set(uid, {
-          uid,
-          name: (data.name || data.email || "Family Member").trim(),
-          email: (data.email || "").trim(),
-          avatar: data.avatar || "😊",
-          photo: isSafeImage(data.photo) ? data.photo : ""
+      try {
+        const snap = await getDocs(collection(db, "profiles"));
+        const map = new Map();
+        snap.forEach(d => {
+          const uid = d.id;
+          if (!uid || uid === currentUser.uid || isBlocked(uid)) return;
+          const data = d.data() || {};
+          map.set(uid, {
+            uid,
+            name: (data.name || data.email || "Family Member").trim(),
+            email: (data.email || "").trim(),
+            avatar: data.avatar || "😊",
+            photo: isSafeImage(data.photo) ? data.photo : ""
+          });
         });
-      });
-      membersCache = Array.from(map.values());
-      renderMembers(membersCache);
+        membersCache = Array.from(map.values());
+        renderMembers(membersCache);
+      } catch (err) {
+        membersListEl.innerHTML = `<div class="text-xs text-terracotta text-center py-10">${escapeHtml(err.message || "Failed to load members")}</div>`;
+      }
     }
 
     function selectPeer(peer) {
@@ -330,6 +366,8 @@
         messagesBoxEl.querySelectorAll("[data-del]").forEach(btn => {
           btn.addEventListener("click", () => deleteDoc(doc(db, "chats", roomId, "messages", btn.dataset.del)));
         });
+      }, (err) => {
+        showToast(err.message || "Chat read failed");
       });
     }
 
@@ -364,23 +402,11 @@
           showBlockedState(requestedUid);
           return;
         }
-        const check = await verifyProfileUid(db, requestedUid);
+        const check = await verifyProfileUid(requestedUid);
         if (!check.exists) {
-          if (unsubMessages) { unsubMessages(); unsubMessages = null; }
-          selectedPeer = null;
           document.getElementById("peer-name").textContent = "Not Found";
           document.getElementById("peer-sub").textContent = check.reason;
-          messageInputEl.disabled = true;
-          messageInputEl.placeholder = "No chat with this ID";
-          sendBtnEl.disabled = true;
-          renderNotFoundState({
-            containerId: "chat-not-found-state",
-            contentId: "messages-box",
-            title: "No Chat With This ID",
-            message: `${escapeHtml(check.reason)} There is no conversation for this ID.`,
-            backHref: "chat.html",
-            backLabel: "All Family Chats",
-          });
+          showNotFound("No Chat With This ID", `${check.reason} There is no conversation for this ID.`);
           return;
         }
         const match = membersCache.find(m => m.uid === check.uid);
