@@ -203,6 +203,9 @@
     function roomIdFor(a, b) {
       return [a, b].sort().join("_");
     }
+    function profileUrlFor(uid) {
+      return `profile.html?uid=${encodeURIComponent(uid)}`;
+    }
     function formatTime(ts) {
       if (!ts) return "";
       try {
@@ -233,26 +236,34 @@
       membersListEl.innerHTML = filtered.map(m => {
         const selected = selectedPeer?.uid === m.uid;
         return `
-          <button type="button" data-uid="${escapeHtml(m.uid)}" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border transition ${
+          <div data-uid="${escapeHtml(m.uid)}" role="button" tabindex="0" class="member-item w-full flex items-center gap-3 p-3 rounded-2xl text-left border cursor-pointer transition ${
             selected
               ? "bg-sage-light dark:bg-sage/25 border-sage/35 shadow-sm"
               : "border-transparent hover:bg-cream dark:hover:bg-[#2a2e2a]"
           }">
-            <div class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 border border-sage/15 flex items-center justify-center text-lg overflow-hidden shrink-0">
-              ${isSafeImage(m.photo) ? `<img src="${escapeHtml(m.photo)}" class="w-full h-full object-cover" />` : escapeHtml(m.avatar || "😊")}
-            </div>
+            <a href="${escapeHtml(profileUrlFor(m.uid))}" data-profile-link title="View ${escapeHtml(m.name)}'s profile" class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 border border-sage/15 flex items-center justify-center text-lg overflow-hidden shrink-0 hover:ring-2 hover:ring-sage/50 transition">
+              ${isSafeImage(m.photo) ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" />` : escapeHtml(m.avatar || "😊")}
+            </a>
             <div class="min-w-0 flex-1">
               <div class="text-sm font-semibold truncate">${escapeHtml(m.name)}</div>
               <div class="text-[11px] opacity-60 truncate">${escapeHtml(m.email)}</div>
             </div>
             ${selected ? `<span class="w-2 h-2 rounded-full bg-sage shrink-0"></span>` : ""}
-          </button>`;
+          </div>`;
       }).join("");
 
       membersListEl.querySelectorAll(".member-item").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          if (e.target.closest("[data-profile-link]")) return;
           const peer = members.find(x => x.uid === btn.dataset.uid);
           if (peer) selectPeer(peer);
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const peer = members.find(x => x.uid === btn.dataset.uid);
+            if (peer) selectPeer(peer);
+          }
         });
       });
     }
@@ -305,9 +316,10 @@
       document.getElementById("peer-name").textContent = peer.name;
       document.getElementById("peer-sub").textContent = peer.email || "Private 1-on-1 conversation";
       const avatarEl = document.getElementById("peer-avatar");
-      avatarEl.innerHTML = isSafeImage(peer.photo)
-        ? `<img src="${escapeHtml(peer.photo)}" class="w-full h-full object-cover" />`
+      const avatarInner = isSafeImage(peer.photo)
+        ? `<img src="${escapeHtml(peer.photo)}" alt="${escapeHtml(peer.name)}" class="w-full h-full object-cover" />`
         : escapeHtml(peer.avatar || "😊");
+      avatarEl.innerHTML = `<a href="${escapeHtml(profileUrlFor(peer.uid))}" title="View ${escapeHtml(peer.name)}'s profile" class="w-full h-full flex items-center justify-center hover:opacity-90 transition">${avatarInner}</a>`;
 
       messageInputEl.disabled = false;
       messageInputEl.placeholder = `Message ${peer.name}...`;
@@ -339,8 +351,16 @@
           const m = d.data();
           const mine = m.senderId === me.uid;
           const timeStr = formatTime(m.createdAt);
+          const peerAvatarInner = isSafeImage(selectedPeer.photo)
+            ? `<img src="${escapeHtml(selectedPeer.photo)}" alt="${escapeHtml(selectedPeer.name)}" class="w-full h-full object-cover" />`
+            : escapeHtml(selectedPeer.avatar || "😊");
           return `
-            <div class="flex ${mine ? "justify-end" : "justify-start"} group">
+            <div class="flex items-end gap-2 ${mine ? "justify-end" : "justify-start"} group">
+              ${!mine ? `
+                <a href="${escapeHtml(profileUrlFor(selectedPeer.uid))}" title="View ${escapeHtml(selectedPeer.name)}'s profile" class="w-8 h-8 rounded-xl bg-sage-light dark:bg-sage/20 border border-sage/15 flex items-center justify-center text-sm overflow-hidden shrink-0 hover:ring-2 hover:ring-sage/50 transition">
+                  ${peerAvatarInner}
+                </a>
+              ` : ""}
               <div class="max-w-[78%] sm:max-w-[70%] space-y-1">
                 <div class="px-4 py-2.5 rounded-2xl text-sm shadow-sm ${
                   mine
