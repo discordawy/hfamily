@@ -177,6 +177,9 @@
       measurementId: "G-VXQQWP1CP0"
     };
 
+    const ADMIN_UID = "XPdqjBfekWNMlNCgpxjf2PDLjIj1";
+    const BLOCKED_MSG = "This Account Can Not Be Messaged";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -200,6 +203,9 @@
     function isSafeImage(src = "") {
       return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
     }
+    function isBlockedAccount(uid = "") {
+      return uid === ADMIN_UID;
+    }
     function roomIdFor(a, b) {
       return [a, b].sort().join("_");
     }
@@ -216,13 +222,39 @@
       }
     }
 
+    function showBlockedState(targetUid = ADMIN_UID) {
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+      selectedPeer = null;
+      renderMembers(membersCache);
+
+      document.getElementById("peer-name").textContent = "Admin";
+      document.getElementById("peer-sub").textContent = BLOCKED_MSG;
+      document.getElementById("peer-avatar").innerHTML = `<i data-lucide="shield-off" class="w-5 h-5 text-terracotta"></i>`;
+      refreshIcons();
+
+      messagesBoxEl.classList.add("justify-center");
+      messagesBoxEl.innerHTML = `
+        <div class="text-center max-w-sm mx-auto space-y-2.5 p-6 rounded-2xl bg-terracotta-light/60 dark:bg-terracotta/15 border border-terracotta/25">
+          <div class="font-serif text-lg font-bold text-terracotta">${escapeHtml(BLOCKED_MSG)}</div>
+          <p class="text-xs opacity-75">Direct messages to this account are disabled.</p>
+          ${targetUid === ADMIN_UID ? `<a href="profile.html?uid=${encodeURIComponent(ADMIN_UID)}" class="inline-block text-xs font-semibold underline mt-1">View Profile</a>` : ""}
+        </div>`;
+
+      messageInputEl.disabled = true;
+      messageInputEl.value = "";
+      messageInputEl.placeholder = BLOCKED_MSG;
+      sendBtnEl.disabled = true;
+      showToast(BLOCKED_MSG);
+    }
+
     function renderMembers(members) {
+      const visibleMembers = members.filter(m => !isBlockedAccount(m.uid));
       const q = searchTerm.trim().toLowerCase();
       const filtered = q
-        ? members.filter(m => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q))
-        : members;
+        ? visibleMembers.filter(m => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q))
+        : visibleMembers;
 
-      memberCountEl.textContent = String(members.length);
+      memberCountEl.textContent = String(visibleMembers.length);
 
       if (!filtered.length) {
         membersListEl.innerHTML = `
@@ -255,13 +287,13 @@
       membersListEl.querySelectorAll(".member-item").forEach(btn => {
         btn.addEventListener("click", (e) => {
           if (e.target.closest("[data-profile-link]")) return;
-          const peer = members.find(x => x.uid === btn.dataset.uid);
+          const peer = visibleMembers.find(x => x.uid === btn.dataset.uid);
           if (peer) selectPeer(peer);
         });
         btn.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            const peer = members.find(x => x.uid === btn.dataset.uid);
+            const peer = visibleMembers.find(x => x.uid === btn.dataset.uid);
             if (peer) selectPeer(peer);
           }
         });
@@ -278,7 +310,7 @@
       try {
         const cached = JSON.parse(localStorage.getItem(cacheKey) || "[]");
         if (Array.isArray(cached) && cached.length) {
-          membersCache = cached;
+          membersCache = cached.filter(m => !isBlockedAccount(m.uid));
           renderMembers(membersCache);
         }
       } catch {}
@@ -289,7 +321,7 @@
         snap.forEach(d => {
           const data = d.data() || {};
           const uid = d.id;
-          if (!uid || uid === currentUser.uid) return;
+          if (!uid || uid === currentUser.uid || isBlockedAccount(uid)) return;
           const prev = byUid.get(uid);
           byUid.set(uid, {
             uid,
@@ -310,6 +342,11 @@
     }
 
     function selectPeer(peer) {
+      if (!peer || isBlockedAccount(peer.uid)) {
+        showBlockedState(peer?.uid || ADMIN_UID);
+        return;
+      }
+
       selectedPeer = peer;
       renderMembers(membersCache);
 
@@ -331,7 +368,10 @@
 
     function subscribeRoom() {
       if (unsubMessages) { unsubMessages(); unsubMessages = null; }
-      if (!me || !selectedPeer) return;
+      if (!me || !selectedPeer || isBlockedAccount(selectedPeer.uid)) {
+        if (selectedPeer && isBlockedAccount(selectedPeer.uid)) showBlockedState(selectedPeer.uid);
+        return;
+      }
 
       const roomId = roomIdFor(me.uid, selectedPeer.uid);
       const msgsRef = collection(db, "chats", roomId, "messages");
@@ -398,6 +438,10 @@
     document.getElementById("message-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!me || !selectedPeer) return;
+      if (isBlockedAccount(selectedPeer.uid)) {
+        showBlockedState(selectedPeer.uid);
+        return;
+      }
       const text = messageInputEl.value.trim();
       if (!text) return;
 
@@ -423,6 +467,16 @@
       me = user;
       document.getElementById("me-status").textContent = user.email || "Signed in";
       await loadMembers(user);
+
+      const requestedUid = new URLSearchParams(window.location.search).get("uid");
+      if (requestedUid) {
+        if (isBlockedAccount(requestedUid)) {
+          showBlockedState(requestedUid);
+        } else {
+          const match = membersCache.find(m => m.uid === requestedUid);
+          if (match) selectPeer(match);
+        }
+      }
       refreshIcons();
     });
   </script>
