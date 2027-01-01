@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -49,62 +49,9 @@ DOCTYPE html>
       100% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0); }
     }
     .ringing { animation: pulseRing 1.2s infinite; }
-
-    /* 2027 Christmas Theme */
-    html.christmas-2027 body {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(185, 28, 28, 0.14), transparent 40%),
-        linear-gradient(180deg, #F4F9F6 0%, #EEF5F0 100%);
-      color: #16261E;
-    }
-    html.christmas-2027.dark body {
-      background:
-        radial-gradient(circle at 15% 10%, rgba(234, 179, 8, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 12%, rgba(220, 38, 38, 0.14), transparent 42%),
-        linear-gradient(180deg, #0D1B16 0%, #11221C 100%);
-      color: #F8FAFC;
-    }
-    html.christmas-2027 header {
-      background: rgba(244, 249, 246, 0.86) !important;
-      border-bottom-color: rgba(22, 101, 52, 0.25) !important;
-    }
-    html.christmas-2027.dark header {
-      background: rgba(13, 27, 22, 0.88) !important;
-      border-bottom-color: rgba(234, 179, 8, 0.24) !important;
-    }
-    html.christmas-2027 .soft-card {
-      border-color: rgba(212, 175, 55, 0.35) !important;
-      box-shadow: 0 14px 34px -14px rgba(15, 63, 42, 0.22);
-    }
-    html.christmas-2027 #christmas-btn.is-active {
-      background: linear-gradient(135deg, #166534, #B91C1C);
-      color: #FEF9C3;
-      border-color: rgba(250, 204, 21, 0.65);
-    }
-    .snow-overlay {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: none;
-      background-image:
-        radial-gradient(2px 2px at 18% 22%, rgba(255, 255, 255, 0.85), transparent),
-        radial-gradient(3px 3px at 46% 64%, rgba(254, 249, 195, 0.7), transparent),
-        radial-gradient(2px 2px at 78% 34%, rgba(255, 255, 255, 0.8), transparent),
-        radial-gradient(2.5px 2.5px at 88% 82%, rgba(255, 255, 255, 0.75), transparent);
-      background-size: 260px 260px;
-      animation: snowDrift 18s linear infinite;
-    }
-    html.christmas-2027 .snow-overlay { display: block; }
-    @keyframes snowDrift {
-      from { background-position: 0 0, 0 0, 0 0, 0 0; }
-      to { background-position: 90px 520px, -60px 440px, 120px 600px, -80px 480px; }
-    }
   </style>
 </head>
 <body class="min-h-screen antialiased bg-cream text-charcoal dark:bg-[#161816] dark:text-[#F2EFE9] transition-colors">
-  <div class="snow-overlay" aria-hidden="true"></div>
 
   <!-- PHONE RECEIVER MODE -->
   <div id="receiver-view" class="hidden min-h-screen flex items-center justify-center p-6">
@@ -176,16 +123,6 @@ DOCTYPE html>
           <button id="open-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-sage/20 dark:border-white/15 text-xs sm:text-sm font-semibold opacity-90 hover:opacity-100 transition shrink-0" title="Edit Profile">
             <i data-lucide="user-pen" class="w-4 h-4 text-sage"></i>
             <span class="hidden lg:inline">Edit Profile</span>
-          </button>
-
-          <button id="christmas-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-[#232623] border border-amber-500/35 text-xs sm:text-sm font-semibold hover:scale-[1.02] transition shrink-0" title="Toggle 2027 Christmas Style">
-            <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
-            <span class="hidden sm:inline">Christmas Style</span>
-          </button>
-
-          <button id="admin-christmas-toggle-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition shrink-0" title="Add or Remove Christmas Style Button for Everyone">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span id="admin-christmas-label" class="hidden lg:inline">Remove Xmas Btn</span>
           </button>
 
           <button id="open-meza-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-terracotta text-white text-xs sm:text-sm font-semibold hover:bg-terracotta-dark transition shadow-sm shrink-0" title="Set Up MezaFinder">
@@ -364,6 +301,46 @@ DOCTYPE html>
         </section>
       </div>
 
+      <!-- Two-Column Important Utilities: Emergency Contacts + Daily Gratitude -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center">
+              <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold">Important Contacts</h2>
+              <p class="text-[11px] opacity-60">Doctors, relatives &amp; quick numbers</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+            <input id="contact-label" type="text" required placeholder="Label (e.g. Family Doctor)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <input id="contact-phone" type="text" required placeholder="Phone / Note" class="sm:col-span-4 px-3 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <button type="submit" class="sm:col-span-3 px-3 py-2 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold hover:opacity-90 transition">Save</button>
+          </form>
+          <ul id="contact-list" class="space-y-2 max-h-60 overflow-y-auto"></ul>
+        </section>
+
+        <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold">Family Gratitude Wall</h2>
+              <p class="text-[11px] opacity-60">One positive highlight per check-in</p>
+            </div>
+          </div>
+
+          <form id="gratitude-form" class="flex gap-2 mb-4">
+            <input id="gratitude-input" type="text" required placeholder="What are you grateful for today?" class="flex-1 px-3.5 py-2 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Post</button>
+          </form>
+          <ul id="gratitude-list" class="space-y-2 max-h-60 overflow-y-auto"></ul>
+        </section>
+      </div>
+
       <!-- Personal Tasks -->
       <section class="soft-card bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl p-6 sm:p-7">
         <div class="flex items-center justify-between mb-4">
@@ -388,6 +365,120 @@ DOCTYPE html>
         <ul id="task-list" class="space-y-2"></ul>
       </section>
     </main>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button id="close-profile-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center hover:bg-sage-light dark:hover:bg-sage/20 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage/20 text-sage flex items-center justify-center">
+          <i data-lucide="user-pen" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Edit Profile</h3>
+          <p class="text-xs opacity-65">Saved only to your Hap.Family account.</p>
+        </div>
+      </div>
+      <form id="profile-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Profile Banner</label>
+          <div class="space-y-2">
+            <div class="h-20 rounded-xl bg-gradient-to-r from-sage to-terracotta/70 overflow-hidden border border-sage/20">
+              <img id="profile-banner-preview" src="" alt="Banner preview" class="hidden w-full h-full object-cover" />
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-cream dark:bg-[#161816] border border-sage/25 dark:border-white/15 text-xs font-semibold cursor-pointer hover:bg-sage-light/60 transition inline-flex items-center gap-1.5">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-sage"></i>
+                <span>Upload Banner</span>
+                <input id="profile-banner-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="remove-banner-btn" type="button" class="px-2 py-1.5 text-xs font-semibold text-terracotta hover:underline">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Profile Photo</label>
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-sage-light dark:bg-sage/20 flex items-center justify-center text-2xl overflow-hidden border border-sage/20 shrink-0">
+              <span id="profile-photo-emoji">😊</span>
+              <img id="profile-photo-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-2 rounded-xl bg-cream dark:bg-[#161816] border border-sage/25 dark:border-white/15 text-xs font-semibold cursor-pointer hover:bg-sage-light/60 transition inline-flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-sage"></i>
+                <span>Upload Photo</span>
+                <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="remove-photo-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-terracotta hover:underline">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Choose Avatar Icon</label>
+          <div class="grid grid-cols-6 gap-2">
+            <button type="button" data-emoji="😊" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">😊</button>
+            <button type="button" data-emoji="☕" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">☕</button>
+            <button type="button" data-emoji="🌿" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">🌿</button>
+            <button type="button" data-emoji="🎧" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">🎧</button>
+            <button type="button" data-emoji="✨" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">✨</button>
+            <button type="button" data-emoji="❤️" class="emoji-opt h-10 rounded-xl bg-cream dark:bg-[#161816] text-xl border border-transparent">❤️</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Display Name</label>
+          <input id="profile-name-input" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold opacity-80 mb-1.5">Personal Greeting / Bio</label>
+          <textarea id="profile-bio-input" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          Save Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MezaFinder QR Modal -->
+  <div id="meza-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white dark:bg-[#202320] border border-sage/15 dark:border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button id="close-meza-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center hover:bg-sage-light dark:hover:bg-sage/20 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-terracotta-light dark:bg-terracotta/20 text-terracotta flex items-center justify-center mb-3">
+          <i data-lucide="radar" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold">MezaFinder Setup</h3>
+        <p class="text-xs opacity-70 mt-1">
+          Scan this QR code with <span id="meza-owner-name" class="font-semibold">your</span> phone. Only the phone will ring when triggered.
+        </p>
+        <div class="my-5 flex justify-center">
+          <div id="qrcode-box" class="p-4 bg-white rounded-2xl border-2 border-dashed border-sage/30 inline-block"></div>
+        </div>
+        <p id="meza-modal-status" class="text-xs font-semibold opacity-65 mb-4">
+          Waiting for phone to scan &amp; activate...
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="modal-ring-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition inline-flex items-center justify-center gap-2">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+            <span>Let's Make MezaFinder Up!</span>
+          </button>
+          <button id="remove-device-btn" type="button" class="w-full py-2.5 rounded-xl bg-cream dark:bg-[#161816] border border-terracotta/40 text-terracotta text-sm font-semibold hover:bg-terracotta-light dark:hover:bg-terracotta/20 transition inline-flex items-center justify-center gap-2">
+            <i data-lucide="unlink" class="w-4 h-4"></i>
+            <span>Remove Device</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Toast -->
@@ -419,7 +510,7 @@ DOCTYPE html>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
@@ -431,106 +522,873 @@ DOCTYPE html>
       measurementId: "G-VXQQWP1CP0"
     };
 
-    const ADMIN_UID = "XPdqjBfekWNMlNCgpxjf2PDLjIj1";
-    const XMAS_FLAG_KEY = "hap_xmas_2027_enabled";
-    const XMAS_ACTIVE_KEY = "hap_xmas_2027_active";
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const CACHE_LAST_USER_KEY = "hap_last_user_v1";
+    const MEZA_RINGTONE_SRC = "video_1.mp4";
+    const params = new URLSearchParams(window.location.search);
+    const receiverUid = params.get("meza_receiver");
+
     let currentUid = "";
-    let isAdmin = false;
-    let xmasButtonEnabled = localStorage.getItem(XMAS_FLAG_KEY) !== "false";
-    let xmasStyleActive = false;
-    let unsubXmasFlag = null;
+    let currentEmail = "";
+    let profileData = { uid: "", name: "Family Member", email: "", bio: "Welcome to your personal Hap.Family dashboard.", avatar: "😊", photo: "", banner: "" };
+    let selectedEmoji = "😊";
+    let selectedPhoto = "";
+    let selectedBanner = "";
+    let mezaState = { paired: false, ring: false, sessionId: "", deviceLabel: "" };
+    let tasks = [];
+    let medicines = [];
+    let eventsList = [];
+    let groceries = [];
+    let contacts = [];
+    let gratitudeList = [];
+    let unsubMeza = null;
 
-    const xmasBtn = document.getElementById("christmas-btn");
-    const adminXmasBtn = document.getElementById("admin-christmas-toggle-btn");
-    const adminXmasLabel = document.getElementById("admin-christmas-label");
+    function escapeHtml(str = "") {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function defaultNameFromEmail(email = "") {
+      const raw = (email || "Member").split("@")[0];
+      return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Family Member";
+    }
+    function isSafeImage(src = "") {
+      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://"));
+    }
 
-    function applyChristmasUI() {
-      if (!xmasButtonEnabled) {
-        xmasStyleActive = false;
-        localStorage.removeItem(XMAS_ACTIVE_KEY);
+    function readLocalMeza(uid) {
+      try {
+        return JSON.parse(localStorage.getItem(`hap_meza_state_${uid}`) || "null");
+      } catch {
+        return null;
       }
-      document.documentElement.classList.toggle("christmas-2027", xmasButtonEnabled && xmasStyleActive);
-      xmasBtn.classList.toggle("hidden", !xmasButtonEnabled);
-      xmasBtn.classList.toggle("is-active", xmasButtonEnabled && xmasStyleActive);
+    }
+    function writeLocalMeza(uid, state) {
+      try {
+        localStorage.setItem(`hap_meza_state_${uid}`, JSON.stringify(state));
+      } catch {}
+    }
 
-      adminXmasBtn.classList.toggle("hidden", !isAdmin);
-      if (adminXmasLabel) {
-        adminXmasLabel.textContent = xmasButtonEnabled ? "Remove Xmas Btn" : "Add Xmas Btn";
+    // --- Phone Receiver Mode ---
+    if (receiverUid) {
+      document.getElementById("dashboard-view").classList.add("hidden");
+      document.getElementById("receiver-view").classList.remove("hidden");
+      window.refreshIcons();
+
+      const mezaDocRef = doc(db, "mezafinder", receiverUid);
+      let wakeLock = null;
+      let audioCtx = null;
+      let alarmTimer = null;
+      let phoneIsRinging = false;
+      let isPaired = false;
+      let unsubReceiver = null;
+
+      function createChimeDataUri() {
+        const sampleRate = 8000;
+        const duration = 0.6;
+        const samples = Math.floor(sampleRate * duration);
+        const buffer = new ArrayBuffer(44 + samples * 2);
+        const view = new DataView(buffer);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + samples * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, samples * 2, true);
+
+        for (let i = 0; i < samples; i++) {
+          const t = i / sampleRate;
+          const freq = t < 0.25 ? 880 : 1174;
+          const env = Math.sin(Math.min(1, (t % 0.3) / 0.03) * Math.PI * 0.5);
+          const val = Math.sin(2 * Math.PI * freq * t) * env * 0.6;
+          view.setInt16(44 + i * 2, val * 32767, true);
+        }
+
+        let binary = "";
+        const bytes = new Uint8Array(buffer);
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return "data:audio/wav;base64," + btoa(binary);
       }
-      adminXmasBtn.title = xmasButtonEnabled
-        ? "Remove Christmas Style button and theme for everyone"
-        : "Add Christmas Style button for everyone";
+
+      const fallbackAudio = new Audio(createChimeDataUri());
+      fallbackAudio.loop = true;
+
+      const mezaRingAudio = new Audio(MEZA_RINGTONE_SRC);
+      mezaRingAudio.loop = true;
+      mezaRingAudio.preload = "auto";
+      let usingFallbackAudio = false;
+      mezaRingAudio.addEventListener("error", () => {
+        usingFallbackAudio = true;
+        if (phoneIsRinging) fallbackAudio.play().catch(() => {});
+      });
+
+      async function requestWakeLock() {
+        try {
+          if ("wakeLock" in navigator && document.visibilityState === "visible") {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => { wakeLock = null; });
+          }
+        } catch {}
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && isPaired) {
+          requestWakeLock();
+          if (phoneIsRinging) {
+            (usingFallbackAudio ? fallbackAudio : mezaRingAudio).play().catch(() => {});
+          }
+        }
+      });
+
+      const playBeep = () => {
+        if ("vibrate" in navigator) {
+          try { navigator.vibrate([500, 200, 500, 200, 700]); } catch {}
+        }
+        if (!usingFallbackAudio && !mezaRingAudio.paused) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(1174, audioCtx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } catch {}
+      };
+
+      const startPhoneSound = () => {
+        if (phoneIsRinging) return;
+        phoneIsRinging = true;
+        document.getElementById("receiver-icon-wrap").classList.add("ringing", "bg-terracotta-light", "text-terracotta");
+        document.getElementById("receiver-status").textContent = "MezaFinder is ringing! Find your phone!";
+        document.getElementById("stop-phone-ring-btn").classList.remove("hidden");
+
+        mezaRingAudio.currentTime = 0;
+        mezaRingAudio.play().catch(() => {
+          usingFallbackAudio = true;
+          fallbackAudio.currentTime = 0;
+          fallbackAudio.play().catch(() => {});
+        });
+        playBeep();
+        alarmTimer = setInterval(playBeep, 1200);
+      };
+
+      const stopPhoneSound = () => {
+        phoneIsRinging = false;
+        clearInterval(alarmTimer);
+        alarmTimer = null;
+        mezaRingAudio.pause();
+        mezaRingAudio.currentTime = 0;
+        fallbackAudio.pause();
+        fallbackAudio.currentTime = 0;
+        if ("vibrate" in navigator) {
+          try { navigator.vibrate(0); } catch {}
+        }
+        document.getElementById("receiver-icon-wrap").classList.remove("ringing", "bg-terracotta-light", "text-terracotta");
+        document.getElementById("stop-phone-ring-btn").classList.add("hidden");
+      };
+
+      const resetToUnpaired = (msg = "Device was removed from MezaFinder.") => {
+        stopPhoneSound();
+        isPaired = false;
+        writeLocalMeza(receiverUid, { paired: false, ring: false, sessionId: "", deviceLabel: "" });
+        if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+        document.getElementById("activate-receiver-btn").classList.remove("hidden");
+        document.getElementById("receiver-status").textContent = msg;
+      };
+
+      function watchReceiverDoc() {
+        if (unsubReceiver) unsubReceiver();
+        unsubReceiver = onSnapshot(mezaDocRef, (snap) => {
+          if (!snap.exists()) {
+            const local = readLocalMeza(receiverUid);
+            if (local?.paired) {
+              isPaired = true;
+              document.getElementById("activate-receiver-btn").classList.add("hidden");
+              if (local.ring) startPhoneSound();
+              else {
+                stopPhoneSound();
+                document.getElementById("receiver-status").textContent = "Connected (local fallback). Ready to ring.";
+              }
+              return;
+            }
+            return resetToUnpaired("Device unpaired. Tap below to pair again.");
+          }
+          const data = snap.data() || {};
+          if (data.paired === false) return resetToUnpaired("Device removed from dashboard. Tap below to pair again.");
+          isPaired = true;
+          writeLocalMeza(receiverUid, { ...data, paired: true });
+          document.getElementById("activate-receiver-btn").classList.add("hidden");
+          if (data.ring === true) {
+            startPhoneSound();
+          } else {
+            stopPhoneSound();
+            document.getElementById("receiver-status").textContent = "Connected! Ready to ring when triggered.";
+          }
+        }, (err) => {
+          const local = readLocalMeza(receiverUid);
+          if (local?.paired) {
+            isPaired = true;
+            document.getElementById("activate-receiver-btn").classList.add("hidden");
+            document.getElementById("receiver-status").textContent = `Connected locally (${err.code || "permission-denied"}).`;
+            return;
+          }
+          resetToUnpaired(`MezaFinder sync error (${err.code || "permission-denied"}). Sign in on this phone or update Firestore rules.`);
+        });
+      }
+
+      document.getElementById("activate-receiver-btn").addEventListener("click", async () => {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
+        mezaRingAudio.play().then(() => { mezaRingAudio.pause(); mezaRingAudio.currentTime = 0; }).catch(() => {
+          fallbackAudio.play().then(() => { fallbackAudio.pause(); fallbackAudio.currentTime = 0; }).catch(() => {});
+        });
+        await requestWakeLock();
+
+        const nextState = {
+          paired: true,
+          ring: false,
+          sessionId: "dev_" + Math.random().toString(36).slice(2, 10),
+          deviceLabel: navigator.platform || "Mobile Browser",
+          updatedAt: Date.now(),
+        };
+        writeLocalMeza(receiverUid, nextState);
+        isPaired = true;
+        document.getElementById("activate-receiver-btn").classList.add("hidden");
+        document.getElementById("receiver-status").textContent = "Connected! Keep screen awake if possible.";
+
+        try {
+          await setDoc(mezaDocRef, nextState, { merge: true });
+          watchReceiverDoc();
+        } catch (err) {
+          document.getElementById("receiver-status").textContent = `Activated on this phone (${err.code || "Firestore rules blocked cloud sync"}).`;
+        }
+      });
+
+      document.getElementById("stop-phone-ring-btn").addEventListener("click", async () => {
+        stopPhoneSound();
+        const local = readLocalMeza(receiverUid) || {};
+        writeLocalMeza(receiverUid, { ...local, paired: true, ring: false, updatedAt: Date.now() });
+        try {
+          await setDoc(mezaDocRef, { ring: false, updatedAt: Date.now() }, { merge: true });
+          document.getElementById("receiver-status").textContent = "Connected! Ready to ring when triggered.";
+        } catch (err) {
+          document.getElementById("receiver-status").textContent = `Stopped locally (${err.code || "sync failed"}).`;
+        }
+      });
+
+      watchReceiverDoc();
+    }
+
+    // --- UI Renderers ---
+    function updateKpis() {
+      document.getElementById("kpi-tasks").textContent = tasks.filter(t => !t.done).length;
+      document.getElementById("kpi-groceries").textContent = groceries.filter(g => !g.done).length;
+      document.getElementById("kpi-events").textContent = eventsList.length;
+      document.getElementById("kpi-contacts").textContent = contacts.length;
+    }
+
+    function applyProfileUI() {
+      document.getElementById("user-name").textContent = profileData.name;
+      document.getElementById("user-greeting").textContent = profileData.bio;
+      document.getElementById("meza-owner-name").textContent = profileData.name;
+      const avatarBox = document.getElementById("user-avatar");
+      if (isSafeImage(profileData.photo)) {
+        avatarBox.innerHTML = `<img src="${escapeHtml(profileData.photo)}" alt="${escapeHtml(profileData.name)}" class="w-full h-full object-cover rounded-2xl" />`;
+      } else {
+        avatarBox.textContent = profileData.avatar || "😊";
+      }
+    }
+
+    function renderPhotoPreview() {
+      const img = document.getElementById("profile-photo-preview");
+      const emoji = document.getElementById("profile-photo-emoji");
+      if (isSafeImage(selectedPhoto)) {
+        img.src = selectedPhoto;
+        img.classList.remove("hidden");
+        emoji.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        img.src = "";
+        emoji.classList.remove("hidden");
+        emoji.textContent = selectedEmoji || "😊";
+      }
+    }
+
+    function renderBannerPreview() {
+      const bImg = document.getElementById("profile-banner-preview");
+      if (isSafeImage(selectedBanner)) {
+        bImg.src = selectedBanner;
+        bImg.classList.remove("hidden");
+      } else {
+        bImg.classList.add("hidden");
+        bImg.src = "";
+      }
+    }
+
+    function renderMezaUI() {
+      const pill = document.getElementById("finder-status-pill");
+      const modalStatus = document.getElementById("meza-modal-status");
+      const ringBtn = document.getElementById("ring-btn");
+      const ringText = document.getElementById("ring-btn-text");
+      const modalRingBtn = document.getElementById("modal-ring-btn");
+      const removeBtn = document.getElementById("remove-device-btn");
+
+      if (mezaState.paired) {
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-sage"></span> MezaFinder: Phone Connected`;
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sage-light dark:bg-sage/20 text-sage-dark dark:text-sage-light border border-sage/20";
+        modalStatus.textContent = `Connected (${mezaState.deviceLabel || "Mobile Browser"}).`;
+        removeBtn.disabled = false;
+      } else {
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-charcoal/30 dark:bg-white/30"></span> MezaFinder: Not Paired`;
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cream dark:bg-[#161816] opacity-75 border border-sage/15 dark:border-white/10";
+        modalStatus.textContent = "Waiting for phone to scan & activate...";
+        removeBtn.disabled = true;
+      }
+
+      if (mezaState.ring) {
+        ringBtn.classList.add("bg-terracotta", "text-white", "ringing");
+        ringText.textContent = "Stop Phone Ringing";
+        modalRingBtn.querySelector("span").textContent = "Stop Phone Ringing";
+      } else {
+        ringBtn.classList.remove("bg-terracotta", "ringing");
+        ringText.textContent = "Let's Make MezaFinder Up!";
+        modalRingBtn.querySelector("span").textContent = "Let's Make MezaFinder Up!";
+      }
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("task-list");
+      list.innerHTML = tasks.length
+        ? tasks.map(t => `
+            <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream/65 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <label class="flex items-center gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${t.done ? "checked" : ""} data-toggle-task="${t.id}" class="w-4 h-4 accent-sage" />
+                <span class="text-sm ${t.done ? "line-through opacity-45" : ""}">${escapeHtml(t.text)}</span>
+              </label>
+              <button type="button" data-del-task="${t.id}" class="opacity-40 hover:opacity-100 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">No personal reminders yet.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-toggle-task]").forEach(el => el.addEventListener("change", () => {
+        const id = Number(el.dataset.toggleTask);
+        tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+        saveTasks();
+      }));
+      list.querySelectorAll("[data-del-task]").forEach(el => el.addEventListener("click", () => {
+        const id = Number(el.dataset.delTask);
+        tasks = tasks.filter(t => t.id !== id);
+        saveTasks();
+      }));
+    }
+
+    async function saveTasks() {
+      if (!currentUid) return;
+      localStorage.setItem(`hap_tasks_${currentUid}`, JSON.stringify(tasks));
+      renderTasks();
+      try { await setDoc(doc(db, "tasks", currentUid), { items: tasks }); } catch {}
+    }
+
+    function renderMedicines() {
+      const list = document.getElementById("med-list");
+      const taken = medicines.filter(m => m.taken).length;
+      document.getElementById("med-progress-text").textContent = `${taken} / ${medicines.length} Taken`;
+      list.innerHTML = medicines.length
+        ? medicines.map(m => `
+            <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream/75 dark:bg-[#161816] border border-sage/15 dark:border-white/10">
+              <label class="flex items-center gap-3 cursor-pointer flex-1">
+                <input type="checkbox" ${m.taken ? "checked" : ""} data-toggle-med="${m.id}" class="w-4 h-4 accent-terracotta" />
+                <div>
+                  <div class="text-sm font-semibold ${m.taken ? "line-through opacity-45" : ""}">
+                    ${escapeHtml(m.name)} <span class="text-xs font-normal text-terracotta">&bull; ${escapeHtml(m.time)}</span>
+                  </div>
+                  ${m.note ? `<div class="text-[11px] opacity-60">${escapeHtml(m.note)}</div>` : ""}
+                </div>
+              </label>
+              <button type="button" data-del-med="${m.id}" class="opacity-40 hover:opacity-100 hover:text-terracotta"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">No medicines added yet.</li>`;
+      window.refreshIcons();
+      list.querySelectorAll("[data-toggle-med]").forEach(el => el.addEventListener("change", () => {
+        const id = Number(el.dataset.toggleMed);
+        medicines = medicines.map(m => m.id === id ? { ...m, taken: !m.taken } : m);
+        saveMedicines();
+      }));
+      list.querySelectorAll("[data-del-med]").forEach(el => el.addEventListener("click", () => {
+        const id = Number(el.dataset.delMed);
+        medicines = medicines.filter(m => m.id !== id);
+        saveMedicines();
+      }));
+    }
+
+    async function saveMedicines() {
+      if (!currentUid) return;
+      localStorage.setItem(`hap_meds_${currentUid}`, JSON.stringify(medicines));
+      renderMedicines();
+      try { await setDoc(doc(db, "medicines", currentUid), { items: medicines }); } catch {}
+    }
+
+    function renderEvents() {
+      const list = document.getElementById("event-list");
+      list.innerHTML = eventsList.length
+        ? eventsList.map(ev => `
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <div>
+                <div class="text-xs font-bold">${escapeHtml(ev.title)}</div>
+                <div class="text-[11px] opacity-60">${escapeHtml(ev.date)} &bull; by ${escapeHtml(ev.by || "Family")}</div>
+              </div>
+              <button type="button" data-del-ev="${ev.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">No upcoming events yet.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-del-ev]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delEv);
+        eventsList = eventsList.filter(e => e.id !== id);
+        localStorage.setItem("hap_shared_events", JSON.stringify(eventsList));
+        renderEvents();
+        try { await setDoc(doc(db, "events", "shared"), { items: eventsList }); } catch {}
+      }));
+    }
+
+    function renderGroceries() {
+      const list = document.getElementById("grocery-list");
+      list.innerHTML = groceries.length
+        ? groceries.map(g => `
+            <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" ${g.done ? "checked" : ""} data-toggle-g="${g.id}" class="w-4 h-4 accent-terracotta" />
+                <span class="text-xs ${g.done ? "line-through opacity-45" : ""}">${escapeHtml(g.text)}</span>
+              </label>
+              <button type="button" data-del-g="${g.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">Grocery list is empty.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-toggle-g]").forEach(el => el.addEventListener("change", async () => {
+        const id = Number(el.dataset.toggleG);
+        groceries = groceries.map(g => g.id === id ? { ...g, done: !g.done } : g);
+        localStorage.setItem("hap_shared_groceries", JSON.stringify(groceries));
+        renderGroceries();
+        try { await setDoc(doc(db, "groceries", "shared"), { items: groceries }); } catch {}
+      }));
+      list.querySelectorAll("[data-del-g]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delG);
+        groceries = groceries.filter(g => g.id !== id);
+        localStorage.setItem("hap_shared_groceries", JSON.stringify(groceries));
+        renderGroceries();
+        try { await setDoc(doc(db, "groceries", "shared"), { items: groceries }); } catch {}
+      }));
+    }
+
+    function renderContacts() {
+      const list = document.getElementById("contact-list");
+      list.innerHTML = contacts.length
+        ? contacts.map(c => `
+            <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <div>
+                <div class="text-xs font-bold">${escapeHtml(c.label)}</div>
+                <div class="text-[11px] text-terracotta font-semibold">${escapeHtml(c.phone)}</div>
+              </div>
+              <button type="button" data-del-c="${c.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">Save emergency or doctor numbers here.</li>`;
+      updateKpis();
+      window.refreshIcons();
+      list.querySelectorAll("[data-del-c]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delC);
+        contacts = contacts.filter(c => c.id !== id);
+        localStorage.setItem("hap_shared_contacts", JSON.stringify(contacts));
+        renderContacts();
+        try { await setDoc(doc(db, "contacts", "shared"), { items: contacts }); } catch {}
+      }));
+    }
+
+    function renderGratitude() {
+      const list = document.getElementById("gratitude-list");
+      list.innerHTML = gratitudeList.length
+        ? gratitudeList.map(g => `
+            <li class="flex items-start justify-between gap-2 p-3 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/10 dark:border-white/10">
+              <div class="text-xs">
+                <p class="italic">"${escapeHtml(g.text)}"</p>
+                <span class="text-[10px] font-bold text-sage">— ${escapeHtml(g.by || "Family")}</span>
+              </div>
+              <button type="button" data-del-gr="${g.id}" class="opacity-40 hover:text-terracotta"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            </li>`).join("")
+        : `<li class="text-xs opacity-50 py-2">Share a happy moment from today.</li>`;
+      window.refreshIcons();
+      list.querySelectorAll("[data-del-gr]").forEach(el => el.addEventListener("click", async () => {
+        const id = Number(el.dataset.delGr);
+        gratitudeList = gratitudeList.filter(g => g.id !== id);
+        localStorage.setItem("hap_shared_gratitude", JSON.stringify(gratitudeList));
+        renderGratitude();
+        try { await setDoc(doc(db, "gratitude", "shared"), { items: gratitudeList }); } catch {}
+      }));
+    }
+
+    // --- Wire Forms & Modals ---
+    const profileModal = document.getElementById("profile-modal");
+    const mezaModal = document.getElementById("meza-modal");
+
+    function highlightEmoji() {
+      document.querySelectorAll(".emoji-opt").forEach(btn => {
+        const active = btn.dataset.emoji === selectedEmoji;
+        btn.classList.toggle("border-sage", active);
+        btn.classList.toggle("bg-sage-light", active);
+        btn.classList.toggle("dark:bg-sage/20", active);
+        btn.classList.toggle("border-transparent", !active);
+      });
+    }
+
+    function openProfileModal() {
+      selectedEmoji = profileData.avatar || "😊";
+      selectedPhoto = profileData.photo || "";
+      selectedBanner = profileData.banner || "";
+      document.getElementById("profile-name-input").value = profileData.name;
+      document.getElementById("profile-bio-input").value = profileData.bio;
+      document.getElementById("profile-photo-input").value = "";
+      document.getElementById("profile-banner-input").value = "";
+      highlightEmoji();
+      renderPhotoPreview();
+      renderBannerPreview();
+      profileModal.classList.remove("hidden");
+      profileModal.classList.add("flex");
       window.refreshIcons();
     }
 
-    xmasBtn.addEventListener("click", () => {
-      if (!xmasButtonEnabled) return;
-      xmasStyleActive = !xmasStyleActive;
-      if (currentUid) {
-        localStorage.setItem(`${XMAS_ACTIVE_KEY}_${currentUid}`, xmasStyleActive ? "1" : "0");
-      }
-      localStorage.setItem(XMAS_ACTIVE_KEY, xmasStyleActive ? "1" : "0");
-      applyChristmasUI();
-      showToast(xmasStyleActive ? "2027 Christmas Style enabled!" : "Christmas Style removed.");
+    document.getElementById("open-profile-btn").addEventListener("click", openProfileModal);
+    document.getElementById("avatar-trigger").addEventListener("click", openProfileModal);
+    document.getElementById("close-profile-btn").addEventListener("click", () => {
+      profileModal.classList.add("hidden"); profileModal.classList.remove("flex");
+    });
+    document.querySelectorAll(".emoji-opt").forEach(btn => btn.addEventListener("click", () => {
+      selectedEmoji = btn.dataset.emoji;
+      highlightEmoji();
+      if (!selectedPhoto) renderPhotoPreview();
+    }));
+
+    document.getElementById("profile-photo-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240; canvas.height = 240;
+          canvas.getContext("2d").drawImage(img, 0, 0, 240, 240);
+          selectedPhoto = canvas.toDataURL("image/jpeg", 0.78);
+          renderPhotoPreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("remove-photo-btn").addEventListener("click", () => {
+      selectedPhoto = "";
+      document.getElementById("profile-photo-input").value = "";
+      renderPhotoPreview();
     });
 
-    adminXmasBtn.addEventListener("click", async () => {
-      if (!isAdmin) return;
-      const nextEnabled = !xmasButtonEnabled;
-      xmasButtonEnabled = nextEnabled;
-      localStorage.setItem(XMAS_FLAG_KEY, nextEnabled ? "true" : "false");
-      if (!nextEnabled) {
-        xmasStyleActive = false;
+    document.getElementById("profile-banner-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 900; canvas.height = 300;
+          canvas.getContext("2d").drawImage(img, 0, 0, 900, 300);
+          selectedBanner = canvas.toDataURL("image/jpeg", 0.75);
+          renderBannerPreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("remove-banner-btn").addEventListener("click", () => {
+      selectedBanner = "";
+      document.getElementById("profile-banner-input").value = "";
+      renderBannerPreview();
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUid) return;
+      profileData = {
+        uid: currentUid,
+        name: document.getElementById("profile-name-input").value.trim(),
+        email: currentEmail,
+        bio: document.getElementById("profile-bio-input").value.trim(),
+        avatar: selectedEmoji,
+        photo: selectedPhoto,
+        banner: selectedBanner,
+        updatedAt: Date.now(),
+      };
+      localStorage.setItem(`hap_profile_${currentUid}`, JSON.stringify(profileData));
+      localStorage.setItem(CACHE_LAST_USER_KEY, JSON.stringify(profileData));
+      applyProfileUI();
+      profileModal.classList.add("hidden"); profileModal.classList.remove("flex");
+      showToast("Profile updated!");
+      try { await setDoc(doc(db, "profiles", currentUid), profileData, { merge: true }); } catch {}
+    });
+
+    function openMezaModal() {
+      if (!currentUid) return;
+      const box = document.getElementById("qrcode-box");
+      box.innerHTML = "";
+      const pairUrl = `${window.location.origin}${window.location.pathname}?meza_receiver=${currentUid}`;
+      if (window.QRCode) new QRCode(box, { text: pairUrl, width: 170, height: 170, colorDark: "#2B2B2B", colorLight: "#FFFFFF" });
+      renderMezaUI();
+      mezaModal.classList.remove("hidden"); mezaModal.classList.add("flex");
+      window.refreshIcons();
+    }
+
+    async function toggleRemoteRing() {
+      if (!currentUid) return;
+      if (!mezaState.paired) {
+        openMezaModal();
+        showToast("Scan the QR code on your phone and tap Activate.");
+        return;
       }
-      applyChristmasUI();
-      showToast(nextEnabled ? "Christmas Style button added." : "Christmas Style button & theme removed for everyone.");
+      const nextRing = !mezaState.ring;
+      mezaState = { ...mezaState, ring: nextRing, updatedAt: Date.now() };
+      writeLocalMeza(currentUid, mezaState);
+      renderMezaUI();
+      showToast(nextRing ? "Signal sent! Your phone is ringing." : "Ringing stopped.");
+      try { await setDoc(doc(db, "mezafinder", currentUid), { ring: nextRing, updatedAt: Date.now() }, { merge: true }); } catch {}
+    }
+
+    document.getElementById("remove-device-btn").addEventListener("click", async () => {
+      if (!currentUid) return;
+      mezaState = { paired: false, ring: false, sessionId: "", deviceLabel: "" };
+      writeLocalMeza(currentUid, mezaState);
+      renderMezaUI();
+      showToast("Device removed from MezaFinder.");
       try {
-        await setDoc(doc(db, "settings", "christmas_theme"), {
-          enabled: nextEnabled,
-          updatedBy: currentUid,
-          updatedAt: Date.now()
+        await setDoc(doc(db, "mezafinder", currentUid), {
+          paired: false,
+          ring: false,
+          sessionId: "",
+          updatedAt: Date.now(),
         }, { merge: true });
+        await deleteDoc(doc(db, "mezafinder", currentUid)).catch(() => {});
       } catch {}
     });
 
-    function subscribeChristmasFlag() {
-      if (unsubXmasFlag) { unsubXmasFlag(); unsubXmasFlag = null; }
-      try {
-        unsubXmasFlag = onSnapshot(doc(db, "settings", "christmas_theme"), (snap) => {
-          if (snap.exists()) {
-            xmasButtonEnabled = snap.data()?.enabled !== false;
-            localStorage.setItem(XMAS_FLAG_KEY, xmasButtonEnabled ? "true" : "false");
-          }
-          applyChristmasUI();
-        }, () => {
-          applyChristmasUI();
-        });
-      } catch {
-        applyChristmasUI();
-      }
-    }
+    document.getElementById("open-meza-btn").addEventListener("click", openMezaModal);
+    document.getElementById("close-meza-btn").addEventListener("click", () => { mezaModal.classList.add("hidden"); mezaModal.classList.remove("flex"); });
+    document.getElementById("ring-btn").addEventListener("click", toggleRemoteRing);
+    document.getElementById("modal-ring-btn").addEventListener("click", toggleRemoteRing);
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
+      try { localStorage.removeItem(CACHE_LAST_USER_KEY); } catch {}
       try { await signOut(auth); } catch {}
       window.location.href = "login-hfamily.html";
     });
 
-    onAuthStateChanged(auth, (user) => {
+    document.getElementById("task-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("task-input");
+      tasks.unshift({ id: Date.now(), text: input.value.trim(), done: false });
+      input.value = "";
+      saveTasks();
+    });
+
+    document.getElementById("med-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      medicines.push({
+        id: Date.now(),
+        name: document.getElementById("med-name").value.trim(),
+        time: document.getElementById("med-time").value.trim(),
+        note: document.getElementById("med-note").value.trim(),
+        taken: false,
+      });
+      e.target.reset();
+      saveMedicines();
+      showToast("Medicine added!");
+    });
+
+    document.getElementById("event-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      eventsList.unshift({
+        id: Date.now(),
+        title: document.getElementById("event-title").value.trim(),
+        date: document.getElementById("event-date").value,
+        by: profileData.name,
+      });
+      e.target.reset();
+      localStorage.setItem("hap_shared_events", JSON.stringify(eventsList));
+      renderEvents();
+      try { await setDoc(doc(db, "events", "shared"), { items: eventsList }); } catch {}
+    });
+
+    document.getElementById("grocery-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("grocery-input");
+      groceries.unshift({ id: Date.now(), text: input.value.trim(), done: false });
+      input.value = "";
+      localStorage.setItem("hap_shared_groceries", JSON.stringify(groceries));
+      renderGroceries();
+      try { await setDoc(doc(db, "groceries", "shared"), { items: groceries }); } catch {}
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      contacts.unshift({
+        id: Date.now(),
+        label: document.getElementById("contact-label").value.trim(),
+        phone: document.getElementById("contact-phone").value.trim(),
+      });
+      e.target.reset();
+      localStorage.setItem("hap_shared_contacts", JSON.stringify(contacts));
+      renderContacts();
+      try { await setDoc(doc(db, "contacts", "shared"), { items: contacts }); } catch {}
+    });
+
+    document.getElementById("gratitude-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("gratitude-input");
+      gratitudeList.unshift({ id: Date.now(), text: input.value.trim(), by: profileData.name });
+      input.value = "";
+      localStorage.setItem("hap_shared_gratitude", JSON.stringify(gratitudeList));
+      renderGratitude();
+      try { await setDoc(doc(db, "gratitude", "shared"), { items: gratitudeList }); } catch {}
+    });
+
+    // --- Auth & Per-Account Sync ---
+    onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        window.location.href = "login-hfamily.html";
+        if (!receiverUid) window.location.href = "login-hfamily.html";
         return;
       }
+      if (unsubMeza) { unsubMeza(); unsubMeza = null; }
+
       currentUid = user.uid;
-      isAdmin = user.uid === ADMIN_UID;
-      const savedActive = localStorage.getItem(`${XMAS_ACTIVE_KEY}_${currentUid}`) ?? localStorage.getItem(XMAS_ACTIVE_KEY);
-      xmasStyleActive = savedActive === "1";
-      applyChristmasUI();
-      subscribeChristmasFlag();
+      currentEmail = user.email || "";
+      const emailLower = currentEmail.toLowerCase();
+      const isMom = emailLower.includes("mother") || emailLower.includes("mom");
+      const isFather = emailLower.includes("father") || emailLower.includes("dad");
+
+      profileData = {
+        uid: currentUid,
+        name: user.displayName || defaultNameFromEmail(currentEmail),
+        email: currentEmail,
+        bio: isMom ? "Have a wonderful day. Don't forget your medicines below!" : "Welcome to your personal Hap.Family dashboard.",
+        avatar: isMom ? "🌿" : isFather ? "☕" : "😊",
+        photo: "",
+        banner: "",
+      };
+      document.getElementById("user-badge-text").textContent = isMom ? "Mom & Heart of Home" : isFather ? "Dad & Storyteller" : "Hap.Family Member";
+
+      try {
+        const cachedProfile = JSON.parse(localStorage.getItem(`hap_profile_${currentUid}`) || "null");
+        if (cachedProfile && (!cachedProfile.uid || cachedProfile.uid === currentUid)) {
+          profileData = { ...profileData, ...cachedProfile, uid: currentUid, email: currentEmail };
+        }
+      } catch {}
+      applyProfileUI();
+
+      const cachedMeza = readLocalMeza(currentUid);
+      if (cachedMeza) {
+        mezaState = cachedMeza;
+        renderMezaUI();
+      }
+
+      try { tasks = JSON.parse(localStorage.getItem(`hap_tasks_${currentUid}`) || "[]"); } catch { tasks = []; }
+      renderTasks();
+
+      if (isMom) {
+        document.getElementById("mom-medicines-section").classList.remove("hidden");
+        try { medicines = JSON.parse(localStorage.getItem(`hap_meds_${currentUid}`) || "[]"); } catch { medicines = []; }
+        renderMedicines();
+      } else {
+        document.getElementById("mom-medicines-section").classList.add("hidden");
+      }
+
+      try { eventsList = JSON.parse(localStorage.getItem("hap_shared_events") || "[]"); } catch { eventsList = []; }
+      try { groceries = JSON.parse(localStorage.getItem("hap_shared_groceries") || "[]"); } catch { groceries = []; }
+      try { contacts = JSON.parse(localStorage.getItem("hap_shared_contacts") || "[]"); } catch { contacts = []; }
+      try { gratitudeList = JSON.parse(localStorage.getItem("hap_shared_gratitude") || "[]"); } catch { gratitudeList = []; }
+      renderEvents(); renderGroceries(); renderContacts(); renderGratitude();
+
+      getDoc(doc(db, "profiles", currentUid)).then(snap => {
+        if (currentUid !== user.uid || !snap.exists()) return;
+        const remote = snap.data();
+        profileData = {
+          uid: currentUid,
+          name: remote.name || user.displayName || defaultNameFromEmail(currentEmail),
+          email: currentEmail,
+          bio: remote.bio || profileData.bio,
+          avatar: remote.avatar || profileData.avatar,
+          photo: isSafeImage(remote.photo) ? remote.photo : "",
+          banner: isSafeImage(remote.banner) ? remote.banner : "",
+        };
+        localStorage.setItem(`hap_profile_${currentUid}`, JSON.stringify(profileData));
+        localStorage.setItem(CACHE_LAST_USER_KEY, JSON.stringify(profileData));
+        applyProfileUI();
+      }).catch(() => {});
+
+      getDoc(doc(db, "tasks", currentUid)).then(snap => {
+        if (currentUid === user.uid && snap.exists() && Array.isArray(snap.data().items)) {
+          tasks = snap.data().items; renderTasks();
+        }
+      }).catch(() => {});
+
+      if (isMom) {
+        getDoc(doc(db, "medicines", currentUid)).then(snap => {
+          if (currentUid === user.uid && snap.exists() && Array.isArray(snap.data().items)) {
+            medicines = snap.data().items; renderMedicines();
+          }
+        }).catch(() => {});
+      }
+
+      for (const [colName, setter, renderer, cacheKey] of [
+        ["events", v => eventsList = v, renderEvents, "hap_shared_events"],
+        ["groceries", v => groceries = v, renderGroceries, "hap_shared_groceries"],
+        ["contacts", v => contacts = v, renderContacts, "hap_shared_contacts"],
+        ["gratitude", v => gratitudeList = v, renderGratitude, "hap_shared_gratitude"],
+      ]) {
+        getDoc(doc(db, colName, "shared")).then(snap => {
+          if (snap.exists() && Array.isArray(snap.data().items)) {
+            setter(snap.data().items);
+            localStorage.setItem(cacheKey, JSON.stringify(snap.data().items));
+            renderer();
+          }
+        }).catch(() => {});
+      }
+
+      try {
+        unsubMeza = onSnapshot(doc(db, "mezafinder", currentUid), (snap) => {
+          if (snap.exists()) {
+            mezaState = snap.data();
+            writeLocalMeza(currentUid, mezaState);
+          } else if (!readLocalMeza(currentUid)?.paired) {
+            mezaState = { paired: false, ring: false, sessionId: "", deviceLabel: "" };
+          }
+          renderMezaUI();
+        }, (err) => {
+          showToast(`MezaFinder sync error: ${err.code || err.message}`);
+        });
+      } catch {}
     });
   </script>
 </body>
