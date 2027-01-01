@@ -365,234 +365,332 @@
         </ul>
       </section>
     </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white dark:bg-[#202320] rounded-3xl p-6 border border-sage/20 dark:border-white/10 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold">Edit Profile</h2>
+          <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center">✕</button>
+        </div>
+        <form id="edit-profile-form" class="space-y-3">
+          <input id="profile-name-input" type="text" required placeholder="Display name" class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm" />
+          <input id="profile-avatar-input" type="text" maxlength="4" placeholder="Emoji avatar (e.g. 😊)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm" />
+          <textarea id="profile-bio-input" rows="3" placeholder="Bio..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Save Profile</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MezaFinder Modal -->
+    <div id="meza-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white dark:bg-[#202320] rounded-3xl p-6 border border-sage/20 dark:border-white/10 shadow-2xl space-y-4 text-center">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold">MezaFinder Setup</h2>
+          <button id="close-meza-btn" type="button" class="w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center">✕</button>
+        </div>
+        <p class="text-xs opacity-75">Scan this QR code or open the receiver link on your phone to pair it.</p>
+        <div id="meza-qr" class="mx-auto w-44 h-44 p-2 bg-white rounded-2xl flex items-center justify-center"></div>
+        <input id="meza-receiver-url" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-sage/20 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
+        <button id="copy-meza-url-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition">Copy Receiver Link</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-charcoal dark:bg-white dark:text-charcoal text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
-<!-- Edit Profile Modal (place inside #dashboard-view if not already in your file) -->
-<div id="edit-profile-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-  <div class="w-full max-w-md bg-white dark:bg-[#202320] rounded-3xl p-6 border border-sage/20 dark:border-white/10 shadow-2xl space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="font-serif text-2xl font-bold">Edit Profile</h2>
-      <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center">✕</button>
-    </div>
-    <form id="edit-profile-form" class="space-y-3">
-      <input id="profile-name-input" type="text" required placeholder="Display name" class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm" />
-      <input id="profile-avatar-input" type="text" maxlength="4" placeholder="Emoji avatar (e.g. 😊)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm" />
-      <textarea id="profile-bio-input" rows="3" placeholder="Bio..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage/25 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-sm"></textarea>
-      <button type="submit" class="w-full py-2.5 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition">Save Profile</button>
-    </form>
-  </div>
-</div>
-
-<!-- MezaFinder Modal (place inside #dashboard-view if not already in your file) -->
-<div id="meza-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-  <div class="w-full max-w-md bg-white dark:bg-[#202320] rounded-3xl p-6 border border-sage/20 dark:border-white/10 shadow-2xl space-y-4 text-center">
-    <div class="flex items-center justify-between">
-      <h2 class="font-serif text-2xl font-bold">MezaFinder Setup</h2>
-      <button id="close-meza-btn" type="button" class="w-8 h-8 rounded-full bg-cream dark:bg-[#161816] flex items-center justify-center">✕</button>
-    </div>
-    <p class="text-xs opacity-75">Scan this QR code or open the receiver link on your phone to pair it.</p>
-    <div id="meza-qr" class="mx-auto w-44 h-44 p-2 bg-white rounded-2xl flex items-center justify-center"></div>
-    <input id="meza-receiver-url" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-sage/20 dark:border-white/15 bg-cream/60 dark:bg-[#161816] text-xs" />
-    <button id="copy-meza-url-btn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition">Copy Receiver Link</button>
-  </div>
-</div>
-
-<script type="module">
-  import { getFirestore, doc, getDoc, setDoc, collection, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const db = getFirestore();
-  const params = new URLSearchParams(window.location.search);
-  const isReceiverMode = params.get("mode") === "receiver";
-
-  const receiverView = document.getElementById("receiver-view");
-  const dashboardView = document.getElementById("dashboard-view");
-  const profileModal = document.getElementById("edit-profile-modal");
-  const mezaModal = document.getElementById("meza-modal");
-
-  if (isReceiverMode) {
-    receiverView?.classList.remove("hidden");
-    dashboardView?.classList.add("hidden");
-  }
-
-  function openModal(el) { el?.classList.remove("hidden"); window.refreshIcons?.(); }
-  function closeModal(el) { el?.classList.add("hidden"); }
-
-  function buildReceiverUrl(uid = "") {
-    const url = new URL(window.location.href);
-    url.searchParams.set("mode", "receiver");
-    if (uid) url.searchParams.set("uid", uid);
-    return url.toString();
-  }
-
-  function renderMezaQr(link) {
-    const qrBox = document.getElementById("meza-qr");
-    const input = document.getElementById("meza-receiver-url");
-    if (input) input.value = link;
-    if (!qrBox) return;
-    qrBox.innerHTML = "";
-    if (typeof window.QRCode === "function") {
-      new window.QRCode(qrBox, { text: link, width: 152, height: 152 });
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
     }
-  }
+    if (localStorage.getItem("hap_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("hap_theme", isDark ? "dark" : "light");
+    });
+    refreshIcons();
+  </script>
 
-  document.getElementById("open-profile-btn")?.addEventListener("click", () => openModal(profileModal));
-  document.getElementById("avatar-trigger")?.addEventListener("click", () => openModal(profileModal));
-  document.getElementById("close-profile-btn")?.addEventListener("click", () => closeModal(profileModal));
-  if (window.location.hash === "#edit-profile") openModal(profileModal);
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, collection, addDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  document.getElementById("open-meza-btn")?.addEventListener("click", () => {
-    const uid = window._hapCurrentUid || params.get("uid") || "";
-    renderMezaQr(buildReceiverUrl(uid));
-    openModal(mezaModal);
-  });
-  document.getElementById("close-meza-btn")?.addEventListener("click", () => closeModal(mezaModal));
-
-  document.getElementById("copy-meza-url-btn")?.addEventListener("click", async () => {
-    const val = document.getElementById("meza-receiver-url")?.value || "";
-    try { await navigator.clipboard.writeText(val); } catch {}
-    window.showToast?.("Receiver link copied.");
-  });
-
-  // Web Audio ring helper for MezaFinder
-  let ringTimer = null;
-  let audioCtx = null;
-  function startRingTone() {
-    stopRingTone();
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const beep = () => {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = 880;
-      gain.gain.value = 0.15;
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.25);
+    const firebaseConfig = {
+      apiKey: "AIzaSyBh5TA3wo2Eamhib_Pqjb0C3bgJN6jk2cA",
+      authDomain: "hfamily1.firebaseapp.com",
+      projectId: "hfamily1",
+      storageBucket: "hfamily1.firebasestorage.app",
+      messagingSenderId: "138836536666",
+      appId: "1:138836536666:web:40e1ee760bc814507b9763",
+      measurementId: "G-VXQQWP1CP0"
     };
-    beep();
-    ringTimer = setInterval(beep, 900);
-    document.getElementById("receiver-icon-wrap")?.classList.add("ringing");
-    document.getElementById("stop-phone-ring-btn")?.classList.remove("hidden");
-  }
-  function stopRingTone() {
-    clearInterval(ringTimer);
-    ringTimer = null;
-    if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
-    document.getElementById("receiver-icon-wrap")?.classList.remove("ringing");
-    document.getElementById("stop-phone-ring-btn")?.classList.add("hidden");
-  }
 
-  document.getElementById("activate-receiver-btn")?.addEventListener("click", () => {
-    const status = document.getElementById("receiver-status");
-    if (status) status.textContent = "MezaFinder is active on this phone. Waiting for ring signal...";
-    window.showToast?.("MezaFinder receiver activated.");
-  });
-  document.getElementById("stop-phone-ring-btn")?.addEventListener("click", stopRingTone);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  document.getElementById("ring-btn")?.addEventListener("click", async () => {
-    const uid = window._hapCurrentUid || "";
-    startRingTone();
-    const pill = document.getElementById("finder-status-pill");
-    if (pill) pill.textContent = "MezaFinder: Ringing...";
-    if (uid) {
-      try {
-        await setDoc(doc(db, "users", uid, "mezaFinder", "signal"), { ringing: true, updatedAt: Date.now() }, { merge: true });
-      } catch {}
+    const params = new URLSearchParams(window.location.search);
+    const isReceiverMode = params.get("mode") === "receiver";
+
+    const receiverView = document.getElementById("receiver-view");
+    const dashboardView = document.getElementById("dashboard-view");
+    const profileModal = document.getElementById("edit-profile-modal");
+    const mezaModal = document.getElementById("meza-modal");
+
+    if (isReceiverMode) {
+      receiverView.classList.remove("hidden");
+      dashboardView.classList.add("hidden");
     }
-  });
 
-  // Hook into your existing auth user if you expose window._hapInitUser(user) from your auth listener
-  window._hapInitUser = async (user) => {
-    if (!user) return;
-    window._hapCurrentUid = user.uid;
+    const escapeHtml = (s = "") =>
+      String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    const snap = await getDoc(doc(db, "profiles", user.uid)).catch(() => null);
-    const p = snap?.exists() ? snap.data() : {};
-    const name = p.name || user.displayName || user.email?.split("@")[0] || "Family Member";
-    const avatar = p.avatar || "😊";
-    const bio = p.bio || "Welcome to your personal Hap.Family dashboard.";
+    function openModal(el) {
+      el?.classList.remove("hidden");
+      refreshIcons();
+    }
+    function closeModal(el) {
+      el?.classList.add("hidden");
+    }
 
-    document.getElementById("user-name") && (document.getElementById("user-name").textContent = name);
-    document.getElementById("user-avatar") && (document.getElementById("user-avatar").textContent = avatar);
-    document.getElementById("user-greeting") && (document.getElementById("user-greeting").textContent = bio);
-    document.getElementById("profile-name-input") && (document.getElementById("profile-name-input").value = name);
-    document.getElementById("profile-avatar-input") && (document.getElementById("profile-avatar-input").value = avatar);
-    document.getElementById("profile-bio-input") && (document.getElementById("profile-bio-input").value = bio);
+    function buildReceiverUrl(uid = "") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("mode", "receiver");
+      if (uid) url.searchParams.set("uid", uid);
+      return url.toString();
+    }
 
-    document.getElementById("edit-profile-form")?.addEventListener("submit", async (e) => {
+    function renderMezaQr(link) {
+      const qrBox = document.getElementById("meza-qr");
+      const input = document.getElementById("meza-receiver-url");
+      if (input) input.value = link;
+      if (!qrBox) return;
+      qrBox.innerHTML = "";
+      if (typeof window.QRCode === "function") {
+        new window.QRCode(qrBox, { text: link, width: 152, height: 152 });
+      }
+    }
+
+    document.getElementById("open-profile-btn").addEventListener("click", () => openModal(profileModal));
+    document.getElementById("avatar-trigger").addEventListener("click", () => openModal(profileModal));
+    document.getElementById("close-profile-btn").addEventListener("click", () => closeModal(profileModal));
+    if (window.location.hash === "#edit-profile") openModal(profileModal);
+
+    document.getElementById("open-meza-btn").addEventListener("click", () => {
+      const uid = auth.currentUser?.uid || params.get("uid") || "";
+      renderMezaQr(buildReceiverUrl(uid));
+      openModal(mezaModal);
+    });
+    document.getElementById("close-meza-btn").addEventListener("click", () => closeModal(mezaModal));
+
+    document.getElementById("copy-meza-url-btn").addEventListener("click", async () => {
+      const val = document.getElementById("meza-receiver-url").value || "";
+      try { await navigator.clipboard.writeText(val); } catch {}
+      showToast("Receiver link copied.");
+    });
+
+    // Web Audio ring helper for MezaFinder
+    let ringTimer = null;
+    let audioCtx = null;
+    function startRingTone() {
+      stopRingTone();
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const beep = () => {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        gain.gain.value = 0.15;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      };
+      beep();
+      ringTimer = setInterval(beep, 900);
+      document.getElementById("receiver-icon-wrap").classList.add("ringing");
+      document.getElementById("stop-phone-ring-btn").classList.remove("hidden");
+    }
+    function stopRingTone() {
+      clearInterval(ringTimer);
+      ringTimer = null;
+      if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+      document.getElementById("receiver-icon-wrap").classList.remove("ringing");
+      document.getElementById("stop-phone-ring-btn").classList.add("hidden");
+    }
+
+    document.getElementById("activate-receiver-btn").addEventListener("click", () => {
+      document.getElementById("receiver-status").textContent = "MezaFinder is active on this phone. Waiting for ring signal...";
+      showToast("MezaFinder receiver activated.");
+    });
+    document.getElementById("stop-phone-ring-btn").addEventListener("click", stopRingTone);
+
+    document.getElementById("ring-btn").addEventListener("click", async () => {
+      const uid = auth.currentUser?.uid || "";
+      startRingTone();
+      document.getElementById("finder-status-pill").textContent = "MezaFinder: Ringing...";
+      if (uid) {
+        try {
+          await setDoc(doc(db, "users", uid, "mezaFinder", "signal"), { ringing: true, updatedAt: Date.now() }, { merge: true });
+        } catch {}
+      }
+    });
+
+    // Save Profile handler (bound once)
+    document.getElementById("edit-profile-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nextName = document.getElementById("profile-name-input").value.trim() || name;
+      const user = auth.currentUser;
+      if (!user) return;
+      const nextName = document.getElementById("profile-name-input").value.trim() || "Family Member";
       const nextAvatar = document.getElementById("profile-avatar-input").value.trim() || "😊";
       const nextBio = document.getElementById("profile-bio-input").value.trim();
+
       await setDoc(doc(db, "profiles", user.uid), {
-        name: nextName, avatar: nextAvatar, bio: nextBio, email: user.email || "", updatedAt: Date.now()
+        name: nextName,
+        avatar: nextAvatar,
+        bio: nextBio,
+        email: user.email || "",
+        updatedAt: Date.now()
       }, { merge: true });
+
       document.getElementById("user-name").textContent = nextName;
       document.getElementById("user-avatar").textContent = nextAvatar;
-      document.getElementById("user-greeting").textContent = nextBio || bio;
+      document.getElementById("user-greeting").textContent = nextBio || "Welcome to your personal Hap.Family dashboard.";
       closeModal(profileModal);
-      window.showToast?.("Profile updated.");
-    }, { once: true });
+      showToast("Profile updated.");
+    });
 
     // Private per-member Important Contacts
-    const localKey = `hap_private_contacts_${user.uid}`;
-    const listEl = document.getElementById("contact-list");
-    const kpiEl = document.getElementById("kpi-contacts");
-    const readLocal = () => { try { return JSON.parse(localStorage.getItem(localKey) || "[]"); } catch { return []; } };
-    const writeLocal = (arr) => { try { localStorage.setItem(localKey, JSON.stringify(arr)); } catch {} };
+    let currentUid = "";
+    let unsubContacts = null;
+    const contactListEl = document.getElementById("contact-list");
+    const kpiContactsEl = document.getElementById("kpi-contacts");
 
-    const renderContacts = (items) => {
-      if (kpiEl) kpiEl.textContent = String(items.length);
-      if (!listEl) return;
+    const localContactsKey = (uid) => `hap_private_contacts_${uid}`;
+    function readLocalContacts(uid) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(localContactsKey(uid)) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+    function writeLocalContacts(uid, items) {
+      try { localStorage.setItem(localContactsKey(uid), JSON.stringify(items)); } catch {}
+    }
+
+    function renderContacts(items) {
+      kpiContactsEl.textContent = String(items.length);
       if (!items.length) {
-        listEl.innerHTML = `<li class="text-xs opacity-60 py-2">No private contacts saved yet.</li>`;
+        contactListEl.innerHTML = `<li class="text-xs opacity-60 py-2">No private contacts saved yet.</li>`;
         return;
       }
-      listEl.innerHTML = items.map(it => `
+      contactListEl.innerHTML = items.map(it => `
         <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream/70 dark:bg-[#161816] border border-sage/15 dark:border-white/10">
           <div class="min-w-0">
-            <div class="text-xs font-semibold truncate">${it.label}</div>
-            <div class="text-[11px] opacity-65 truncate">${it.value}</div>
+            <div class="text-xs font-semibold truncate">${escapeHtml(it.label)}</div>
+            <div class="text-[11px] opacity-65 truncate">${escapeHtml(it.value)}</div>
           </div>
-          <button type="button" data-del="${it.id}" class="text-xs opacity-60 hover:text-terracotta">✕</button>
+          <button type="button" data-del-contact="${escapeHtml(it.id)}" class="text-xs opacity-60 hover:text-terracotta">✕</button>
         </li>`).join("");
-      listEl.querySelectorAll("[data-del]").forEach(btn => {
+
+      contactListEl.querySelectorAll("[data-del-contact]").forEach(btn => {
         btn.addEventListener("click", async () => {
-          const id = btn.dataset.del;
-          const next = readLocal().filter(x => x.id !== id);
-          writeLocal(next);
+          if (!currentUid) return;
+          const id = btn.dataset.delContact;
+          const next = readLocalContacts(currentUid).filter(x => x.id !== id);
+          writeLocalContacts(currentUid, next);
           renderContacts(next);
-          await deleteDoc(doc(db, "users", user.uid, "contacts", id)).catch(() => {});
+          try { await deleteDoc(doc(db, "users", currentUid, "contacts", id)); } catch {}
         });
       });
-    };
+    }
 
-    renderContacts(readLocal());
-    onSnapshot(query(collection(db, "users", user.uid, "contacts"), orderBy("createdAt", "desc")), (snap) => {
-      const items = snap.docs.map(d => ({ id: d.id, label: d.data()?.label || "", value: d.data()?.value || "" }));
-      writeLocal(items);
-      renderContacts(items);
-    }, () => renderContacts(readLocal()));
-
-    document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!currentUid) return;
       const label = document.getElementById("contact-label").value.trim();
       const value = document.getElementById("contact-value").value.trim();
       if (!label || !value) return;
+
       document.getElementById("contact-label").value = "";
       document.getElementById("contact-value").value = "";
-      const next = [{ id: `local_${Date.now()}`, label, value }, ...readLocal()];
-      writeLocal(next);
+
+      const next = [{ id: `local_${Date.now()}`, label, value }, ...readLocalContacts(currentUid)];
+      writeLocalContacts(currentUid, next);
       renderContacts(next);
-      await addDoc(collection(db, "users", user.uid, "contacts"), { label, value, createdAt: serverTimestamp() }).catch(() => {});
-    }, { once: true });
-  };
-</script>
+
+      try {
+        await addDoc(collection(db, "users", currentUid, "contacts"), {
+          label,
+          value,
+          createdAt: serverTimestamp()
+        });
+        showToast("Saved to your private contacts.");
+      } catch {
+        showToast("Saved locally.");
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      try { await signOut(auth); } catch {}
+      window.location.href = "login-hfamily.html";
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (unsubContacts) { unsubContacts(); unsubContacts = null; }
+      if (!user) {
+        if (!isReceiverMode) window.location.href = "login-hfamily.html";
+        return;
+      }
+
+      currentUid = user.uid;
+
+      const snap = await getDoc(doc(db, "profiles", user.uid)).catch(() => null);
+      const p = snap?.exists() ? snap.data() : {};
+      const name = p.name || user.displayName || user.email?.split("@")[0] || "Family Member";
+      const avatar = p.avatar || "😊";
+      const bio = p.bio || "Welcome to your personal Hap.Family dashboard.";
+
+      document.getElementById("user-name").textContent = name;
+      document.getElementById("user-avatar").textContent = avatar;
+      document.getElementById("user-greeting").textContent = bio;
+      document.getElementById("profile-name-input").value = name;
+      document.getElementById("profile-avatar-input").value = avatar;
+      document.getElementById("profile-bio-input").value = bio;
+
+      renderContacts(readLocalContacts(currentUid));
+      unsubContacts = onSnapshot(
+        query(collection(db, "users", currentUid, "contacts"), orderBy("createdAt", "desc")),
+        (s) => {
+          const items = s.docs.map(d => ({
+            id: d.id,
+            label: d.data()?.label || "",
+            value: d.data()?.value || ""
+          }));
+          writeLocalContacts(currentUid, items);
+          renderContacts(items);
+        },
+        () => renderContacts(readLocalContacts(currentUid))
+      );
+    });
+  </script>
 </body>
 </html>
